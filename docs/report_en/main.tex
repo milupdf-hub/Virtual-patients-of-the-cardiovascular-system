@@ -1,0 +1,88 @@
+% =============================================================================
+% Virtual patients of the cardiovascular system — technical documentation (English version)
+% Translation of the Spanish original in ../report_es/ (the Spanish version is the reference).
+% Compile with pdfLaTeX + BibTeX (Overleaf does it with the "Recompile" button).
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------- language and typography
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[british]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{textcomp}
+
+% ---------- page
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Virtual patients of the cardiovascular system}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- tables, figures, mathematics
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage[table]{xcolor}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}   % flexible left-aligned column
+
+% ---------- references and links
+\usepackage[round,authoryear]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- project utilities
+\newcommand{\codigo}[1]{\texttt{\detokenize{#1}}}               % file and variable names
+\definecolor{pendiente}{RGB}{190,90,0}
+\newcommand{\pendiente}[1]{\textcolor{pendiente}{[To do: #1]}}   % notes to complete
+\newcommand{\mmHg}{\,mmHg}
+
+\title{\textbf{Virtual patients of the cardiovascular system}\\[4pt]
+  \large A haemodynamic model to generate synthetic databases of healthy and diseased patients}
+\author{El Miloud ARAB SLIMANI\\[2pt]
+  \small Licence Sciences pour la Santé, parcours Numérique en Santé (ILIS, Université de Lille)\\
+  \small Internship at the DaSCI institute (Data Science and Computational Intelligence),\\
+  \small University of Granada\\[6pt]
+  \small Supervisor: Dr.\ Rocío Romero Zaliz\\[6pt]
+  \small\itshape English translation of the original Spanish document}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\input{sections/00_abstract}
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\input{sections/01_introduction}
+\input{sections/02_model}
+\input{sections/03_profile}
+\input{sections/04_generation}
+\input{sections/05_validation}
+\input{sections/06_ai}
+\input{sections/07_tools}
+\input{sections/08_limitations}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/A_dictionary}
+\input{sections/B_reproduce}
+
+\end{document}

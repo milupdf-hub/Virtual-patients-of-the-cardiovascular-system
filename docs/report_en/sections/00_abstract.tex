@@ -1,0 +1,25 @@
+This work builds a database of \emph{virtual patients}: healthy and diseased people simulated with
+a mathematical model of blood circulation. Each patient has the model parameters that define them
+(the causes: contractility, stiffness, resistances, blood volume\ldots), a profile (age, sex,
+height, weight, smoking and diabetes) and the clinical measurements they would produce (the
+consequences: blood pressure, heart rate, volumes and ejection fraction, cardiac output, and venous,
+pulmonary and valvular pressures).
+
+The starting point is the minimal haemodynamic model of \citet{smith2004}. Its implementation in
+OpenCOR was corrected, the carotid baroreflex of \citet{ursino1998} was added, filling pressures
+were adjusted to clinical values, and the model was scaled to each patient's size. With it, 3200
+patients were generated in 16 cohorts: healthy subjects, 11 diseases (hypertension, heart failure
+with reduced and preserved ejection fraction, right heart failure, pulmonary hypertension, aortic
+and mitral stenosis, cardiogenic, distributive and haemorrhagic shock, and compensated haemorrhage)
+and 4 combinations of two diseases. Each patient is accepted only if they meet the clinical
+criteria of their disease, and the age and sex of each cohort follow those of Spanish and European
+clinical registries. With the same rules, a large database of 32\,000 patients (2000 per cohort)
+was also generated on the computing cluster of the University of Granada, to train algorithms that
+need more data.
+
+The database has been validated against the original article, against an independent
+implementation in Python and against published values from real patients. As a use case, a
+\emph{random forest} algorithm recognises each patient's diseases with different levels of
+clinical information: with the consultation alone it identifies the complete combination of
+diseases in 26\,\% of patients; with the echocardiogram, in 70\,\%; and with catheterisation, in
+90\,\%. The project also includes a web simulator and a website to explore the database.

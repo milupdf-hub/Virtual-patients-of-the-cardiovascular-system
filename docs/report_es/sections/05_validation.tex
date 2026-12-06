@@ -1,0 +1,175 @@
+\section{Validación}
+\label{sec:validacion}
+
+La validación responde a dos preguntas: si el modelo está bien programado (validación interna) y si
+los pacientes que genera se parecen a los pacientes reales (validación externa).
+
+\subsection{Validación interna}
+
+\begin{table}[H]
+\centering\small
+\caption{Validación interna del modelo.}
+\label{tab:val_interna}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{5.2cm}Y}
+\toprule
+Comparación & Resultado \\
+\midrule
+Modelo de Smith corregido frente al artículo original & 116/79\,mmHg (artículo: 120/80); al duplicar
+la resistencia sistémica, 164/132 (artículo: 165/130) \\
+Modelo corregido frente a la simulación de referencia del trabajo previo del grupo & Error
+(percentil 99) inferior al 0{,}3\,\% del pico en presiones y volúmenes \\
+Versión en Python frente a OpenCOR & Diferencias inferiores al 0{,}3\,\% del pico; el CellML generado
+coincide con Python con un error de $10^{-11}$ \\
+Barorreflejo frente a \citet{ursino1998} (hemorragia del 10\,\% en 5\,s) & Presión media $-11$\,\%
+(Ursino: $-10$\,\%), gasto $-13$\,\% ($-16$\,\%), resistencia $+4$\,\% ($+9$\,\%), frecuencia
+$+6$\,\% ($+9$\,\%); la venoconstricción es el mecanismo más importante, como en el artículo \\
+Modelo final frente a la clasificación de la hemorragia \citep{atls2018} & Tensión mantenida hasta
+el 25\,\% de pérdida (clases I--II), hipotensión con taquicardia al 30--35\,\% (clase III) y
+colapso al 40\,\% (clase IV) \\
+Simulador web frente a OpenCOR (160 pacientes de la base v6) & Diferencia máxima de 0{,}1\,mmHg en la
+tensión y de 0{,}05\,lpm en la frecuencia \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Validación externa}
+
+Cada cohorte se comparó con valores publicados de pacientes reales con la misma enfermedad:
+registros, ensayos clínicos y guías (62 comparaciones con 15 fuentes). El criterio es de
+plausibilidad: la mediana del modelo debe caer dentro de la media $\pm$ una desviación típica
+publicada, o dentro del rango normal. No es un test estadístico, porque cada estudio mide en un
+momento distinto (a la llegada, con tratamiento) y con técnicas distintas.
+
+En la primera comparación (base v6 del 18/11/2026), \textbf{42 de las 62 comparaciones} estaban
+dentro. Coincidían las variables que definen cada enfermedad: el gradiente de la estenosis aórtica
+grave \citep{deazevedo2023}, las presiones izquierdas de la insuficiencia cardíaca
+\citep{escape2005, gorter2018}, el índice cardíaco y la tensión media del shock séptico
+\citep{hamzaoui2010} y los valores normales de los sanos \citep{lang2015, kovacs2009, humbert2022}.
+
+Las diferencias que se repetían eran tres:
+\begin{enumerate}
+  \item \textbf{Presión venosa central baja en la insuficiencia cardíaca izquierda y el shock
+  cardiogénico} (3--5\,mmHg frente a 12--14 en los pacientes reales). En el modelo la enfermedad solo
+  afectaba al corazón izquierdo; en la clínica el ventrículo derecho está afectado en el 18--38\,\% de
+  estos pacientes \citep{gorter2016, melenovsky2014, gentile2025, lala2018, bosch2017}.
+  \item \textbf{Sin taquicardia en los shocks cardiogénico y séptico} (75--77\,lpm frente a
+  90--105; \citealp{harjola2015, dumas2019}), porque se simulaban con el barorreflejo en reposo.
+  En la hemorragia la frecuencia sí sube, aunque menos que en la tabla del ATLS, lo que coincide con
+  los pacientes de trauma reales \citep{mutschler2013}.
+  \item \textbf{Fracción de eyección algo baja con sobrecarga de presión} (hipertensión y estenosis
+  aórtica grave): el modelo no tiene la hipertrofia que en la realidad la mantiene.
+\end{enumerate}
+
+\subsection{Arreglos}
+
+Antes de cambiar los generadores, cada arreglo se probó en Python con los mismos 40 pacientes de cada
+cohorte, simulados con y sin el cambio:
+\begin{itemize}
+  \item \textbf{Insuficiencia cardíaca izquierda}: ventrículo derecho afectado en uno de cada tres
+  pacientes y 600\,mL más de retención de líquido. La presión venosa sube de unos 4{,}5 a 8\,mmHg
+  (10--12 en los pacientes con el ventrículo derecho afectado) sin cambiar la presión de la aurícula
+  izquierda. Solo con más líquido, la presión pulmonar se disparaba.
+  \item \textbf{Shock cardiogénico}: es agudo, así que se simula con el barorreflejo activo, como la
+  hemorragia. La frecuencia sube de 75 a 92\,lpm (90 en el registro CardShock,
+  \citealp{harjola2015}). En una segunda ronda (26/11), la contractilidad del ventrículo izquierdo se
+  hizo menos extrema ($\times$0{,}22--0{,}4 en lugar de $\times$0{,}15--0{,}3): con un corazón tan débil,
+  el reflejo cerraba los vasos y un tercio de los pacientes acababa con una FE inferior al 15\,\%.
+  \item \textbf{Shock distributivo}: frecuencia de base 25\,lpm más alta (por la fiebre y la
+  inflamación, que el modelo no tiene) y una vasodilatación más fuerte. La frecuencia sube de 74 a
+  99\,lpm (105 en los pacientes reales). En la segunda ronda, la vasodilatación se dejó algo menor
+  ($\times$0{,}32--0{,}5) para que la diastólica no bajara tanto. Una aorta más distensible encajaba
+  todavía mejor, pero va en contra de lo publicado: en el shock séptico la distensibilidad arterial
+  baja \citep{carrara2020}.
+  \item \textbf{Shock hemorrágico}: se probaron venas que se aplanan al vaciarse, para que la presión
+  venosa no baje de cero. La presión negativa desaparece, pero la vena vacía sigue entregando sangre
+  como un depósito sin fondo: perder el 30 o el 35\,\% de la sangre da el mismo paciente. Hacerlo
+  bien exige modelar cómo una vena colapsada limita el flujo y volver a calibrar la hemorragia, así
+  que se mantuvo el modelo.
+\end{itemize}
+
+\subsection{Resultado con la base regenerada}
+
+Con los arreglos se regeneraron en OpenCOR las seis cohortes afectadas (25 y 26/11/2026): la
+insuficiencia cardíaca con FE reducida y conservada, los shocks cardiogénico y distributivo, y las
+comorbilidades HTA + ICFEp y HTA + ICFEr. Ahora están dentro \textbf{44 de las 62 comparaciones}
+(tabla~\ref{tab:val_regenerada} y figura~\ref{fig:validacion}).
+
+\begin{table}[H]
+\centering\small
+\caption{Lo que cambia con los arreglos (medianas).}
+\label{tab:val_regenerada}
+\begin{tabular}{llccc}
+\toprule
+Cohorte & Variable & 18/11 & Base final & Pacientes reales \\
+\midrule
+ICFEr & PVC (mmHg) & 4{,}4 & 7{,}5 & 14 $\pm$ 10 \\
+ICFEp & PVC (mmHg) & 4{,}6 & 7{,}3 & 12 $\pm$ 4{,}4 \\
+HTA + ICFEp & PVC (mmHg) & 5{,}3 & 8{,}7 & 12 $\pm$ 4{,}4 \\
+Shock cardiogénico & FC (lpm) & 75 & 83 & 90 $\pm$ 28 \\
+Shock cardiogénico & PAS (mmHg) & 65 & 82 & 78 $\pm$ 14 \\
+Shock cardiogénico & FE (\%) & 22 & 24 & 33 $\pm$ 14 \\
+Shock cardiogénico & Enclavamiento (mmHg) & 29 & 27 & 24 \\
+Shock cardiogénico & PVC (mmHg) & 3{,}2 & 5{,}1 & 13{,}9 \\
+Shock distributivo & FC (lpm) & 77 & 98 & 105 (89--121) \\
+Shock distributivo & IC (L/min/m$^2$) & 3{,}1 & 3{,}6 & 3{,}2 $\pm$ 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Los shocks ya se parecen a los pacientes reales}: en el cardiogénico están dentro la
+  tensión (82 frente a 78\,mmHg), la frecuencia (83 frente a 90\,lpm), la FE (24 frente a 33\,\%) y
+  el enclavamiento (27 frente a 24\,mmHg); en el séptico, la frecuencia (98 frente a 105) y la
+  tensión media (58 frente a 54).
+  \item \textbf{La presión venosa de la insuficiencia cardíaca izquierda sube a 7--9\,mmHg} (entre
+  un tercio y tres cuartos de los pacientes, según la cohorte, por encima del percentil 95 de los
+  sanos), pero sigue por debajo de los
+  12--14\,mmHg de los registros. En el shock cardiogénico sube poco (5 frente a 14): subirla más
+  exigiría afectar el ventrículo derecho en casi todos los pacientes, y en los registros lo está en
+  el 37--38\,\% \citep{lala2018}. Queda como limitación.
+  \item \textbf{Efecto secundario}: la presión de enclavamiento sube en la ICFEp (28 frente a
+  20\,mmHg en \citealp{gorter2018}).
+  \item Respecto al 18/11, entran la presión venosa de HTA + ICFEp, el enclavamiento del shock
+  cardiogénico y la frecuencia del shock séptico; sale, por muy poco, la sistólica de la ICFEr (101
+  frente al límite de 101{,}6\,mmHg).
+  \item Siguen igual la FE algo baja con sobrecarga de presión, la tensión y el gasto bajos de la
+  ICFEp sola (la cohorte HTA + ICFEp se parece más a la ICFEp real, que casi siempre es hipertensa)
+  y la hipertensión pulmonar leve (sección~\ref{sec:limitaciones}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/validation_v6.png}
+\caption{Validación externa de la base v6 final (26/11/2026). Barra gris: pacientes reales (media $\pm$
+desviación típica o rango normal); raya: media publicada; punto azul: mediana del modelo con su rango
+intercuartílico.}
+\label{fig:validacion}
+\end{figure}
+
+\subsection{Valores fuera de lo fisiológico}
+
+También se buscaron valores imposibles o muy raros en un paciente vivo (sin contar los propios de
+cada enfermedad). Aparecen sobre todo en los shocks:
+\begin{itemize}
+  \item \textbf{Shock hemorrágico}: casi todos los pacientes tienen una presión venosa central media
+  ligeramente negativa (hasta $-2$\,mmHg). En el modelo las venas no se colapsan al vaciarse, así
+  que su presión puede bajar de cero; en la realidad se quedaría en torno a cero. Hacerlas
+  colapsables exige un cambio mayor del modelo (ver los arreglos), así que se deja como limitación
+  (sección~\ref{sec:limitaciones}): en la práctica es una presión venosa de cero, dentro del error de
+  medida de $\pm$2\,mmHg que se usa en la IA.
+  \item \textbf{Shock cardiogénico}: antes de los arreglos, un tercio de los pacientes tenía una
+  sistólica inferior a 60\,mmHg y uno de cada cuatro un índice cardíaco inferior a 1; en la base
+  final, 3 y 6 de 200. Quedan 6 pacientes con la FE inferior al 15\,\% y 10 con el enclavamiento por
+  encima de 35\,mmHg (edema de pulmón, posible en un shock).
+  \item \textbf{Shock distributivo}: diastólica inferior a 30\,mmHg en el 39\,\% de los pacientes
+  antes de los arreglos y en el 24\,\% en la base final, porque con la resistencia tan baja la aorta
+  se vacía muy deprisa entre latidos. En los pacientes reales también es baja: antes de la
+  noradrenalina, igual o inferior a 40\,mmHg en el 64\,\% \citep{hamzaoui2010}; en el modelo, en el
+  77\,\%.
+  \item \textbf{Insuficiencia cardíaca estable}: con el líquido añadido, entre el 8 y el 14\,\% de
+  los pacientes de la ICFEp, HTA + ICFEp y HTA + ICFEr tenían una presión de enclavamiento por
+  encima de 35\,mmHg, propia de una insuficiencia cardíaca descompensada con edema de pulmón. Como
+  estas cohortes representan pacientes estables, esos pacientes se descartan y las tres cohortes se
+  volvieron a generar; las medianas apenas cambian. En el shock cardiogénico, que es agudo, el edema
+  de pulmón es esperable y no se aplica el filtro.
+\end{itemize}

@@ -1,0 +1,112 @@
+\section{Caso de uso: inteligencia artificial para el diagnóstico}
+\label{sec:ia}
+
+\subsection{Pregunta}
+
+Dado un paciente virtual, ¿puede un algoritmo reconocer qué enfermedades tiene (pueden ser dos a la
+vez)? ¿Y cuánto mejora el acierto a medida que se dispone de más pruebas, como en el recorrido
+diagnóstico real?
+
+\subsection{Diseño}
+
+\paragraph{Niveles de información.}
+\begin{enumerate}
+  \item \textbf{Consulta}: tensión sistólica, diastólica y media y frecuencia cardíaca.
+  \item \textbf{+ Ecocardiograma}: volúmenes y fracción de eyección, gasto e índice cardíacos,
+  gradientes valvulares y presión sistólica pulmonar estimada.
+  \item \textbf{+ Cateterismo}: presión venosa central, presión de la aurícula izquierda
+  (enclavamiento) y presiones diastólica y media de la arteria pulmonar.
+\end{enumerate}
+
+\paragraph{Datos.} El algoritmo se evalúa con el 25\,\% de cada cohorte (y de cada grado) de la
+versión realista, y se entrena con la versión equilibrada sin esos pacientes; se comprobó que
+ningún paciente de evaluación aparece en el entrenamiento.
+
+\paragraph{Ruido de medida.} Las mediciones reales tienen error, así que a cada variable se le
+añade un ruido con la desviación típica publicada para su técnica (tabla~\ref{tab:ruido}).
+
+\begin{table}[H]
+\centering\small
+\caption{Ruido de medida (desviación típica del error) y su fuente.}
+\label{tab:ruido}
+\begin{tabularx}{\linewidth}{lcY}
+\toprule
+Medición & Error & Fuente \\
+\midrule
+Tensión arterial & 5\,mmHg & Norma de validación de tensiómetros \citep{stergiou2018} \\
+Volúmenes del ventrículo izquierdo & 10\,\% & Reproducibilidad del ecocardiograma \citep{thavendiranathan2013} \\
+Fracción de eyección & 4 puntos & \citet{thavendiranathan2013} \\
+Gasto e índice cardíacos & 15\,\% & \citet{critchley1999, cecconi2009} \\
+Gradientes valvulares (Doppler) & 8\,\% & \citet{moura2011} \\
+Presión sistólica pulmonar (eco) & 20\,mmHg & Eco frente a cateterismo \citep{fisher2009} \\
+Presión de enclavamiento & 3\,mmHg & \citet{ryan2012} \\
+Otras presiones del cateterismo & 2\,mmHg & Error por la altura del transductor \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Algoritmo y métricas.} Un \emph{random forest} \citep{breiman2001} con una salida 0/1 por
+enfermedad (300 árboles, \emph{scikit-learn}, \citealp{pedregosa2011}). Se mide el F1 de cada
+enfermedad (0 = nunca la detecta, 1 = perfecto) y el porcentaje de pacientes con la combinación
+completa de enfermedades correcta.
+
+\subsection{Resultados}
+
+\begin{table}[H]
+\centering\small
+\caption{Pacientes con todas sus enfermedades bien reconocidas, según la información disponible
+(base v6 final, 26/11/2026, con ruido de medida).}
+\label{tab:ia_global}
+\begin{tabular}{lcc}
+\toprule
+Nivel & Combinación completa correcta & F1 medio \\
+\midrule
+1. Consulta & 25{,}7\,\% & 0{,}31 \\
+2. + Ecocardiograma & 70{,}2\,\% & 0{,}76 \\
+3. + Cateterismo & 90{,}0\,\% & 0{,}94 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Con la base anterior a los arreglos de la validación (18/11) el resultado era parecido: 27{,}9\,\% con
+la consulta, 73{,}3\,\% con el ecocardiograma y 91{,}8\,\% con el cateterismo. La pequeña bajada se debe
+sobre todo al shock cardiogénico, que ahora es menos grave y se parece más a una insuficiencia
+cardíaca con FE reducida descompensada.
+
+Las enfermedades se agrupan en tres niveles diagnósticos, coherentes con la práctica clínica:
+\begin{enumerate}
+  \item \textbf{Se reconocen en la consulta} la hipertensión y el shock distributivo, que se definen
+  por la tensión (y en el shock, por la taquicardia con la diastólica muy baja).
+  \item \textbf{Hace falta el ecocardiograma} para las que se ven en la fracción de eyección o en los
+  gradientes: insuficiencia cardíaca con fracción de eyección reducida, estenosis aórtica y mitral,
+  y los shocks cardiogénico e hipovolémico. Con la tensión y el pulso solos, el shock cardiogénico
+  se confunde con un paciente sano o con el shock hipovolémico; el ecocardiograma los separa (F1
+  0{,}86 y 0{,}93), como en la clínica.
+  \item \textbf{Hace falta el cateterismo} para las que se reconocen por las presiones de llenado:
+  insuficiencia cardíaca con fracción de eyección conservada, insuficiencia cardíaca derecha,
+  hemorragia compensada e hipertensión pulmonar. Con el error real de la presión pulmonar estimada
+  por eco, la hipertensión pulmonar casi no se reconoce con el ecocardiograma (F1 0{,}04) y sí con el
+  cateterismo (0{,}90): en la clínica el eco sirve de cribado y el diagnóstico se confirma con
+  cateterismo derecho.
+\end{enumerate}
+
+Otros resultados:
+\begin{itemize}
+  \item \textbf{Una tensión normal no descarta una enfermedad cardíaca}: con solo la consulta, la
+  mayoría de las enfermedades se clasifican como ``sano''.
+  \item \textbf{La hipertensión esconde la segunda enfermedad}: en las comorbilidades, la consulta
+  solo detecta la hipertensión. Este efecto solo se puede estudiar porque la base incluye
+  comorbilidades.
+  \item \textbf{Conocer el perfil del paciente casi no ayuda}, porque el efecto de la edad y del
+  tamaño ya está dentro de las mediciones.
+  \item \textbf{Acierta igual en hombres y en mujeres}.
+  \item \textbf{Entrenar con la versión equilibrada o con la realista} da resultados parecidos.
+\end{itemize}
+
+\subsection{Precauciones}
+
+Parte del acierto es circular: varias cohortes se definieron con un umbral sobre una variable que el
+algoritmo usa (por ejemplo, gradiente aórtico $\geq 20$\,mmHg), así que un F1 cercano a 1 es en parte
+esperable. Lo más informativo es qué no se detecta con cada nivel y el salto entre niveles. Además,
+el ecocardiograma simulado está incompleto (no incluye el ventrículo derecho ni la vena cava), se usó
+una sola partición de los datos y la proporción entre enfermedades no es la de una población real.

@@ -1,0 +1,88 @@
+\section{Herramientas y repositorio}
+\label{sec:herramientas}
+
+La base de datos es el resultado principal del proyecto: miles de pacientes ya simulados y etiquetados,
+para estudiar las enfermedades cardiovasculares y para entrenar y evaluar algoritmos de inteligencia
+artificial. Las dos herramientas web la complementan. El simulador es la ventana al modelo que la
+genera: simula un paciente cada vez, con las mismas reglas que el generador, para ver al momento qué
+cambia al tocar un parámetro; sirve para entender el modelo, enseñar y hacer demostraciones. La web de
+exploración permite analizar la base sin programar. Las dos están en español, francés e inglés.
+
+\subsection{Simulador web}
+
+El simulador es una página web que ejecuta el modelo final en el propio navegador (la versión en
+JavaScript, sección~\ref{sec:modelo}), sin instalar nada. Está publicado en GitHub Pages:
+\url{https://milupdf-hub.github.io/simulador-pacientes-virtuales/}. Tiene dos modos:
+\begin{itemize}
+  \item \textbf{Paciente aleatorio}: genera un paciente de la enfermedad elegida con las mismas
+  reglas que la base de datos, incluido el perfil.
+  \item \textbf{Crear paciente}: el usuario elige el perfil (sexo, edad, altura, peso, tabaco,
+  diabetes y medicación), ajusta los parámetros del corazón y de los vasos, y puede simular una
+  hemorragia con o sin barorreflejo.
+\end{itemize}
+Para cada paciente muestra una figura a escala de la persona, un esquema de su circulación, los
+síntomas que notaría, sus mediciones con el rango normal, las curvas de presión y volumen y el bucle
+presión-volumen, y los criterios clínicos que cumple (figura~\ref{fig:simulador}). Para esos criterios usa
+los umbrales de los pacientes sanos de la base v6.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/simulator.png}
+\caption{Simulador web en modo oscuro, con el selector de idioma arriba a la derecha: paciente
+aleatorio con insuficiencia cardíaca con fracción de eyección reducida (hombre de 47 años, sin tabaco
+ni diabetes). A la izquierda, la elección de la enfermedad; a la derecha, la figura del paciente con
+los síntomas que notaría, el esquema de su circulación y sus mediciones.}
+\label{fig:simulador}
+\end{figure}
+
+\subsection{Web de exploración de la base de datos}
+
+Una aplicación de Streamlit permite explorar la base de datos sin programar: resumen por cohorte,
+distribuciones, relaciones entre variables, filtros por sexo y edad, ficha de cada paciente y
+descarga de los datos. Muestra la base grande de 32\,000 pacientes, en sus versiones realista y
+equilibrada, con una explicación breve de la diferencia (figura~\ref{fig:aplicacion}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/app.png}
+\caption{Web de exploración en modo oscuro: pestaña \emph{Resumen} de la base de 32\,000 pacientes
+(versión realista), con el selector de idioma arriba a la derecha. A la izquierda, la elección de la
+versión (realista o equilibrada) y de las cohortes; a la derecha, los totales, las 16 cohortes y el
+número de pacientes con cada enfermedad.}
+\label{fig:aplicacion}
+\end{figure}
+
+\subsection{Repositorio}
+
+Todo el trabajo está en un repositorio público de GitHub, \url{https://github.com/milupdf-hub/Virtual-patients-of-the-cardiovascular-system}.
+Los nombres de carpetas y archivos y los comentarios del código están en inglés; los nombres de las
+columnas de la base de datos y sus valores, en español (anexo~\ref{ap:diccionario}):
+
+\begin{table}[H]
+\centering\small
+\caption{Estructura del repositorio.}
+\label{tab:repositorio}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+Carpeta & Contenido \\
+\midrule
+\codigo{model/} & Modelos CellML y SED-ML para OpenCOR (Smith corregido y modelo final, \codigo{smith_v5.cellml}) \\
+\codigo{scripts/} & Generadores de la base de datos (consola Python de OpenCOR), perfil del paciente y unión de la base \\
+\codigo{baroreflex/} & Desarrollo y validación del barorreflejo y del modelo final en Python; pruebas de los arreglos \\
+\codigo{sensitivity/} & Análisis de sensibilidad global (índices de Sobol), calculado en el clúster Hércules \\
+\codigo{large_database/} & Base grande de 32\,000 pacientes: motor de simulación por lotes en Python, scripts del clúster Hércules y unión de los bloques \\
+\codigo{data/} & Cohortes y bases de datos de cada versión \\
+\codigo{notebooks/} & Análisis en Jupyter: validación, sensibilidad, cohortes, perfil, inteligencia artificial y validación externa \\
+\codigo{web/} & Simulador web y web de exploración (Streamlit) \\
+\codigo{docs/} & Diccionario de datos, referencias comentadas, resultados de la inteligencia artificial y esta documentación (original en español en \codigo{docs/report_es/}, versión en inglés en \codigo{docs/report_en/}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Difusión}
+
+Durante las prácticas, el autor de este trabajo participó en el episodio 60 de \emph{SintonIA. La IA
+en las ondas}, el pódcast de divulgación del instituto DaSCI, realizado con Radiolab, la radio de la
+Universidad de Granada, y presentado por Rocío Romero y Francisco Jesús Martínez \citep{sintonia2026}.
+En el episodio, junto con otros miembros del instituto, entre ellos su director, Isaac Triguero, se
+habló de qué pasaría si Papá Noel fuera sustituido por una inteligencia artificial.

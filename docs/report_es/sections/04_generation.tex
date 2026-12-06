@@ -1,0 +1,207 @@
+\section{Generación de la base de datos}
+\label{sec:generacion}
+
+\subsection{Composición}
+
+La base de datos v6 tiene \textbf{3200 pacientes} en 16 cohortes de 200: una cohorte de personas
+sanas, 11 cohortes de una sola enfermedad y 4 cohortes con dos enfermedades a la vez
+(comorbilidades). Cada paciente lleva una etiqueta 0/1 por enfermedad (11 etiquetas), de modo que
+la base sirve para problemas de clasificación con varias etiquetas a la vez. Con las mismas reglas
+se generó también una versión grande, de 2000 pacientes por cohorte (sección~\ref{sec:base_grande}).
+
+\begin{table}[H]
+\centering\small
+\caption{Cohortes de la base de datos v6 (200 pacientes cada una).}
+\label{tab:cohortes}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+Tipo & Cohortes \\
+\midrule
+Sanos & Sanos \\
+Una enfermedad & Hipertensión arterial (HTA); insuficiencia cardíaca (IC) con fracción de eyección
+reducida (ICFEr) y conservada (ICFEp); IC derecha; hipertensión pulmonar; estenosis aórtica;
+estenosis mitral; shock cardiogénico; shock distributivo; hemorragia compensada; shock hemorrágico \\
+Dos enfermedades & HTA + ICFEp; HTA + estenosis aórtica; HTA + ICFEr; IC biventricular (ICFEr + IC
+derecha) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Cómo se genera cada paciente}
+
+\begin{enumerate}
+  \item \textbf{Variabilidad individual.} Once parámetros del modelo se multiplican por un valor
+  al azar entre 0{,}8 y 1{,}2; la duración del latido en reposo se sortea entre 0{,}65 y 0{,}95\,s
+  (63--92 lpm) y el volumen de sangre varía $\pm 186$\,mL. Se usa un muestreo por hipercubo latino
+  \citep{mckay1979} con semilla fija, de modo que la generación es reproducible.
+  \item \textbf{Enfermedad.} Los parámetros propios de la enfermedad se multiplican por un factor al
+  azar dentro de un rango (tabla~\ref{tab:criterios}). La posición del factor dentro de su rango es
+  la \emph{gravedad} (0 = extremo leve, 1 = extremo grave). En las enfermedades que retienen líquido
+  se añade volumen, más cuanto más grave.
+  \item \textbf{Perfil.} Se sortea el perfil de la sección~\ref{sec:perfil}, con la edad y el sexo
+  propios de la enfermedad, y se aplican sus efectos.
+  \item \textbf{Simulación.} Las enfermedades crónicas se simulan 60\,s con el barorreflejo en
+  reposo: se supone que el reflejo se ha reajustado a la tensión del paciente. Las enfermedades
+  agudas (hemorragias y shock cardiogénico) se simulan en tres fases: reposo de la persona antes
+  del problema (30\,s), calibración del reflejo (40\,s) y la enfermedad con el reflejo activo
+  (120\,s).
+  \item \textbf{Filtros.} El paciente se acepta solo si está en equilibrio (la tensión no cambia
+  entre latidos), es físicamente plausible (por ejemplo, gasto entre 1 y 12\,L/min) y cumple el
+  criterio clínico de su enfermedad. En la insuficiencia cardíaca estable se descartan además los
+  pacientes con la presión de la aurícula izquierda por encima de 35\,mmHg, propia de una
+  insuficiencia cardíaca descompensada (sección~\ref{sec:validacion}).
+  \item \textbf{Cuotas.} Se acepta un número fijo de pacientes por grado clínico o por cuarto de
+  gravedad (sección~\ref{sec:versiones}).
+\end{enumerate}
+
+Los criterios de aceptación son los de las guías clínicas
+\citep{mcdonagh2021, humbert2022, atls2018}. Algunos usan \emph{umbrales relativos} a la cohorte
+sana, porque ciertas variables del modelo están algo desplazadas respecto a la clínica: el
+percentil 95 de la presión de la aurícula izquierda de los sanos (14{,}1\,mmHg), su percentil 5
+(6{,}8\,mmHg), el percentil 95 de la presión venosa central (7{,}4\,mmHg) y la mediana del índice
+cardíaco de los sanos \emph{del mismo sexo} (2{,}8\,L/min/m$^2$ en hombres y 2{,}5 en mujeres).
+Este último umbral es por sexo porque, en el modelo, el índice cardíaco de las mujeres sanas es un
+13\,\% más bajo; con un umbral único, las cohortes definidas con él tenían demasiadas mujeres.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Definición de cada cohorte. Los factores multiplican los parámetros de la persona sana;
+``VD'' indica el ventrículo derecho afectado en 1 de cada 3 pacientes (factor 0{,}5--0{,}7 sobre su
+contractilidad). El volumen extra aumenta además con la gravedad (en la base, hasta unos 1700\,mL en
+la ICFEr, 2000 en la ICFEp y 1450 en el shock cardiogénico). Definiciones comprobadas con la base
+regenerada el 25/11/2026.}
+\label{tab:criterios}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}Y>{\raggedright\arraybackslash}p{2.1cm}Y}
+\toprule
+Cohorte & Parámetros (factor) & Volumen extra & Criterio de aceptación \\
+\midrule
+Sanos & --- & --- & PAS 90--139, PAD 60--89, FE $\geq$ 50\,\%, índice cardíaco 2--4{,}5 \\
+HTA & Resistencia sistémica $\times$1{,}15--1{,}8; rigidez aórtica $\times$1--1{,}5 & --- & PAS $\geq$ 140 o PAD $\geq$ 90 \\
+ICFEr & Contractilidad VI $\times$0{,}3--0{,}5; resistencia $\times$1--1{,}3; VD & +900--1300\,mL & FE $\leq$ 40\,\% y PAS $\geq$ 90 \\
+ICFEp & Rigidez diastólica VI ($\lambda$ $\times$1{,}3--2; $P_0$ $\times$1--2); resistencia $\times$1{,}1--1{,}4; rigidez aórtica $\times$1--1{,}4; VD & +900--1300\,mL & FE $\geq$ 50\,\%, presión auricular izquierda $>$ p95 sanos, PAS $\geq$ 90 \\
+IC derecha & Contractilidad VD $\times$0{,}3--0{,}6 & +100--500\,mL & PVC $>$ p95 sanos e índice cardíaco $<$ mediana sanos \\
+Hipertensión pulmonar & Resistencia pulmonar $\times$2--4 & --- & PAP media $>$ 20 \\
+Estenosis aórtica & Resistencia valvular aórtica $\times$3--15; hipertrofia (contractilidad VI $\times$1--1{,}3; rigidez diastólica $\times$1--1{,}4) & --- & Gradiente medio $\geq$ 20 \\
+Estenosis mitral & Resistencia valvular mitral $\times$2--5 & +300--900\,mL & Gradiente medio $\geq$ 5 y presión auricular izquierda $>$ p95 sanos \\
+Shock cardiogénico & Contractilidad VI $\times$0{,}22--0{,}4; resistencia $\times$1--1{,}3; VD; reflejo activo & +500--900\,mL & PAS $<$ 90, FE $\leq$ 40\,\%, índice cardíaco $<$ 2{,}2, presión auricular izquierda $>$ p95 sanos \\
+Shock distributivo & Resistencia sistémica $\times$0{,}32--0{,}5; FC +25 lpm & --- & PAM $<$ 65 e índice cardíaco $\geq$ mediana sanos \\
+Hemorragia compensada & Pérdida del 10--25\,\% de la sangre; reflejo activo & --- & PAS $\geq$ 90 y presión auricular izquierda $<$ p5 sanos \\
+Shock hemorrágico & Pérdida del 28--36\,\% de la sangre; reflejo activo & --- & PAS $<$ 90 \\
+\midrule
+Comorbilidades & Combinación de los factores de las dos enfermedades; VD en HTA + ICFEp y HTA + ICFEr & +1100--1500\,mL con IC izquierda; +500--900 en la IC biventricular & Los dos criterios a la vez \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Versiones realista y equilibrada}
+\label{sec:versiones}
+
+Sin ningún control, el modelo genera hipertensiones y estenosis aórticas mucho más graves que las
+reales: alrededor de la mitad de los hipertensos serían de grado 3, cuando en la población son el
+3{,}5\,\%. Por eso la base se genera en dos versiones, que solo se diferencian en los grados de esas
+dos enfermedades:
+
+\begin{itemize}
+  \item \textbf{Realista}, para evaluar algoritmos y hacer estudios descriptivos: hipertensión de
+  grado 1, 2 y 3 en un 70, 26{,}5 y 3{,}5\,\% \citep{lasi2025}; estenosis aórtica moderada y grave
+  en un 57 y 43\,\% \citep{eveborn2013}.
+  \item \textbf{Equilibrada}, para entrenar algoritmos: el mismo número de pacientes en cada grado.
+\end{itemize}
+
+En el resto de cohortes hay el mismo número de pacientes en cada cuarto de gravedad. ``Realista''
+se refiere solo a la gravedad dentro de cada enfermedad: la proporción entre enfermedades no es la
+de la población, porque todas las cohortes tienen 200 pacientes.
+
+\subsection{Comorbilidades}
+
+Las cuatro combinaciones (acordadas con la tutora) combinan los cambios de las dos enfermedades, y
+el paciente debe cumplir los dos criterios a la vez. Los casos graves con dos enfermedades rara vez
+siguen compensados: en HTA + ICFEp grave solo se acepta uno de cada 35 candidatos. Para que no
+falten, se acepta el mismo número de pacientes en cada cuarto de gravedad.
+
+\subsection{Contenido de cada paciente}
+
+Cada fila de la base contiene la identificación y las etiquetas, el grado y la gravedad, el perfil,
+los parámetros finales del modelo (las causas) y 17 variables clínicas medidas sobre los cinco
+últimos latidos (las consecuencias): tensión sistólica, diastólica y media, frecuencia cardíaca,
+volúmenes telediastólico, telesistólico y sistólico, fracción de eyección, gasto e índice
+cardíacos, presión venosa central, presiones sistólica, diastólica y media de la arteria
+pulmonar, presión de la aurícula izquierda (equivalente a la presión de enclavamiento) y
+gradientes medios aórtico y mitral. El apéndice~\ref{ap:diccionario} describe todas las columnas.
+
+\subsection{Evolución de la base de datos}
+
+\begin{table}[H]
+\centering\small
+\caption{Versiones de la base de datos.}
+\label{tab:versiones}
+\begin{tabularx}{\linewidth}{lcY}
+\toprule
+Versión & Pacientes & Novedad \\
+\midrule
+v1 & 1600 & Primera generación: 8 cohortes, hipercubo latino y filtros \\
+v2 & 1600 & Volumen de sangre variable, retención de líquido en la insuficiencia cardíaca y filtro físico \\
+v3 & 2400 + 800 & Shock cardiogénico y distributivo, hipovolemia y estenosis mitral; primeras comorbilidades \\
+v4 & 2200 + 800 & Cuotas por grado clínico: versiones realista y equilibrada \\
+v5 & 2400 + 800 & Modelo con barorreflejo y presiones de llenado realistas; hemorragia compensada y shock hemorrágico \\
+v6 & 2400 + 800 & Perfil del paciente (población española), tamaño corporal, índice cardíaco y arreglos de la validación externa \\
+v6 grande & 24\,000 + 8000 & La misma base con 2000 pacientes por cohorte, generada en el clúster Hércules \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Base grande: 32\,000 pacientes}
+\label{sec:base_grande}
+
+Para entrenar algoritmos que necesitan más datos se generó una versión de la base con
+\textbf{2000 pacientes por cohorte}: 32\,000 pacientes en cada versión, realista y equilibrada, con las
+mismas columnas (archivos \codigo{data/database_v6_large_*.csv}). La base de 3200 pacientes
+sigue siendo la de referencia.
+
+OpenCOR simula los pacientes de uno en uno y no está instalado en el clúster, así que se usó la
+versión en Python del modelo con un motor que simula cientos de pacientes a la vez. Tiene las mismas
+constantes que el modelo CellML, el mismo método numérico (Runge-Kutta de 4.º orden con paso de
+0{,}001\,s) y los mismos protocolos de simulación, y las definiciones de las cohortes (rangos,
+criterios, filtros, cuotas y perfil) se leen directamente de los generadores de la base v6. Antes
+de usarlo se comprobó de dos formas:
+\begin{itemize}
+  \item Al simular de nuevo pacientes de la base v6 con sus mismos parámetros, las variables
+  clínicas difieren de las de OpenCOR como mucho 0{,}1\,mmHg en la tensión y 0{,}07\,lpm en la
+  frecuencia, también en el shock cardiogénico y en las hemorragias.
+  \item Con la semilla de la base v6, el generador vuelve a producir exactamente los mismos pacientes
+  de las cohortes sana y de shock cardiogénico (los mismos 200, elegidos entre 293 y 478 candidatos).
+\end{itemize}
+
+Cada cohorte se generó en 10 bloques de 200 pacientes con semillas distintas. Cada bloque sigue
+exactamente las reglas de una cohorte de la base v6, incluidas las cuotas por grado clínico y por
+cuarto de gravedad, y los umbrales relativos se calcularon con los 2000 sanos. Las 180 tareas se
+ejecutaron en el clúster Hércules con 16 tareas en paralelo: 127\,834 simulaciones y 28 horas de
+cálculo, en menos de dos horas de tiempo real.
+
+Los grados clínicos tienen exactamente las mismas proporciones que en la base de 3200 pacientes, la
+proporción de candidatos aceptados en cada cohorte es la misma (por ejemplo, 7{,}2\,\% en HTA + ICFEp
+frente a 6{,}8\,\%) y los umbrales relativos apenas cambian (percentil 95 de la presión de la
+aurícula izquierda de los sanos: 13{,}6\,mmHg frente a 14{,}1). Con diez veces más pacientes, las
+medianas de cada cohorte cambian muy poco (tabla~\ref{tab:base_grande}): la base de 3200 pacientes
+ya era representativa.
+
+\begin{table}[H]
+\centering\small
+\caption{Base de 3200 frente a base grande de 32\,000 pacientes (versión realista): diferencia
+máxima entre las medianas de una misma cohorte.}
+\label{tab:base_grande}
+\begin{tabular}{lcl}
+\toprule
+Variable & Diferencia máxima & Cohorte \\
+\midrule
+PAS & 2{,}3\,mmHg & Estenosis aórtica \\
+PAD & 1{,}6\,mmHg & Hemorragia compensada \\
+Fracción de eyección & 0{,}6 puntos & IC biventricular \\
+Frecuencia cardíaca & 1{,}8\,lpm & Hemorragia compensada \\
+Índice cardíaco & 0{,}03\,L/min/m$^2$ & Hemorragia compensada \\
+PVC & 0{,}6\,mmHg & Shock cardiogénico \\
+Presión de la aurícula izquierda & 1{,}1\,mmHg & HTA + ICFEp \\
+PAP media & 1{,}1\,mmHg & HTA + ICFEp \\
+\bottomrule
+\end{tabular}
+\end{table}

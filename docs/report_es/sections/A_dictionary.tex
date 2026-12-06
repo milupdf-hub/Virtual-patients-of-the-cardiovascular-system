@@ -1,0 +1,79 @@
+\section{Diccionario de datos}
+\label{ap:diccionario}
+
+Archivos:
+\begin{itemize}
+  \item \codigo{data/database_v6_realistic.csv}
+  \item \codigo{data/database_v6_balanced.csv}
+\end{itemize}
+3200 pacientes cada uno, una fila por paciente, 75 columnas. Las dos versiones comparten los
+pacientes de todas las cohortes salvo la hipertensión y la estenosis aórtica, así que no se debe
+entrenar con una y evaluar con la otra sin separar antes los pacientes comunes. Por la misma razón
+no se deben juntar en un solo archivo: 2800 pacientes aparecerían dos veces, los identificadores de
+la hipertensión y la estenosis aórtica se repetirían con personas distintas y los grados de esas
+dos enfermedades quedarían en proporciones que no son ni las reales ni iguales. La base grande
+(\codigo{data/database_v6_large_*.csv}, 32\,000 pacientes en cada versión,
+sección~\ref{sec:base_grande}) tiene las mismas columnas.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{7.4cm}}
+\caption{Columnas de la base de datos v6.}\label{tab:diccionario}\\
+\toprule
+Columna & Unidad & Descripción \\
+\midrule
+\endfirsthead
+\toprule
+Columna & Unidad & Descripción \\
+\midrule
+\endhead
+\multicolumn{3}{l}{\textit{Identificación y etiquetas}} \\
+\codigo{id} & texto & Cohorte en mayúsculas y número, p.\ ej.\ \codigo{SHOCK_HEMORRAGICO_0042} \\
+\codigo{cohorte} & texto & Cohorte con la que se generó el paciente \\
+\codigo{n_enfermedades} & entero & 0 = sano, 1 = una enfermedad, 2 = comorbilidad \\
+\codigo{et_hta}, \codigo{et_icfer}, \codigo{et_icfep}, \codigo{et_ic_derecha}, \codigo{et_htp},
+\codigo{et_estenosis_aortica}, \codigo{et_estenosis_mitral}, \codigo{et_shock_cardiogenico},
+\codigo{et_shock_distributivo}, \codigo{et_hipovolemia}, \codigo{et_shock_hipovolemico} & 0/1 &
+Una etiqueta por enfermedad (\codigo{et_hipovolemia} = hemorragia compensada) \\
+\codigo{modelo} & texto & Versión del modelo \\
+\midrule
+\multicolumn{3}{l}{\textit{Gravedad}} \\
+\codigo{grado} & texto & Hipertensión: \codigo{grado_1}--\codigo{grado_3}; estenosis aórtica:
+\codigo{moderada} o \codigo{grave}; resto: cuarto de gravedad (\codigo{cuarto_1}--\codigo{cuarto_4}) \\
+\codigo{gravedad} & 0--1 & Posición del parámetro principal dentro de su rango (0 = leve, 1 = grave) \\
+\midrule
+\multicolumn{3}{l}{\textit{Perfil}} \\
+\codigo{edad}, \codigo{sexo} & años, H/M & Edad y sexo \\
+\codigo{altura_m}, \codigo{peso_kg} & m, kg & Altura y peso \\
+\codigo{IMC}, \codigo{categoria_IMC} & kg/m$^2$ & Índice de masa corporal y su categoría \\
+\codigo{superficie_m2} & m$^2$ & Superficie corporal (Mosteller) \\
+\codigo{factor_tamano} & --- & Factor de tamaño $s$ (volumen de sangre de Nadler / referencia) \\
+\codigo{fumador}, \codigo{diabetes} & sí/no & Cambian la fisiología (sección~\ref{sec:perfil}) \\
+\codigo{colesterol_alto}, \codigo{sedentario} & sí/no & Se guardan, pero no cambian la fisiología \\
+\midrule
+\multicolumn{3}{l}{\textit{Parámetros del modelo (valores finales usados en la simulación)}} \\
+\codigo{E_es_lvf}, \codigo{E_es_rvf} & mmHg/mL & Contractilidad del ventrículo izquierdo y derecho \\
+\codigo{P_0_lvf}, \codigo{lambda_lvf} & mmHg, 1/mL & Rigidez del ventrículo izquierdo en el llenado \\
+\codigo{R_sys}, \codigo{R_pul} & mmHg$\cdot$s/mL & Resistencias sistémica y pulmonar \\
+\codigo{R_av}, \codigo{R_mt} & mmHg$\cdot$s/mL & Resistencias de las válvulas aórtica y mitral \\
+\codigo{E_es_ao}, \codigo{E_es_vc}, \codigo{E_es_pa} & mmHg/mL & Rigidez de la aorta, la vena cava y la arteria pulmonar \\
+\codigo{period} & s & Duración del latido en reposo \\
+\codigo{Vol_total_mL} & mL & Volumen de sangre tensionado del circuito \\
+\codigo{volumen_extra_patologia_mL} & mL & Volumen añadido por la enfermedad (retención de líquido) \\
+\texttt{factor\_}\textit{parámetro} & --- & Factor aplicado por la enfermedad a ese parámetro (vacío si no lo cambia) \\
+\codigo{perdida_pct}, \codigo{perdida_mL} & \%, mL & Solo hemorragias: sangre perdida \\
+\midrule
+\multicolumn{3}{l}{\textit{Variables clínicas (media de los cinco últimos latidos)}} \\
+\codigo{PAS_mmHg}, \codigo{PAD_mmHg}, \codigo{PAM_mmHg} & mmHg & Tensión arterial sistólica, diastólica y media \\
+\codigo{FC_lpm} & lpm & Frecuencia cardíaca \\
+\codigo{EDV_mL}, \codigo{ESV_mL}, \codigo{VS_mL} & mL & Volúmenes telediastólico, telesistólico y sistólico \\
+\codigo{FE_pct} & \% & Fracción de eyección \\
+\codigo{GC_Lmin}, \codigo{IC_Lmin_m2} & L/min, L/min/m$^2$ & Gasto e índice cardíacos \\
+\codigo{PVC_mmHg} & mmHg & Presión venosa central \\
+\codigo{PAPs_mmHg}, \codigo{PAPd_mmHg}, \codigo{PAPm_mmHg} & mmHg & Presión sistólica, diastólica y media de la arteria pulmonar \\
+\codigo{PAI_mmHg} & mmHg & Presión de la aurícula izquierda ($\approx$ presión de enclavamiento) \\
+\codigo{Grad_Ao_medio_mmHg}, \codigo{Grad_Mi_medio_mmHg} & mmHg & Gradientes medios aórtico y mitral \\
+\codigo{var_PAS_mmHg} & mmHg & Variación de la PAS entre latidos (control de equilibrio) \\
+\codigo{PAS_reposo_mmHg}, \codigo{PAM_reposo_mmHg}, \codigo{FC_reposo_lpm} & mmHg, lpm & Solo
+enfermedades agudas: valores de la misma persona antes del problema \\
+\bottomrule
+\end{longtable}}

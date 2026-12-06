@@ -1,0 +1,102 @@
+\section{El perfil del paciente}
+\label{sec:perfil}
+
+En las primeras versiones de la base de datos todos los pacientes eran, en el fondo, el mismo
+adulto de referencia con algunos parámetros cambiados al azar. Desde la versión v6, cada paciente
+tiene un \emph{perfil}: edad, sexo, altura, peso, tabaco y diabetes (además de colesterol y
+sedentarismo, que se guardan pero no cambian la fisiología). El perfil cambia los parámetros del
+modelo de forma justificada con la literatura.
+
+\subsection{Efecto del perfil sobre el modelo}
+
+\paragraph{Edad.} Con la edad, las arterias se vuelven más rígidas y la resistencia periférica
+aumenta. Se calibraron dos factores, uno para la resistencia sistémica y otro para la rigidez de la
+aorta, de modo que el modelo reproduzca la evolución de la tensión con la edad del estudio de
+Framingham \citep{franklin1997}: la sistólica sube de forma continua y la diastólica sube hasta los
+50--60 años y después baja (tabla~\ref{tab:edad}). La rigidez aórtica calibrada sigue la misma
+forma que la velocidad de onda de pulso de la población sana \citep{refvalues2010}, una fuente
+independiente.
+
+\begin{table}[H]
+\centering\small
+\caption{Factores de la edad (paciente de referencia: 45 años). Entre las edades de la tabla se
+interpola.}
+\label{tab:edad}
+\begin{tabular}{lccccccc}
+\toprule
+Edad (años) & 30 & 40 & 45 & 50 & 60 & 70 & 80 \\
+\midrule
+Resistencia sistémica & 0{,}92 & 0{,}97 & 1 & 1{,}03 & 1{,}08 & 1{,}13 & 1{,}18 \\
+Rigidez de la aorta & 0{,}94 & 0{,}96 & 1 & 1{,}07 & 1{,}29 & 1{,}64 & 2{,}13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Tabaco.} Fumar aumenta la velocidad de onda de pulso un 10\,\% \citep{sazlara2021}; como
+la rigidez es proporcional a su cuadrado, la rigidez de la aorta se multiplica por $1{,}1^2 \approx 1{,}21$.
+
+\paragraph{Diabetes tipo 2.} Los diabéticos sin enfermedad cardiovascular tienen el ventrículo
+izquierdo más rígido \citep{vanheerebeek2008} y una presión de llenado unos 2{,}5\,mmHg más alta
+\citep{zoppini2018, nagueh1997}. Se reproduce con una rigidez diastólica un 6\,\% mayor y 264\,mL más
+de volumen (retención de líquido), que mantienen la tensión sin cambios.
+
+\paragraph{Frecuencia cardíaca.} La frecuencia de reposo se ajusta según el sexo y la edad con los
+valores de referencia de la encuesta NHANES \citep{ostchega2011}: las mujeres tienen unos 2--5 latidos
+por minuto más que los hombres.
+
+\paragraph{Tamaño corporal.} El volumen de sangre se calcula con la fórmula de \citet{nadler1962}
+(altura, peso y sexo). Su cociente con el del paciente de referencia (hombre de 1{,}75\,m y 70\,kg)
+es el factor de tamaño $s$: todos los volúmenes del modelo se multiplican por $s$, y las
+elastancias, rigideces, resistencias e inercias se dividen por $s$. Así las presiones no cambian
+con el tamaño, y el gasto y los volúmenes son proporcionales a él. Por ejemplo, el volumen
+telediastólico de una mujer de tamaño medio es el 75\,\% del de un hombre, como en los valores
+ecocardiográficos de referencia (72\,\%, \citealp{lang2015}). Como el gasto depende del tamaño, se
+compara entre pacientes como \emph{índice cardíaco}: gasto dividido por la superficie corporal
+\citep{mosteller1987}.
+
+\paragraph{Medicamentos.} En el simulador web se pueden aplicar cuatro medicamentos
+(antihipertensivos vasodilatadores, betabloqueantes, diuréticos y dobutamina). Sus factores se
+calibraron para reproducir el efecto medio de los ensayos clínicos
+\citep{law2003, mcalister2009, beregovich1975}. La base de datos no incluye medicamentos.
+
+\subsection{Sorteo del perfil con la población española}
+
+El perfil de cada paciente se sortea para que se parezca a la población española, con los adultos
+de 30 a 79 años (el rango en que se calibró la edad):
+\begin{enumerate}
+  \item \textbf{Sexo y edad}, según la enfermedad. Los sanos y los hipertensos siguen la población
+  del INE de 2025 \citep{ine2025}, combinada con la prevalencia de hipertensión por edad y sexo del
+  estudio Di@bet.es \citep{menendez2016}. En las demás enfermedades, la edad media y el porcentaje
+  de mujeres se toman de registros clínicos (tabla~\ref{tab:edad_sexo}).
+  \item \textbf{Altura}, según el año de nacimiento y el sexo, con la dispersión del estudio
+  español de crecimiento \citep{carrascosa2008}.
+  \item \textbf{Índice de masa corporal}, calibrado para reproducir la obesidad por edad y sexo de
+  la Encuesta de Salud de España 2023 \citep{esde2023}; el peso se deduce de la altura y el IMC.
+  \item \textbf{Tabaco} \citep{esde2023} y \textbf{diabetes} por edad y sexo \citep{soriguer2012}.
+  La diabetes es más probable con sobrepeso (odds ratio 1{,}9) y obesidad (4{,}6)
+  \citep{rojo2020}, sin cambiar la prevalencia total.
+\end{enumerate}
+
+\begin{table}[H]
+\centering\small
+\caption{Edad y sexo de las cohortes con enfermedad, tomados de registros clínicos.}
+\label{tab:edad_sexo}
+\begin{tabularx}{\linewidth}{lccY}
+\toprule
+Enfermedad & Edad media & Mujeres & Fuente \\
+\midrule
+IC con fracción de eyección reducida & 64 & 22\,\% & \citet{chioncel2017} \\
+IC con fracción de eyección conservada & 69 & 48\,\% & \citet{chioncel2017} \\
+IC derecha & 65 & 28\,\% & \citet{chioncel2017} (IC crónica global) \\
+Hipertensión pulmonar & 44 & 69\,\% & \citet{quezada2017} \\
+Estenosis aórtica & 74 & 48\,\% & \citet{gonzalez2019} \\
+Estenosis mitral & 57 & 81\,\% & \citet{iung2003} \\
+Shock cardiogénico & 67 & 26\,\% & \citet{harjola2015} \\
+Shock distributivo & 63 & 34\,\% & \citet{azkarate2012} \\
+Hemorragia y shock hemorrágico & 47 & 21\,\% & \citet{chico2016} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Como el modelo solo está calibrado entre 30 y 79 años, las cohortes de pacientes mayores quedan algo
+más jóvenes que en los registros (por ejemplo, 70 años de media en la estenosis aórtica frente a 74).

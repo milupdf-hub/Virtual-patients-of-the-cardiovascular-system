@@ -1,0 +1,174 @@
+\section{Validation}
+\label{sec:validacion}
+
+The validation answers two questions: whether the model is correctly programmed (internal
+validation) and whether the patients it generates resemble real patients (external validation).
+
+\subsection{Internal validation}
+
+\begin{table}[H]
+\centering\small
+\caption{Internal validation of the model.}
+\label{tab:val_interna}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{5.2cm}Y}
+\toprule
+Comparison & Result \\
+\midrule
+Corrected Smith model versus the original article & 116/79\,mmHg (article: 120/80); when systemic
+resistance is doubled, 164/132 (article: 165/130) \\
+Corrected model versus the reference simulation of the group's previous work & Error (99th
+percentile) below 0.3\,\% of the peak in pressures and volumes \\
+Python version versus OpenCOR & Differences below 0.3\,\% of the peak; the generated CellML matches
+Python with an error of $10^{-11}$ \\
+Baroreflex versus \citet{ursino1998} (10\,\% haemorrhage in 5\,s) & Mean pressure $-11$\,\%
+(Ursino: $-10$\,\%), cardiac output $-13$\,\% ($-16$\,\%), resistance $+4$\,\% ($+9$\,\%), heart
+rate $+6$\,\% ($+9$\,\%); venoconstriction is the most important mechanism, as in the article \\
+Final model versus the classification of haemorrhage \citep{atls2018} & Blood pressure maintained up
+to 25\,\% loss (classes I--II), hypotension with tachycardia at 30--35\,\% (class III) and collapse
+at 40\,\% (class IV) \\
+Web simulator versus OpenCOR (160 patients of database v6) & Maximum difference of 0.1\,mmHg in
+blood pressure and 0.05\,bpm in heart rate \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{External validation}
+
+Each cohort was compared with published values from real patients with the same disease:
+registries, clinical trials and guidelines (62 comparisons with 15 sources). The criterion is one
+of plausibility: the model median must fall within the published mean $\pm$ one standard deviation,
+or within the normal range. It is not a statistical test, because each study measures at a
+different time (on arrival, under treatment) and with different techniques.
+
+In the first comparison (database v6 of 18 November 2026), \textbf{42 of the 62 comparisons} were
+within range. The variables that define each disease matched: the gradient of severe aortic
+stenosis \citep{deazevedo2023}, the left-sided pressures of heart failure
+\citep{escape2005, gorter2018}, the cardiac index and mean blood pressure in septic shock
+\citep{hamzaoui2010} and the normal values of healthy subjects
+\citep{lang2015, kovacs2009, humbert2022}.
+
+There were three recurring differences:
+\begin{enumerate}
+  \item \textbf{Low central venous pressure in left heart failure and cardiogenic shock}
+  (3--5\,mmHg versus 12--14 in real patients). In the model, the disease affected only the left
+  heart; clinically, the right ventricle is affected in 18--38\,\% of these patients
+  \citep{gorter2016, melenovsky2014, gentile2025, lala2018, bosch2017}.
+  \item \textbf{No tachycardia in cardiogenic and septic shock} (75--77\,bpm versus 90--105;
+  \citealp{harjola2015, dumas2019}), because they were simulated with the baroreflex at rest. In
+  haemorrhage, heart rate does rise, although less than in the ATLS table, which matches real trauma
+  patients \citep{mutschler2013}.
+  \item \textbf{Somewhat low ejection fraction with pressure overload} (hypertension and severe
+  aortic stenosis): the model lacks the hypertrophy that maintains it in reality.
+\end{enumerate}
+
+\subsection{Fixes}
+
+Before changing the generators, each fix was tested in Python with the same 40 patients of each
+cohort, simulated with and without the change:
+\begin{itemize}
+  \item \textbf{Left heart failure}: right ventricle affected in one out of three patients and
+  600\,mL more fluid retention. Venous pressure rises from about 4.5 to 8\,mmHg (10--12 in patients
+  with an affected right ventricle) without changing left atrial pressure. With more fluid alone,
+  pulmonary pressure soared.
+  \item \textbf{Cardiogenic shock}: it is acute, so it is simulated with the baroreflex active, like
+  haemorrhage. Heart rate rises from 75 to 92\,bpm (90 in the CardShock registry,
+  \citealp{harjola2015}). In a second round (26 November), left ventricular contractility was made
+  less extreme ($\times$0.22--0.4 instead of $\times$0.15--0.3): with such a weak heart, the reflex
+  constricted the vessels and a third of the patients ended up with an EF below 15\,\%.
+  \item \textbf{Distributive shock}: baseline heart rate 25\,bpm higher (because of fever and
+  inflammation, which the model does not have) and stronger vasodilation. Heart rate rises from 74
+  to 99\,bpm (105 in real patients). In the second round, vasodilation was made somewhat smaller
+  ($\times$0.32--0.5) so that diastolic pressure did not fall so much. A more compliant aorta fitted
+  even better, but it goes against the published evidence: in septic shock, arterial compliance
+  decreases \citep{carrara2020}.
+  \item \textbf{Haemorrhagic shock}: veins that flatten when they empty were tested, so that venous
+  pressure does not fall below zero. The negative pressure disappears, but the empty vein keeps
+  delivering blood like a bottomless reservoir: losing 30 or 35\,\% of the blood gives the same
+  patient. Doing it properly requires modelling how a collapsed vein limits flow and recalibrating
+  the haemorrhage, so the model was kept.
+\end{itemize}
+
+\subsection{Result with the regenerated database}
+
+With the fixes, the six affected cohorts were regenerated in OpenCOR (25 and 26 November 2026): heart
+failure with reduced and preserved EF, cardiogenic and distributive shock, and the comorbidities
+HTN + HFpEF and HTN + HFrEF. Now \textbf{44 of the 62 comparisons} are within range
+(Table~\ref{tab:val_regenerada} and Figure~\ref{fig:validacion}).
+
+\begin{table}[H]
+\centering\small
+\caption{What changes with the fixes (medians).}
+\label{tab:val_regenerada}
+\begin{tabular}{llccc}
+\toprule
+Cohort & Variable & 18 Nov & Final database & Real patients \\
+\midrule
+HFrEF & CVP (mmHg) & 4.4 & 7.5 & 14 $\pm$ 10 \\
+HFpEF & CVP (mmHg) & 4.6 & 7.3 & 12 $\pm$ 4.4 \\
+HTN + HFpEF & CVP (mmHg) & 5.3 & 8.7 & 12 $\pm$ 4.4 \\
+Cardiogenic shock & HR (bpm) & 75 & 83 & 90 $\pm$ 28 \\
+Cardiogenic shock & SBP (mmHg) & 65 & 82 & 78 $\pm$ 14 \\
+Cardiogenic shock & EF (\%) & 22 & 24 & 33 $\pm$ 14 \\
+Cardiogenic shock & Wedge (mmHg) & 29 & 27 & 24 \\
+Cardiogenic shock & CVP (mmHg) & 3.2 & 5.1 & 13.9 \\
+Distributive shock & HR (bpm) & 77 & 98 & 105 (89--121) \\
+Distributive shock & CI (L/min/m$^2$) & 3.1 & 3.6 & 3.2 $\pm$ 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{The shocks now resemble real patients}: in cardiogenic shock, blood pressure (82
+  versus 78\,mmHg), heart rate (83 versus 90\,bpm), EF (24 versus 33\,\%) and wedge pressure (27
+  versus 24\,mmHg) are within range; in septic shock, heart rate (98 versus 105) and mean blood
+  pressure (58 versus 54).
+  \item \textbf{Venous pressure in left heart failure rises to 7--9\,mmHg} (between a third and
+  three quarters of the patients, depending on the cohort, above the 95th percentile of healthy
+  subjects), but it remains below the 12--14\,mmHg of the registries. In cardiogenic shock it rises
+  little (5 versus 14): raising it further would require affecting the right ventricle in almost all
+  patients, whereas in the registries it is affected in 37--38\,\% \citep{lala2018}. It remains a
+  limitation.
+  \item \textbf{Side effect}: wedge pressure rises in HFpEF (28 versus 20\,mmHg in
+  \citealp{gorter2018}).
+  \item Compared with 18 November, the venous pressure of HTN + HFpEF, the wedge pressure of
+  cardiogenic shock and the heart rate of septic shock come within range; the systolic pressure of
+  HFrEF falls out, by a very small margin (101 versus the limit of 101.6\,mmHg).
+  \item Unchanged: the somewhat low EF with pressure overload, the low blood pressure and cardiac
+  output of HFpEF alone (the HTN + HFpEF cohort is closer to real HFpEF, which is almost always
+  hypertensive) and the mild pulmonary hypertension (Section~\ref{sec:limitaciones}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/validation_v6.png}
+\caption{External validation of the final database v6 (26 November 2026). Grey bar: real patients
+(mean $\pm$ standard deviation or normal range); tick: published mean; blue dot: model median with
+its interquartile range.}
+\label{fig:validacion}
+\end{figure}
+
+\subsection{Values outside physiology}
+
+Impossible or very rare values in a living patient were also searched for (not counting those
+typical of each disease). They appear mainly in the shocks:
+\begin{itemize}
+  \item \textbf{Haemorrhagic shock}: almost all patients have a slightly negative mean central venous
+  pressure (down to $-2$\,mmHg). In the model, veins do not collapse when they empty, so their
+  pressure can fall below zero; in reality it would stay around zero. Making them collapsible
+  requires a larger change to the model (see the fixes), so it is left as a limitation
+  (Section~\ref{sec:limitaciones}): in practice it is a venous pressure of zero, within the
+  measurement error of $\pm$2\,mmHg used in the AI use case.
+  \item \textbf{Cardiogenic shock}: before the fixes, a third of the patients had a systolic
+  pressure below 60\,mmHg and one in four a cardiac index below 1; in the final database, 3 and 6 out
+  of 200. There remain 6 patients with an EF below 15\,\% and 10 with a wedge pressure above
+  35\,mmHg (pulmonary oedema, possible in shock).
+  \item \textbf{Distributive shock}: diastolic pressure below 30\,mmHg in 39\,\% of the patients
+  before the fixes and in 24\,\% in the final database, because with such a low resistance the aorta
+  empties very quickly between beats. In real patients it is also low: before noradrenaline, equal
+  to or below 40\,mmHg in 64\,\% \citep{hamzaoui2010}; in the model, in 77\,\%.
+  \item \textbf{Stable heart failure}: with the added fluid, between 8 and 14\,\% of the patients of
+  HFpEF, HTN + HFpEF and HTN + HFrEF had a wedge pressure above 35\,mmHg, typical of decompensated
+  heart failure with pulmonary oedema. Since these cohorts represent stable patients, those patients
+  are discarded and the three cohorts were generated again; the medians hardly change. In
+  cardiogenic shock, which is acute, pulmonary oedema is expected and the filter is not applied.
+\end{itemize}

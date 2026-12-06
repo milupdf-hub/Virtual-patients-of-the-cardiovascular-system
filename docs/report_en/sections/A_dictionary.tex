@@ -1,0 +1,82 @@
+\section{Data dictionary}
+\label{ap:diccionario}
+
+Files:
+\begin{itemize}
+  \item \codigo{data/database_v6_realistic.csv}
+  \item \codigo{data/database_v6_balanced.csv}
+\end{itemize}
+3200 patients each, one row per patient, 75 columns. The two versions share the patients of all
+cohorts except hypertension and aortic stenosis, so one should not train on one and evaluate on the
+other without first separating the common patients. For the same reason they should not be merged
+into a single file: 2800 patients would appear twice, the identifiers of hypertension and aortic
+stenosis would be repeated with different people, and the grades of those two diseases would end up
+in proportions that are neither the real ones nor equal. The large database
+(\codigo{data/database_v6_large_*.csv}, 32\,000 patients in each version,
+Section~\ref{sec:base_grande}) has the same columns.
+
+Column names and text values are in Spanish, as in the files.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{7.4cm}}
+\caption{Columns of database v6.}\label{tab:diccionario}\\
+\toprule
+Column & Unit & Description \\
+\midrule
+\endfirsthead
+\toprule
+Column & Unit & Description \\
+\midrule
+\endhead
+\multicolumn{3}{l}{\textit{Identification and labels}} \\
+\codigo{id} & text & Cohort in capital letters and number, e.g.\ \codigo{SHOCK_HEMORRAGICO_0042} \\
+\codigo{cohorte} & text & Cohort with which the patient was generated \\
+\codigo{n_enfermedades} & integer & 0 = healthy, 1 = one disease, 2 = comorbidity \\
+\codigo{et_hta}, \codigo{et_icfer}, \codigo{et_icfep}, \codigo{et_ic_derecha}, \codigo{et_htp},
+\codigo{et_estenosis_aortica}, \codigo{et_estenosis_mitral}, \codigo{et_shock_cardiogenico},
+\codigo{et_shock_distributivo}, \codigo{et_hipovolemia}, \codigo{et_shock_hipovolemico} & 0/1 &
+One label per disease (\codigo{et_hipovolemia} = compensated haemorrhage) \\
+\codigo{modelo} & text & Version of the model \\
+\midrule
+\multicolumn{3}{l}{\textit{Severity}} \\
+\codigo{grado} & text & Hypertension: \codigo{grado_1}--\codigo{grado_3}; aortic stenosis:
+\codigo{moderada} (moderate) or \codigo{grave} (severe); others: severity quarter
+(\codigo{cuarto_1}--\codigo{cuarto_4}) \\
+\codigo{gravedad} & 0--1 & Position of the main parameter within its range (0 = mild, 1 = severe) \\
+\midrule
+\multicolumn{3}{l}{\textit{Profile}} \\
+\codigo{edad}, \codigo{sexo} & years, H/M & Age and sex (H = man, M = woman) \\
+\codigo{altura_m}, \codigo{peso_kg} & m, kg & Height and weight \\
+\codigo{IMC}, \codigo{categoria_IMC} & kg/m$^2$ & Body mass index and its category \\
+\codigo{superficie_m2} & m$^2$ & Body surface area (Mosteller) \\
+\codigo{factor_tamano} & --- & Size factor $s$ (Nadler blood volume / reference) \\
+\codigo{fumador}, \codigo{diabetes} & yes/no & Smoker and diabetes; they change the physiology (Section~\ref{sec:perfil}) \\
+\codigo{colesterol_alto}, \codigo{sedentario} & yes/no & High cholesterol and physical inactivity; stored, but they do not change the physiology \\
+\midrule
+\multicolumn{3}{l}{\textit{Model parameters (final values used in the simulation)}} \\
+\codigo{E_es_lvf}, \codigo{E_es_rvf} & mmHg/mL & Contractility of the left and right ventricle \\
+\codigo{P_0_lvf}, \codigo{lambda_lvf} & mmHg, 1/mL & Stiffness of the left ventricle during filling \\
+\codigo{R_sys}, \codigo{R_pul} & mmHg$\cdot$s/mL & Systemic and pulmonary resistances \\
+\codigo{R_av}, \codigo{R_mt} & mmHg$\cdot$s/mL & Resistances of the aortic and mitral valves \\
+\codigo{E_es_ao}, \codigo{E_es_vc}, \codigo{E_es_pa} & mmHg/mL & Stiffness of the aorta, the vena cava and the pulmonary artery \\
+\codigo{period} & s & Resting beat duration \\
+\codigo{Vol_total_mL} & mL & Stressed blood volume of the circuit \\
+\codigo{volumen_extra_patologia_mL} & mL & Volume added by the disease (fluid retention) \\
+\texttt{factor\_}\textit{parameter} & --- & Factor applied by the disease to that parameter (empty if it does not change it) \\
+\codigo{perdida_pct}, \codigo{perdida_mL} & \%, mL & Haemorrhages only: blood lost \\
+\midrule
+\multicolumn{3}{l}{\textit{Clinical variables (mean of the last five beats)}} \\
+\codigo{PAS_mmHg}, \codigo{PAD_mmHg}, \codigo{PAM_mmHg} & mmHg & Systolic, diastolic and mean arterial pressure \\
+\codigo{FC_lpm} & bpm & Heart rate \\
+\codigo{EDV_mL}, \codigo{ESV_mL}, \codigo{VS_mL} & mL & End-diastolic, end-systolic and stroke volumes \\
+\codigo{FE_pct} & \% & Ejection fraction \\
+\codigo{GC_Lmin}, \codigo{IC_Lmin_m2} & L/min, L/min/m$^2$ & Cardiac output and cardiac index \\
+\codigo{PVC_mmHg} & mmHg & Central venous pressure \\
+\codigo{PAPs_mmHg}, \codigo{PAPd_mmHg}, \codigo{PAPm_mmHg} & mmHg & Systolic, diastolic and mean pulmonary artery pressure \\
+\codigo{PAI_mmHg} & mmHg & Left atrial pressure ($\approx$ wedge pressure) \\
+\codigo{Grad_Ao_medio_mmHg}, \codigo{Grad_Mi_medio_mmHg} & mmHg & Mean aortic and mitral gradients \\
+\codigo{var_PAS_mmHg} & mmHg & Beat-to-beat variation of SBP (equilibrium check) \\
+\codigo{PAS_reposo_mmHg}, \codigo{PAM_reposo_mmHg}, \codigo{FC_reposo_lpm} & mmHg, bpm & Acute
+diseases only: values of the same person before the problem \\
+\bottomrule
+\end{longtable}}

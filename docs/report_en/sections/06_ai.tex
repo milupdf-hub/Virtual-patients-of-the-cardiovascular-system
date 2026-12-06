@@ -1,0 +1,113 @@
+\section{Use case: artificial intelligence for diagnosis}
+\label{sec:ia}
+
+\subsection{Question}
+
+Given a virtual patient, can an algorithm recognise which diseases they have (there may be two at
+once)? And how much does accuracy improve as more tests become available, as in the real diagnostic
+pathway?
+
+\subsection{Design}
+
+\paragraph{Levels of information.}
+\begin{enumerate}
+  \item \textbf{Consultation}: systolic, diastolic and mean blood pressure and heart rate.
+  \item \textbf{+ Echocardiogram}: volumes and ejection fraction, cardiac output and cardiac index,
+  valve gradients and estimated pulmonary systolic pressure.
+  \item \textbf{+ Catheterisation}: central venous pressure, left atrial pressure (wedge) and
+  diastolic and mean pulmonary artery pressures.
+\end{enumerate}
+
+\paragraph{Data.} The algorithm is evaluated on 25\,\% of each cohort (and of each grade) of the
+realistic version, and is trained on the balanced version without those patients; it was checked
+that no evaluation patient appears in the training set.
+
+\paragraph{Measurement noise.} Real measurements have errors, so noise with the standard deviation
+published for each technique is added to each variable (Table~\ref{tab:ruido}).
+
+\begin{table}[H]
+\centering\small
+\caption{Measurement noise (standard deviation of the error) and its source.}
+\label{tab:ruido}
+\begin{tabularx}{\linewidth}{lcY}
+\toprule
+Measurement & Error & Source \\
+\midrule
+Blood pressure & 5\,mmHg & Validation standard for blood pressure monitors \citep{stergiou2018} \\
+Left ventricular volumes & 10\,\% & Reproducibility of echocardiography \citep{thavendiranathan2013} \\
+Ejection fraction & 4 points & \citet{thavendiranathan2013} \\
+Cardiac output and index & 15\,\% & \citet{critchley1999, cecconi2009} \\
+Valve gradients (Doppler) & 8\,\% & \citet{moura2011} \\
+Pulmonary systolic pressure (echo) & 20\,mmHg & Echo versus catheterisation \citep{fisher2009} \\
+Wedge pressure & 3\,mmHg & \citet{ryan2012} \\
+Other catheterisation pressures & 2\,mmHg & Error due to transducer height \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Algorithm and metrics.} A \emph{random forest} \citep{breiman2001} with one 0/1 output
+per disease (300 trees, \emph{scikit-learn}, \citealp{pedregosa2011}). The F1 score of each disease
+is measured (0 = never detects it, 1 = perfect), as well as the percentage of patients with the
+complete combination of diseases correct.
+
+\subsection{Results}
+
+\begin{table}[H]
+\centering\small
+\caption{Patients with all their diseases correctly recognised, according to the available
+information (final database v6, 26 November 2026, with measurement noise).}
+\label{tab:ia_global}
+\begin{tabular}{lcc}
+\toprule
+Level & Complete combination correct & Mean F1 \\
+\midrule
+1. Consultation & 25.7\,\% & 0.31 \\
+2. + Echocardiogram & 70.2\,\% & 0.76 \\
+3. + Catheterisation & 90.0\,\% & 0.94 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With the database before the validation fixes (18 November), the result was similar: 27.9\,\% with
+the consultation, 73.3\,\% with the echocardiogram and 91.8\,\% with catheterisation. The small
+decrease is mainly due to cardiogenic shock, which is now less severe and more similar to
+decompensated heart failure with reduced EF.
+
+The diseases fall into three diagnostic levels, consistent with clinical practice:
+\begin{enumerate}
+  \item \textbf{Recognised at the consultation}: hypertension and distributive shock, which are
+  defined by blood pressure (and in shock, by tachycardia with a very low diastolic pressure).
+  \item \textbf{The echocardiogram is needed} for those seen in the ejection fraction or in the
+  gradients: heart failure with reduced ejection fraction, aortic and mitral stenosis, and
+  cardiogenic and hypovolaemic shock. With blood pressure and pulse alone, cardiogenic shock is
+  confused with a healthy patient or with hypovolaemic shock; the echocardiogram separates them (F1
+  0.86 and 0.93), as in clinical practice.
+  \item \textbf{Catheterisation is needed} for those recognised by the filling pressures: heart
+  failure with preserved ejection fraction, right heart failure, compensated haemorrhage and
+  pulmonary hypertension. With the real error of the pulmonary pressure estimated by echo, pulmonary
+  hypertension is hardly recognised with the echocardiogram (F1 0.04) but is with catheterisation
+  (0.90): clinically, echo is used for screening and the diagnosis is confirmed by right heart
+  catheterisation.
+\end{enumerate}
+
+Other results:
+\begin{itemize}
+  \item \textbf{A normal blood pressure does not rule out heart disease}: with the consultation
+  alone, most diseases are classified as ``healthy''.
+  \item \textbf{Hypertension hides the second disease}: in the comorbidities, the consultation only
+  detects hypertension. This effect can only be studied because the database includes
+  comorbidities.
+  \item \textbf{Knowing the patient's profile hardly helps}, because the effect of age and size is
+  already contained in the measurements.
+  \item \textbf{Accuracy is the same in men and women}.
+  \item \textbf{Training on the balanced or on the realistic version} gives similar results.
+\end{itemize}
+
+\subsection{Caveats}
+
+Part of the accuracy is circular: several cohorts were defined with a threshold on a variable that
+the algorithm uses (for example, aortic gradient $\geq 20$\,mmHg), so an F1 close to 1 is partly
+expected. The most informative results are what each level fails to detect and the jump between
+levels. In addition, the simulated echocardiogram is incomplete (it does not include the right
+ventricle or the vena cava), a single data split was used and the proportion between diseases is
+not that of a real population.

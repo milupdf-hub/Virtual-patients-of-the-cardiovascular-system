@@ -1,0 +1,102 @@
+\section{The patient profile}
+\label{sec:perfil}
+
+In the first versions of the database, all patients were, at heart, the same reference adult with a
+few parameters changed at random. Since version v6, each patient has a \emph{profile}: age, sex,
+height, weight, smoking and diabetes (as well as cholesterol and physical inactivity, which are
+stored but do not change the physiology). The profile changes the model parameters in a way
+justified by the literature.
+
+\subsection{Effect of the profile on the model}
+
+\paragraph{Age.} With age, the arteries become stiffer and peripheral resistance increases. Two
+factors were calibrated, one for systemic resistance and another for aortic stiffness, so that the
+model reproduces the evolution of blood pressure with age in the Framingham study
+\citep{franklin1997}: systolic pressure rises continuously and diastolic pressure rises until age
+50--60 and then falls (Table~\ref{tab:edad}). The calibrated aortic stiffness follows the same
+shape as the pulse wave velocity of the healthy population \citep{refvalues2010}, an independent
+source.
+
+\begin{table}[H]
+\centering\small
+\caption{Age factors (reference patient: 45 years). Values are interpolated between the ages in
+the table.}
+\label{tab:edad}
+\begin{tabular}{lccccccc}
+\toprule
+Age (years) & 30 & 40 & 45 & 50 & 60 & 70 & 80 \\
+\midrule
+Systemic resistance & 0.92 & 0.97 & 1 & 1.03 & 1.08 & 1.13 & 1.18 \\
+Aortic stiffness & 0.94 & 0.96 & 1 & 1.07 & 1.29 & 1.64 & 2.13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Smoking.} Smoking increases pulse wave velocity by 10\,\% \citep{sazlara2021}; since
+stiffness is proportional to its square, aortic stiffness is multiplied by $1.1^2 \approx 1.21$.
+
+\paragraph{Type 2 diabetes.} Diabetic patients without cardiovascular disease have a stiffer left
+ventricle \citep{vanheerebeek2008} and a filling pressure about 2.5\,mmHg higher
+\citep{zoppini2018, nagueh1997}. This is reproduced with a 6\,\% higher diastolic stiffness and
+264\,mL more volume (fluid retention), which keep blood pressure unchanged.
+
+\paragraph{Heart rate.} The resting heart rate is adjusted for sex and age with the reference values
+of the NHANES survey \citep{ostchega2011}: women have about 2--5 beats per minute more than men.
+
+\paragraph{Body size.} Blood volume is calculated with the formula of \citet{nadler1962} (height,
+weight and sex). Its ratio to that of the reference patient (a man of 1.75\,m and 70\,kg) is the
+size factor $s$: all model volumes are multiplied by $s$, and the elastances, stiffnesses,
+resistances and inertances are divided by $s$. In this way pressures do not change with size, and
+cardiac output and volumes are proportional to it. For example, the end-diastolic volume of a woman
+of average size is 75\,\% of that of a man, as in the echocardiographic reference values (72\,\%,
+\citealp{lang2015}). Since cardiac output depends on size, it is compared between patients as the
+\emph{cardiac index}: output divided by body surface area \citep{mosteller1987}.
+
+\paragraph{Medications.} In the web simulator, four medications can be applied (vasodilator
+antihypertensives, beta-blockers, diuretics and dobutamine). Their factors were calibrated to
+reproduce the mean effect observed in clinical trials \citep{law2003, mcalister2009, beregovich1975}.
+The database does not include medications.
+
+\subsection{Drawing the profile from the Spanish population}
+
+Each patient's profile is drawn so that it resembles the Spanish population, using adults aged 30
+to 79 (the range in which age was calibrated):
+\begin{enumerate}
+  \item \textbf{Sex and age}, according to the disease. Healthy and hypertensive subjects follow the
+  2025 population of the INE (Spanish National Statistics Institute) \citep{ine2025}, combined with
+  the prevalence of hypertension by age and sex from the Di@bet.es study \citep{menendez2016}. For
+  the other diseases, the mean age and the percentage of women are taken from clinical registries
+  (Table~\ref{tab:edad_sexo}).
+  \item \textbf{Height}, according to year of birth and sex, with the dispersion of the Spanish
+  growth study \citep{carrascosa2008}.
+  \item \textbf{Body mass index}, calibrated to reproduce obesity by age and sex in the 2023
+  Spanish Health Survey \citep{esde2023}; weight is derived from height and BMI.
+  \item \textbf{Smoking} \citep{esde2023} and \textbf{diabetes} by age and sex \citep{soriguer2012}.
+  Diabetes is more likely with overweight (odds ratio 1.9) and obesity (4.6) \citep{rojo2020},
+  without changing the overall prevalence.
+\end{enumerate}
+
+\begin{table}[H]
+\centering\small
+\caption{Age and sex of the disease cohorts, taken from clinical registries.}
+\label{tab:edad_sexo}
+\begin{tabularx}{\linewidth}{lccY}
+\toprule
+Disease & Mean age & Women & Source \\
+\midrule
+HF with reduced ejection fraction & 64 & 22\,\% & \citet{chioncel2017} \\
+HF with preserved ejection fraction & 69 & 48\,\% & \citet{chioncel2017} \\
+Right HF & 65 & 28\,\% & \citet{chioncel2017} (overall chronic HF) \\
+Pulmonary hypertension & 44 & 69\,\% & \citet{quezada2017} \\
+Aortic stenosis & 74 & 48\,\% & \citet{gonzalez2019} \\
+Mitral stenosis & 57 & 81\,\% & \citet{iung2003} \\
+Cardiogenic shock & 67 & 26\,\% & \citet{harjola2015} \\
+Distributive shock & 63 & 34\,\% & \citet{azkarate2012} \\
+Haemorrhage and haemorrhagic shock & 47 & 21\,\% & \citet{chico2016} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Since the model is only calibrated between 30 and 79 years, the cohorts of older patients are
+somewhat younger than in the registries (for example, a mean of 70 years in aortic stenosis versus
+74).

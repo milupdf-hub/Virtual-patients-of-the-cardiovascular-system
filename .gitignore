@@ -1,0 +1,30 @@
+# System files
+.DS_Store
+
+# Python and Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# Full OpenCOR exports and temporary files of the generation
+data/raw/
+data/*_last_candidate.json
+
+# LaTeX auxiliary files
+docs/report*/*.aux
+docs/report*/*.bbl
+docs/report*/*.blg
+docs/report*/*.log
+docs/report*/*.out
+docs/report*/*.toc
+docs/report*/*.fls
+docs/report*/*.fdb_latexmk
+docs/report*/main.pdf
+
+# Intermediate results of the Hércules cluster (the merged database goes in data/)
+large_database/results/
+large_database/logs/
+sensitivity/samples.npz
+sensitivity/results/
+sensitivity/logs/

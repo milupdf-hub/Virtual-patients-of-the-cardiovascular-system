@@ -1,0 +1,200 @@
+\section{The cardiovascular model}
+\label{sec:modelo}
+
+\subsection{Model of Smith et al. (2004)}
+
+The model of \citet{smith2004} is a \emph{lumped-parameter} model: it represents the circulation as
+six elastic compartments connected by resistances and valves (Figure~\ref{fig:circuito}). Each
+compartment has a blood volume and a pressure, and blood flows from one to another according to the
+pressure difference.
+
+\begin{figure}[H]
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c}
+\fbox{\begin{minipage}{0.86\linewidth}\centering\small
+vena cava $\xrightarrow{\text{tricuspid}}$ right ventricle $\xrightarrow{\text{pulmonary}}$
+pulmonary artery $\xrightarrow{R_{pul}}$ pulmonary vein\\[4pt]
+$\xrightarrow{\text{mitral}}$ left ventricle $\xrightarrow{\text{aortic}}$ aorta
+$\xrightarrow{R_{sys}}$ vena cava
+\end{minipage}}
+\end{tabular}
+\caption{Circuit of the Smith model: two ventricles that interact through the septum and the
+pericardium, four vessels and four valves. $R_{sys}$ and $R_{pul}$ are the systemic and pulmonary
+resistances.}
+\label{fig:circuito}
+\end{figure}
+
+\paragraph{Ventricles.} The pressure of each ventricle combines an active part (contraction) and a
+passive part (filling), weighted by an activation function $e(t)$ that equals 1 in systole and 0 in
+diastole:
+\begin{equation}
+P_{v}(t) = e(t)\,E_{es}\,V + \bigl(1-e(t)\bigr)\,P_0\left(e^{\lambda V}-1\right) + P_{peri},
+\qquad e(t) = A\,e^{-B\,(t-C)^2}
+\end{equation}
+where $E_{es}$ is the end-systolic elastance (\emph{contractility}), $P_0$ and $\lambda$ describe
+the stiffness during filling, and $P_{peri}$ is the pericardial pressure. The two ventricles share
+the septum, whose volume is obtained at each instant by solving a pressure-balance equation, so
+that what happens to one ventricle affects the other.
+
+\paragraph{Vessels.} The aorta, the vena cava and the pulmonary artery and vein have a linear
+pressure--volume relationship, $P = E\,V$, where $E$ is their elastance (stiffness).
+
+\paragraph{Flows and valves.} Between vessels, the flow is $Q = \Delta P / R$. The valves also have
+inertia: while open, $L\,\mathrm{d}Q/\mathrm{d}t = \Delta P - R\,Q$; they close when the flow
+reverses.
+
+\paragraph{Units.} The CellML file labels pressures in kPa, but the values correspond to mmHg;
+throughout the document, pressures are given in mmHg, volumes in mL and resistances in
+mmHg$\cdot$s/mL.
+
+\subsection{Correction of the CellML implementation}
+
+The version in the \emph{Physiome Model Repository} programmed the cardiac cycle with 13
+conditional cases, one per beat, so the simulation stopped at 9.75\,s. They were replaced by a time
+within the beat $\tau = t - T\lfloor t/T \rfloor$ and, later, by a \emph{phase} that advances with
+the heart rate, $\mathrm{d}\varphi/\mathrm{d}t = 1/T(t)$, so that the period $T$ can change from
+beat to beat when the baroreflex acts.
+
+\subsection{Carotid baroreflex (Ursino, 1998)}
+
+The Smith model has no regulation: if a patient loses blood, their heart rate does not change. Other
+models available in CellML were reviewed; none included a human baroreflex that could be used
+directly (the CellML version of the model of \citet{heldt2002}, for example, has a fixed heart
+rate). For this reason, the carotid baroreflex of \citet{ursino1998}, with its equations and
+parameters, was added to the Smith model:
+
+\begin{itemize}
+  \item \textbf{Afferent pathway}: the baroreceptors of the carotid sinus convert arterial pressure
+  into a firing frequency.
+  \item \textbf{Efferent pathways}: sympathetic and vagal.
+  \item \textbf{Effectors}: contractility of both ventricles, systemic resistance, unstressed volume
+  of the veins (venoconstriction) and heart period.
+\end{itemize}
+
+Three adaptations were needed to join the two models:
+\begin{enumerate}
+  \item Ursino's effectors are applied as \emph{relative factors} on Smith's parameters (for
+  example, contractility is multiplied by the ratio between its current value and its resting
+  value).
+  \item The set point of the reflex is each patient's resting mean arterial pressure
+  (\emph{resetting}), and the reflex is calibrated with the patient's own pulsatile pressure, so
+  that nothing changes at rest.
+  \item OpenCOR does not support pure delays, so Ursino's delays are approximated with first-order
+  filters.
+\end{enumerate}
+
+\subsection{Final model (Smith + baroreflex)}
+
+With the baroreflex, two problems of the original model appeared during haemorrhage: blood pressure
+fell too early and the model collapsed with moderate losses. The final model (in the repository,
+\codigo{model/smith_v5.cellml}, fifth version of the model) adds three changes, all justified by
+the literature:
+\begin{enumerate}
+  \item \textbf{Systole that shortens as heart rate rises}
+  ($T_{sys} = 0.5 - 0.075/T$, \citealp{ursino1998}): without it, cardiac output fell when the heart
+  rate rose.
+  \item \textbf{Realistic filling pressures}: in the original model, the central venous pressure
+  and the left atrial pressure were about 2\,mmHg (normal: 2--8 and 6--12\,mmHg). The venous
+  elastances and the diastolic stiffness of both ventricles were adjusted, Ursino's stressed volume
+  was used (1860\,mL instead of 1500) and a normal pulmonary resistance of 1.3 Wood units
+  \citep{humbert2022}.
+  \item \textbf{Systemic resistance} adjusted for a blood pressure of 120/80\,mmHg.
+\end{enumerate}
+
+\begin{table}[H]
+\centering\small
+\caption{Nominal patient of the final model at rest.}
+\label{tab:nominal}
+\begin{tabular}{lcc}
+\toprule
+Variable & Final model & Normal value \\
+\midrule
+Blood pressure (mmHg) & 120/81 & 90--139 / 60--89 \\
+Heart rate (bpm) & 80 & 60--100 \\
+Cardiac output (L/min) & 5.5 & 4--8 \\
+Ejection fraction (\%) & 60 & 55--70 \\
+Central venous pressure (mmHg) & 5.2 & 2--8 \\
+Left atrial pressure (mmHg) & 9.7 & 6--12 \\
+Mean pulmonary artery pressure (mmHg) & 16.9 & $<20$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Simulation}
+
+All simulations use the fourth-order Runge--Kutta method with a step of 1\,ms: OpenCOR's default
+integrator (CVODE) failed at the valve discontinuities. A patient with a chronic disease is
+simulated for 60\,s, and their clinical variables are the mean of the last five complete beats,
+once equilibrium is reached.
+
+In addition to the CellML version for OpenCOR, the model was programmed in Python (for the
+analyses) and in JavaScript (for the web simulator). The three versions give the same results
+(Section~\ref{sec:validacion}).
+
+\subsection{Global sensitivity}
+\label{sec:sensibilidad}
+
+To find out which parameters explain the differences between patients, a variance-based global
+sensitivity analysis was performed (Sobol indices; \citealp{sobol2001}). The inputs are the 13
+parameters that vary between patients in the database, within the same ranges: eleven model
+parameters multiplied by 0.8--1.2, the beat duration (0.65--0.95\,s) and the blood volume
+($1860 \pm 186$\,mL), with a patient of reference size and the baroreflex at rest. The design of
+\citet{saltelli2010} was used with 4096 base samples, that is, 61\,440 simulations of 60\,s with
+the Python version of the model, which were computed in about 20 minutes on the Hércules computing
+cluster of the University of Granada. The total index $S_T$ (estimator of \citealp{jansen1999}) is
+the part of the variation of a clinical variable that depends on a parameter, alone or together
+with others (Table~\ref{tab:sobol}). The 95\,\% confidence intervals, computed by resampling, have a
+median width of 0.001.
+
+\begin{table}[H]
+\centering\footnotesize
+\definecolor{azulsob}{RGB}{0,80,140}
+\newcommand{\sob}[1]{\cellcolor{azulsob!\fpeval{round(75*#1/100)}}\ifnum#1>60 \textcolor{white}{0.#1}\else 0.#1\fi}
+\caption{Total Sobol indices ($S_T$) of each parameter (rows) on each clinical variable (columns),
+within the individual variability of the database. Blank: less than 0.005.}
+\label{tab:sobol}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{9}{c}@{}}
+\toprule
+Parameter & SBP & DBP & MAP & EF & EDV & CO & CVP & LAP & mPAP \\
+\midrule
+LV diastolic stiffness ($\lambda$) & \sob{34} & \sob{17} & \sob{25} &  & \sob{77} & \sob{32} & \sob{43} & \sob{54} & \sob{28} \\
+Beat duration & \sob{19} & \sob{33} & \sob{28} & \sob{25} &  & \sob{47} &  &  & \sob{08} \\
+LV contractility & \sob{07} & \sob{04} & \sob{06} & \sob{46} & \sob{04} & \sob{08} & \sob{06} & \sob{06} & \sob{02} \\
+Systemic resistance & \sob{32} & \sob{41} & \sob{38} & \sob{28} & \sob{02} & \sob{05} & \sob{07} & \sob{03} & \sob{01} \\
+Blood volume & \sob{02} & \sob{01} & \sob{01} &  & \sob{03} & \sob{01} & \sob{19} & \sob{15} & \sob{21} \\
+RV contractility & \sob{02} & \sob{01} & \sob{01} &  & \sob{07} & \sob{03} & \sob{12} & \sob{11} & \sob{18} \\
+Pulmonary resistance &  &  &  &  & \sob{01} &  & \sob{01} & \sob{01} & \sob{11} \\
+Vena cava elastance & \sob{01} &  & \sob{01} &  & \sob{01} &  & \sob{08} & \sob{05} & \sob{07} \\
+LV diastolic stiffness ($P_0$) & \sob{03} & \sob{01} & \sob{02} &  & \sob{06} & \sob{02} & \sob{03} & \sob{04} & \sob{02} \\
+Aortic elastance & \sob{02} & \sob{03} &  & \sob{01} &  &  &  & \sob{01} & \sob{01} \\
+Pulmonary artery elastance &  &  &  &  &  &  & \sob{01} &  & \sob{01} \\
+Mitral valve resistance &  &  &  &  &  &  &  &  &  \\
+Aortic valve resistance &  &  &  &  &  &  &  &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The results are those expected from physiology, which is one more check of the model:
+\begin{itemize}
+  \item The \textbf{diastolic stiffness of the left ventricle} ($\lambda$) is the most influential
+  parameter: it explains 77\,\% of the variation in end-diastolic volume and half of that in left
+  atrial pressure and, through ventricular filling (Frank--Starling mechanism), it also influences
+  blood pressure and cardiac output.
+  \item \textbf{Systemic resistance} and \textbf{heart rate} mainly determine the diastolic and
+  mean pressures; heart rate explains almost half of the variation in cardiac output.
+  \item The \textbf{ejection fraction} depends on left ventricular contractility (0.46), on systemic
+  resistance, which is the afterload (0.28), and on heart rate (0.25).
+  \item The \textbf{filling and pulmonary pressures} also depend on blood volume and on right
+  ventricular contractility; pulmonary resistance mainly affects the mean pulmonary pressure.
+  \item The valve resistances and the elastances of the aorta and of the pulmonary artery have
+  hardly any influence within normal variability: they only matter when the disease changes them.
+  \item The sum of the first-order indices is 0.99 for all variables: the effects of the parameters
+  are almost additive, with very little interaction between them.
+\end{itemize}
+
+The analysis also shows which variability ranges should be justified first with real data
+(Section~\ref{sec:limitaciones}): those of diastolic stiffness, systemic resistance, heart rate,
+contractility and blood volume. The code is in the \texttt{sensitivity/} folder of the repository.
+

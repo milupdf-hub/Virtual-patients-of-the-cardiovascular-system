@@ -1,0 +1,91 @@
+% =============================================================================
+% Pacientes virtuales del sistema cardiovascular — documentación técnica
+% Compilar con pdfLaTeX + BibTeX (Overleaf lo hace solo con el botón "Recompile").
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------- idioma y tipografía
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{spanish.ldf}{%
+  \usepackage[spanish,es-noshorthands,es-tabla]{babel}}{%
+  \usepackage{babel}% sin spanish.ldf (TeX Live mínima): el español sale de babel-es.ini
+  \babelprovide[import, main, hyphenrules=english]{spanish}
+  \addto\captionsspanish{\renewcommand{\tablename}{Tabla}\renewcommand{\listtablename}{Índice de tablas}}}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{icomma}                       % coma decimal en las fórmulas: 1,25
+\usepackage{textcomp}
+
+% ---------- página
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Pacientes virtuales del sistema cardiovascular}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- tablas, figuras, matemáticas
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage[table]{xcolor}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}   % columna flexible alineada a la izquierda
+
+% ---------- referencias y enlaces
+\usepackage[round,authoryear]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- utilidades del proyecto
+\newcommand{\codigo}[1]{\texttt{\detokenize{#1}}}               % nombres de archivos y variables
+\definecolor{pendiente}{RGB}{190,90,0}
+\newcommand{\pendiente}[1]{\textcolor{pendiente}{[Pendiente: #1]}}   % notas para completar; buscar "Pendiente" antes de entregar
+\newcommand{\mmHg}{\,mmHg}
+
+\title{\textbf{Pacientes virtuales del sistema cardiovascular}\\[4pt]
+  \large Un modelo hemodinámico para generar bases de datos sintéticas de pacientes sanos y enfermos}
+\author{El Miloud ARAB SLIMANI\\[2pt]
+  \small Licence Sciences pour la Santé, parcours Numérique en Santé (ILIS, Université de Lille)\\
+  \small Prácticas en el instituto DaSCI (Data Science and Computational Intelligence),\\
+  \small Universidad de Granada\\[6pt]
+  \small Tutora: Dra.\ Rocío Romero Zaliz}
+\date{Diciembre de 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\input{sections/00_abstract}
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\input{sections/01_introduction}
+\input{sections/02_model}
+\input{sections/03_profile}
+\input{sections/04_generation}
+\input{sections/05_validation}
+\input{sections/06_ai}
+\input{sections/07_tools}
+\input{sections/08_limitations}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/A_dictionary}
+\input{sections/B_reproduce}
+
+\end{document}

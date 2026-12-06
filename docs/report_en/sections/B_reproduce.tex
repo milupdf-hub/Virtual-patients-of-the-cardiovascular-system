@@ -1,0 +1,31 @@
+\section{How to reproduce the database}
+\label{ap:reproducir}
+
+The generators run in the OpenCOR Python console; everything else runs in the Terminal with the
+project's Python environment. All sampling uses a fixed seed.
+
+\begin{enumerate}
+  \item \textbf{Cohorts} (realistic version), in OpenCOR:\\
+  \texttt{\%run "scripts/generate\_cohorts\_v6.py"}
+  \item \textbf{Balanced version}: \codigo{generate_cohorts_v6_balanced.py} generates only
+  hypertension and aortic stenosis and copies the rest from the realistic version. If only other
+  cohorts were regenerated, \codigo{python scripts/rebuild_balanced_v6.py} is enough.
+  \item \textbf{Comorbidities}, in OpenCOR: \texttt{\%run "scripts/generate\_comorbidities\_v6.py"}
+  \item \textbf{Merging}, in the Terminal: \codigo{python scripts/merge_database_v6.py}, which
+  creates the two databases with their labels.
+  \item \textbf{Large database}, on the Hércules cluster, from the \codigo{large_database/} folder:\\
+  \texttt{sbatch -{}-array=0-9 hercules\_large.sh 1} (the healthy subjects), then\\
+  \texttt{sbatch -{}-array=0-169\%16 hercules\_large.sh 2} (the rest);\\
+  when finished, \codigo{python large_database/merge_large.py}.\\
+  Steps and checks in \codigo{large_database/README.md}.
+\end{enumerate}
+
+Practical recommendations:
+\begin{itemize}
+  \item Close and reopen OpenCOR before each large generation: it does not free all the memory
+  between simulations.
+  \item Prevent the computer from going to sleep during the generation (\codigo{caffeinate -d} on
+  macOS).
+  \item If a generation is interrupted, relaunching it keeps the finished cohorts; the
+  \codigo{REGENERAR} variable makes it possible to redo only some cohorts.
+\end{itemize}

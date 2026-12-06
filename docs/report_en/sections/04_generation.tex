@@ -1,0 +1,206 @@
+\section{Generation of the database}
+\label{sec:generacion}
+
+\subsection{Composition}
+
+Database v6 contains \textbf{3200 patients} in 16 cohorts of 200: one cohort of healthy people, 11
+cohorts with a single disease and 4 cohorts with two diseases at the same time (comorbidities). Each
+patient carries a 0/1 label per disease (11 labels), so the database can be used for multi-label
+classification problems. With the same rules, a large version with 2000 patients per cohort was
+also generated (Section~\ref{sec:base_grande}).
+
+\begin{table}[H]
+\centering\small
+\caption{Cohorts of database v6 (200 patients each).}
+\label{tab:cohortes}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+Type & Cohorts \\
+\midrule
+Healthy & Healthy \\
+One disease & Arterial hypertension (HTN); heart failure (HF) with reduced (HFrEF) and preserved (HFpEF)
+ejection fraction; right HF; pulmonary hypertension; aortic stenosis; mitral stenosis; cardiogenic
+shock; distributive shock; compensated haemorrhage; haemorrhagic shock \\
+Two diseases & HTN + HFpEF; HTN + aortic stenosis; HTN + HFrEF; biventricular HF (HFrEF + right
+HF) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{How each patient is generated}
+
+\begin{enumerate}
+  \item \textbf{Individual variability.} Eleven model parameters are multiplied by a random value
+  between 0.8 and 1.2; the resting beat duration is drawn between 0.65 and 0.95\,s (63--92 bpm)
+  and the blood volume varies by $\pm 186$\,mL. Latin hypercube sampling \citep{mckay1979} with a
+  fixed seed is used, so the generation is reproducible.
+  \item \textbf{Disease.} The parameters specific to the disease are multiplied by a random factor
+  within a range (Table~\ref{tab:criterios}). The position of the factor within its range is the
+  \emph{severity} (0 = mild end, 1 = severe end). In diseases with fluid retention, volume is
+  added, more as severity increases.
+  \item \textbf{Profile.} The profile of Section~\ref{sec:perfil} is drawn, with the age and sex
+  typical of the disease, and its effects are applied.
+  \item \textbf{Simulation.} Chronic diseases are simulated for 60\,s with the baroreflex at rest:
+  the reflex is assumed to have reset to the patient's blood pressure. Acute diseases (haemorrhages
+  and cardiogenic shock) are simulated in three phases: rest of the person before the problem
+  (30\,s), calibration of the reflex (40\,s) and the disease with the reflex active (120\,s).
+  \item \textbf{Filters.} The patient is accepted only if they are at equilibrium (blood pressure
+  does not change between beats), are physically plausible (for example, cardiac output between 1
+  and 12\,L/min) and meet the clinical criterion of their disease. In stable heart failure,
+  patients with a left atrial pressure above 35\,mmHg, typical of decompensated heart failure, are
+  also discarded (Section~\ref{sec:validacion}).
+  \item \textbf{Quotas.} A fixed number of patients is accepted per clinical grade or per severity
+  quarter (Section~\ref{sec:versiones}).
+\end{enumerate}
+
+The acceptance criteria are those of the clinical guidelines
+\citep{mcdonagh2021, humbert2022, atls2018}. Some use \emph{thresholds relative} to the healthy
+cohort, because some model variables are somewhat shifted with respect to clinical values: the
+95th percentile of left atrial pressure in healthy subjects (14.1\,mmHg), its 5th percentile
+(6.8\,mmHg), the 95th percentile of central venous pressure (7.4\,mmHg) and the median cardiac
+index of healthy subjects \emph{of the same sex} (2.8\,L/min/m$^2$ in men and 2.5 in women). This
+last threshold is sex-specific because, in the model, the cardiac index of healthy women is 13\,\%
+lower; with a single threshold, the cohorts defined with it had too many women.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Definition of each cohort. The factors multiply the parameters of the healthy person;
+``RV'' indicates the right ventricle affected in 1 out of 3 patients (factor 0.5--0.7 on its
+contractility). The extra volume also increases with severity (in the database, up to about
+1700\,mL in HFrEF, 2000 in HFpEF and 1450 in cardiogenic shock). Definitions checked against the
+database regenerated on 25 November 2026.}
+\label{tab:criterios}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}Y>{\raggedright\arraybackslash}p{2.1cm}Y}
+\toprule
+Cohort & Parameters (factor) & Extra volume & Acceptance criterion \\
+\midrule
+Healthy & --- & --- & SBP 90--139, DBP 60--89, EF $\geq$ 50\,\%, cardiac index 2--4.5 \\
+HTN & Systemic resistance $\times$1.15--1.8; aortic stiffness $\times$1--1.5 & --- & SBP $\geq$ 140 or DBP $\geq$ 90 \\
+HFrEF & LV contractility $\times$0.3--0.5; resistance $\times$1--1.3; RV & +900--1300\,mL & EF $\leq$ 40\,\% and SBP $\geq$ 90 \\
+HFpEF & LV diastolic stiffness ($\lambda$ $\times$1.3--2; $P_0$ $\times$1--2); resistance $\times$1.1--1.4; aortic stiffness $\times$1--1.4; RV & +900--1300\,mL & EF $\geq$ 50\,\%, left atrial pressure $>$ healthy p95, SBP $\geq$ 90 \\
+Right HF & RV contractility $\times$0.3--0.6 & +100--500\,mL & CVP $>$ healthy p95 and cardiac index $<$ healthy median \\
+Pulmonary hypertension & Pulmonary resistance $\times$2--4 & --- & Mean PAP $>$ 20 \\
+Aortic stenosis & Aortic valve resistance $\times$3--15; hypertrophy (LV contractility $\times$1--1.3; diastolic stiffness $\times$1--1.4) & --- & Mean gradient $\geq$ 20 \\
+Mitral stenosis & Mitral valve resistance $\times$2--5 & +300--900\,mL & Mean gradient $\geq$ 5 and left atrial pressure $>$ healthy p95 \\
+Cardiogenic shock & LV contractility $\times$0.22--0.4; resistance $\times$1--1.3; RV; reflex active & +500--900\,mL & SBP $<$ 90, EF $\leq$ 40\,\%, cardiac index $<$ 2.2, left atrial pressure $>$ healthy p95 \\
+Distributive shock & Systemic resistance $\times$0.32--0.5; HR +25 bpm & --- & MAP $<$ 65 and cardiac index $\geq$ healthy median \\
+Compensated haemorrhage & Loss of 10--25\,\% of the blood; reflex active & --- & SBP $\geq$ 90 and left atrial pressure $<$ healthy p5 \\
+Haemorrhagic shock & Loss of 28--36\,\% of the blood; reflex active & --- & SBP $<$ 90 \\
+\midrule
+Comorbidities & Combination of the factors of the two diseases; RV in HTN + HFpEF and HTN + HFrEF & +1100--1500\,mL with left HF; +500--900 in biventricular HF & Both criteria at once \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Realistic and balanced versions}
+\label{sec:versiones}
+
+Without any control, the model generates hypertension and aortic stenosis much more severe than in
+reality: about half of the hypertensive patients would be grade 3, whereas in the population they
+are 3.5\,\%. For this reason, the database is generated in two versions, which differ only in the
+grades of those two diseases:
+
+\begin{itemize}
+  \item \textbf{Realistic}, to evaluate algorithms and carry out descriptive studies: grade 1, 2 and
+  3 hypertension in 70, 26.5 and 3.5\,\% \citep{lasi2025}; moderate and severe aortic stenosis in 57
+  and 43\,\% \citep{eveborn2013}.
+  \item \textbf{Balanced}, to train algorithms: the same number of patients in each grade.
+\end{itemize}
+
+In the other cohorts, there is the same number of patients in each severity quarter.
+``Realistic'' refers only to the severity within each disease: the proportion between diseases is
+not that of the population, because all cohorts have 200 patients.
+
+\subsection{Comorbidities}
+
+The four combinations (agreed with the supervisor) combine the changes of the two diseases, and the
+patient must meet both criteria at once. Severe cases with two diseases rarely remain compensated:
+in severe HTN + HFpEF only one in 35 candidates is accepted. So that they are not missing, the same
+number of patients is accepted in each severity quarter.
+
+\subsection{Content of each patient}
+
+Each row of the database contains the identification and the labels, the grade and the severity,
+the profile, the final model parameters (the causes) and 17 clinical variables measured over the
+last five beats (the consequences): systolic, diastolic and mean blood pressure, heart rate,
+end-diastolic, end-systolic and stroke volumes, ejection fraction, cardiac output and cardiac
+index, central venous pressure, systolic, diastolic and mean pulmonary artery pressures, left
+atrial pressure (equivalent to the wedge pressure) and mean aortic and mitral gradients.
+Appendix~\ref{ap:diccionario} describes all the columns.
+
+\subsection{Evolution of the database}
+
+\begin{table}[H]
+\centering\small
+\caption{Versions of the database.}
+\label{tab:versiones}
+\begin{tabularx}{\linewidth}{lcY}
+\toprule
+Version & Patients & What is new \\
+\midrule
+v1 & 1600 & First generation: 8 cohorts, Latin hypercube and filters \\
+v2 & 1600 & Variable blood volume, fluid retention in heart failure and physical filter \\
+v3 & 2400 + 800 & Cardiogenic and distributive shock, hypovolaemia and mitral stenosis; first comorbidities \\
+v4 & 2200 + 800 & Quotas per clinical grade: realistic and balanced versions \\
+v5 & 2400 + 800 & Model with baroreflex and realistic filling pressures; compensated haemorrhage and haemorrhagic shock \\
+v6 & 2400 + 800 & Patient profile (Spanish population), body size, cardiac index and fixes from the external validation \\
+v6 large & 24\,000 + 8000 & The same database with 2000 patients per cohort, generated on the Hércules cluster \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Large database: 32\,000 patients}
+\label{sec:base_grande}
+
+To train algorithms that need more data, a version of the database with \textbf{2000 patients per
+cohort} was generated: 32\,000 patients in each version, realistic and balanced, with the same
+columns (files \codigo{data/database_v6_large_*.csv}). The 3200-patient database remains the
+reference one.
+
+OpenCOR simulates patients one at a time and is not installed on the cluster, so the Python version
+of the model was used, with an engine that simulates hundreds of patients at once. It has the same
+constants as the CellML model, the same numerical method (fourth-order Runge--Kutta with a step of
+0.001\,s) and the same simulation protocols, and the cohort definitions (ranges, criteria, filters,
+quotas and profile) are read directly from the generators of database v6. Before using it, it was
+checked in two ways:
+\begin{itemize}
+  \item When patients of database v6 are simulated again with the same parameters, the clinical
+  variables differ from those of OpenCOR by at most 0.1\,mmHg in blood pressure and 0.07\,bpm in
+  heart rate, also in cardiogenic shock and in haemorrhages.
+  \item With the seed of database v6, the generator produces exactly the same patients again for
+  the healthy and cardiogenic shock cohorts (the same 200, chosen from 293 and 478 candidates).
+\end{itemize}
+
+Each cohort was generated in 10 blocks of 200 patients with different seeds. Each block follows
+exactly the rules of a cohort of database v6, including the quotas per clinical grade and per
+severity quarter, and the relative thresholds were computed with the 2000 healthy subjects. The 180
+jobs were run on the Hércules cluster with 16 jobs in parallel: 127\,834 simulations and 28 hours of
+computation, in less than two hours of real time.
+
+The clinical grades have exactly the same proportions as in the 3200-patient database, the
+proportion of accepted candidates in each cohort is the same (for example, 7.2\,\% in HTN + HFpEF
+versus 6.8\,\%) and the relative thresholds hardly change (95th percentile of left atrial pressure
+in healthy subjects: 13.6\,mmHg versus 14.1). With ten times more patients, the medians of each
+cohort change very little (Table~\ref{tab:base_grande}): the 3200-patient database was already
+representative.
+
+\begin{table}[H]
+\centering\small
+\caption{3200-patient database versus large database of 32\,000 patients (realistic version):
+maximum difference between the medians of the same cohort.}
+\label{tab:base_grande}
+\begin{tabular}{lcl}
+\toprule
+Variable & Maximum difference & Cohort \\
+\midrule
+SBP & 2.3\,mmHg & Aortic stenosis \\
+DBP & 1.6\,mmHg & Compensated haemorrhage \\
+Ejection fraction & 0.6 points & Biventricular HF \\
+Heart rate & 1.8\,bpm & Compensated haemorrhage \\
+Cardiac index & 0.03\,L/min/m$^2$ & Compensated haemorrhage \\
+CVP & 0.6\,mmHg & Cardiogenic shock \\
+Left atrial pressure & 1.1\,mmHg & HTN + HFpEF \\
+Mean PAP & 1.1\,mmHg & HTN + HFpEF \\
+\bottomrule
+\end{tabular}
+\end{table}

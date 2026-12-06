@@ -1,0 +1,92 @@
+\section{Tools and repository}
+\label{sec:herramientas}
+
+The database is the main result of the project: thousands of patients already simulated and
+labelled, to study cardiovascular diseases and to train and evaluate artificial intelligence
+algorithms. The two web tools complement it. The simulator is the window onto the model that
+generates it: it simulates one patient at a time, with the same rules as the generator, to see
+instantly what changes when a parameter is modified; it is useful to understand the model, to
+teach and to give demonstrations. The exploration website makes it possible to analyse the
+database without programming. Both are available in Spanish, French and English.
+
+\subsection{Web simulator}
+
+The simulator is a web page that runs the final model in the browser itself (the JavaScript version,
+Section~\ref{sec:modelo}), without installing anything. It is published on GitHub Pages:
+\url{https://milupdf-hub.github.io/simulador-pacientes-virtuales/}. It has two modes:
+\begin{itemize}
+  \item \textbf{Random patient}: generates a patient with the chosen disease using the same rules
+  as the database, including the profile.
+  \item \textbf{Create a patient}: the user chooses the profile (sex, age, height, weight, smoking,
+  diabetes and medication), adjusts the parameters of the heart and the vessels, and can simulate a
+  haemorrhage with or without the baroreflex.
+\end{itemize}
+For each patient it shows a scale figure of the person, a diagram of their circulation, the
+symptoms they would notice, their measurements with the normal range, the pressure and volume
+curves and the pressure--volume loop, and the clinical criteria they meet
+(Figure~\ref{fig:simulador}). For these criteria it uses the thresholds of the healthy patients of
+database v6.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/simulator.png}
+\caption{Web simulator in dark mode, with the language selector at the top right: random patient
+with heart failure with reduced ejection fraction (man aged 56, overweight, with type 2
+diabetes). On the left, the choice of
+disease; on the right, the figure of the patient with the symptoms they would notice, the diagram of
+their circulation and their measurements.}
+\label{fig:simulador}
+\end{figure}
+
+\subsection{Database exploration website}
+
+A Streamlit application makes it possible to explore the database without programming: summary by
+cohort, distributions, relationships between variables, filters by sex and age, a record for each
+patient and data download. It shows the large database of 32\,000 patients, in its realistic and
+balanced versions, with a brief explanation of the difference (Figure~\ref{fig:aplicacion}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/app.png}
+\caption{Exploration website in dark mode: \emph{Summary} tab of the database of 32\,000 patients
+(realistic version), with the language selector at the top right. On the left, the choice of
+version (realistic or balanced) and of the cohorts; on the right, the totals, the 16 cohorts and the
+number of patients with each disease.}
+\label{fig:aplicacion}
+\end{figure}
+
+\subsection{Repository}
+
+All the work is in a public GitHub repository, \url{https://github.com/milupdf-hub/Virtual-patients-of-the-cardiovascular-system}.
+Folder names, file names and code comments are in English; the database column names and their
+values are in Spanish (Appendix~\ref{ap:diccionario}):
+
+\begin{table}[H]
+\centering\small
+\caption{Structure of the repository.}
+\label{tab:repositorio}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+Folder & Content \\
+\midrule
+\codigo{model/} & CellML and SED-ML models for OpenCOR (corrected Smith model and final model, \codigo{smith_v5.cellml}) \\
+\codigo{scripts/} & Database generators (OpenCOR Python console), patient profile and merging of the database \\
+\codigo{baroreflex/} & Development and validation of the baroreflex and of the final model in Python; tests of the fixes \\
+\codigo{sensitivity/} & Global sensitivity analysis (Sobol indices), computed on the Hércules cluster \\
+\codigo{large_database/} & Large database of 32\,000 patients: batch simulation engine in Python, Hércules cluster scripts and merging of the blocks \\
+\codigo{data/} & Cohorts and databases of each version \\
+\codigo{notebooks/} & Analyses in Jupyter: validation, sensitivity, cohorts, profile, artificial intelligence and external validation \\
+\codigo{web/} & Web simulator and exploration website (Streamlit) \\
+\codigo{docs/} & Data dictionary, annotated references, artificial intelligence results and this documentation (Spanish original in \codigo{docs/report_es/}, English version in \codigo{docs/report_en/}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Outreach}
+
+During the internship, the author of this work took part in episode 60 of \emph{SintonIA. La IA en
+las ondas}, the outreach podcast of the DaSCI institute, produced with Radiolab, the radio station of
+the University of Granada, and presented by Rocío Romero and Francisco Jesús Martínez
+\citep{sintonia2026}. In the episode, together with other members of the institute, including its
+director, Isaac Triguero, the guests discussed what would happen if Santa Claus were replaced by an
+artificial intelligence.

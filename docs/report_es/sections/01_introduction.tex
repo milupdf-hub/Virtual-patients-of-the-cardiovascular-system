@@ -1,0 +1,63 @@
+\section{Introducción}
+\label{sec:introduccion}
+
+\subsection{Contexto}
+
+Los datos clínicos son difíciles de obtener y de compartir: están protegidos por la ley, suelen
+estar incompletos y rara vez incluyen a la vez todas las mediciones que interesan (por ejemplo, la
+tensión arterial, un ecocardiograma y un cateterismo del mismo paciente). Los \emph{pacientes
+virtuales} ofrecen una alternativa: personas simuladas con un modelo matemático de la fisiología,
+cuyos datos se pueden generar en la cantidad que haga falta, sin problemas de privacidad y con la
+``verdad'' conocida, porque se sabe exactamente qué enfermedad tiene cada uno y por qué.
+
+Estos datos sintéticos sirven para estudiar cómo una enfermedad cambia las mediciones clínicas,
+para enseñar fisiología y, sobre todo, para desarrollar y evaluar algoritmos de inteligencia
+artificial antes de usarlos con pacientes reales.
+
+\subsection{Objetivo}
+
+El objetivo de estas prácticas en el instituto DaSCI de la Universidad de Granada ha sido
+construir una base de datos de pacientes virtuales del sistema cardiovascular que sea:
+\begin{itemize}
+  \item \textbf{fisiológicamente coherente}: cada paciente es una simulación completa de la
+  circulación, no un conjunto de números sorteados por separado;
+  \item \textbf{clínicamente plausible}: cada paciente cumple los criterios diagnósticos de su
+  enfermedad y su perfil (edad, sexo, tamaño, factores de riesgo) se parece al de los pacientes
+  reales;
+  \item \textbf{trazable}: cada decisión del modelo y de la generación tiene una fuente o una
+  justificación, y todo el proceso es reproducible.
+\end{itemize}
+
+\subsection{Punto de partida}
+
+El trabajo continúa la caracterización numérica del modelo hemodinámico mínimo de
+\citet{smith2004} realizada previamente en el grupo (informe interno). Ese modelo representa los dos
+ventrículos, la aorta, la vena cava, la arteria y la vena pulmonares y las cuatro válvulas, y está
+disponible en lenguaje CellML en el \emph{Physiome Model Repository} \citep{pmr_smith}, que se
+simula con el programa OpenCOR \citep{opencor}.
+
+\subsection{Aportaciones}
+
+\begin{enumerate}
+  \item Corrección de la implementación CellML del modelo, que solo podía simular 13 latidos.
+  \item Ampliación del modelo con el barorreflejo carotídeo de \citet{ursino1998}, presiones de
+  llenado realistas y escalado al tamaño corporal de cada paciente (modelo final).
+  \item Un perfil de paciente basado en datos de la población española: edad, sexo, altura,
+  peso, tabaco y diabetes, con su efecto sobre la fisiología.
+  \item Un generador de cohortes con criterios clínicos, proporciones de gravedad de la
+  literatura y comorbilidades: base de datos v6 de 3200 pacientes en dos versiones (realista y
+  equilibrada), ampliada a 32\,000 pacientes en el clúster de cálculo de la universidad.
+  \item Una validación interna (artículo original, implementación en Python) y externa (valores
+  publicados de pacientes reales).
+  \item Un caso de uso de inteligencia artificial: qué pruebas diagnósticas hacen falta para
+  reconocer cada enfermedad.
+  \item Dos herramientas web: un simulador interactivo y una web de exploración de la base de datos.
+\end{enumerate}
+
+\subsection{Organización del documento}
+
+La sección~\ref{sec:modelo} describe el modelo y sus extensiones; la \ref{sec:perfil}, el perfil
+del paciente; la \ref{sec:generacion}, cómo se genera la base de datos; la \ref{sec:validacion}, su
+validación; la \ref{sec:ia}, el caso de uso de inteligencia artificial; la \ref{sec:herramientas},
+las herramientas y el repositorio; y la \ref{sec:limitaciones}, las limitaciones y el trabajo
+futuro. Los apéndices contienen el diccionario de datos y los pasos para reproducir la base de datos.

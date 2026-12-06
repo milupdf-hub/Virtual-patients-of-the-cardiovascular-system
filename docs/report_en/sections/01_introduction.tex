@@ -1,0 +1,63 @@
+\section{Introduction}
+\label{sec:introduccion}
+
+\subsection{Context}
+
+Clinical data are difficult to obtain and to share: they are protected by law, are often incomplete
+and rarely include all the measurements of interest at once (for example, the blood pressure, an
+echocardiogram and a catheterisation of the same patient). \emph{Virtual patients} offer an
+alternative: people simulated with a mathematical model of physiology, whose data can be generated
+in whatever quantity is needed, without privacy issues and with a known ``ground truth'', because
+we know exactly which disease each one has and why.
+
+These synthetic data are useful to study how a disease changes clinical measurements, to teach
+physiology and, above all, to develop and evaluate artificial intelligence algorithms before using
+them with real patients.
+
+\subsection{Objective}
+
+The objective of this internship at the DaSCI institute of the University of Granada has been to
+build a database of virtual patients of the cardiovascular system that is:
+\begin{itemize}
+  \item \textbf{physiologically consistent}: each patient is a complete simulation of the
+  circulation, not a set of numbers drawn separately;
+  \item \textbf{clinically plausible}: each patient meets the diagnostic criteria of their disease,
+  and their profile (age, sex, size, risk factors) resembles that of real patients;
+  \item \textbf{traceable}: every decision in the model and in the generation has a source or a
+  justification, and the whole process is reproducible.
+\end{itemize}
+
+\subsection{Starting point}
+
+The work continues the numerical characterisation of the minimal haemodynamic model of
+\citet{smith2004} previously carried out in the group (internal report). That model represents the
+two ventricles, the aorta, the vena cava, the pulmonary artery and vein and the four valves, and it
+is available in the CellML language in the \emph{Physiome Model Repository} \citep{pmr_smith}; it
+is simulated with the OpenCOR software \citep{opencor}.
+
+\subsection{Contributions}
+
+\begin{enumerate}
+  \item Correction of the CellML implementation of the model, which could only simulate 13 beats.
+  \item Extension of the model with the carotid baroreflex of \citet{ursino1998}, realistic filling
+  pressures and scaling to each patient's body size (final model).
+  \item A patient profile based on data from the Spanish population: age, sex, height, weight,
+  smoking and diabetes, with their effect on physiology.
+  \item A cohort generator with clinical criteria, severity proportions from the literature and
+  comorbidities: database v6 of 3200 patients in two versions (realistic and balanced), extended to
+  32\,000 patients on the university's computing cluster.
+  \item An internal validation (original article, Python implementation) and an external one
+  (published values from real patients).
+  \item An artificial intelligence use case: which diagnostic tests are needed to recognise each
+  disease.
+  \item Two web tools: an interactive simulator and a website to explore the database.
+\end{enumerate}
+
+\subsection{Organisation of the document}
+
+Section~\ref{sec:modelo} describes the model and its extensions; Section~\ref{sec:perfil}, the
+patient profile; Section~\ref{sec:generacion}, how the database is generated;
+Section~\ref{sec:validacion}, its validation; Section~\ref{sec:ia}, the artificial intelligence use
+case; Section~\ref{sec:herramientas}, the tools and the repository; and
+Section~\ref{sec:limitaciones}, the limitations and future work. The appendices contain the data
+dictionary and the steps to reproduce the database.

@@ -1,0 +1,65 @@
+\section{Limitaciones y trabajo futuro}
+\label{sec:limitaciones}
+
+\subsection{Limitaciones}
+
+\paragraph{Del modelo.}
+\begin{itemize}
+  \item \textbf{Barorreflejo solo carotídeo y a corto plazo}: representa los primeros minutos de
+  regulación. No incluye los receptores aórticos y cardiopulmonares, las hormonas ni el paso de
+  líquido de los tejidos a la sangre, por lo que la frecuencia sube menos que en la clínica.
+  \item \textbf{Las venas no se colapsan al vaciarse}: en el shock hemorrágico la presión venosa
+  central media es ligeramente negativa (entre $-2$ y 0\,mmHg), cuando en la realidad estaría en
+  torno a cero; la diferencia está dentro del error de medida. Se probó a hacer las venas
+  colapsables, pero sin limitar el flujo de una vena colapsada el modelo empeora: hacerlo bien exige
+  un cambio mayor del modelo y una nueva calibración de la hemorragia.
+  \item \textbf{El modelo colapsa con pérdidas de sangre del 40\,\% o más} (clase IV).
+  \item \textbf{Sin aurículas ni insuficiencias valvulares}: no se pueden representar arritmias ni
+  regurgitaciones, y la estenosis mitral solo puede ser moderada.
+  \item \textbf{Sin remodelado}: el modelo no tiene hipertrofia que compense la sobrecarga de
+  presión, por lo que la fracción de eyección es algo baja en la hipertensión y la estenosis aórtica.
+  \item \textbf{Índice cardíaco de las mujeres un 13\,\% más bajo} por cómo se escala el modelo con
+  el tamaño; se ha corregido su efecto en los criterios (umbral por sexo), no la causa.
+\end{itemize}
+
+\paragraph{De la base de datos.}
+\begin{itemize}
+  \item La proporción entre enfermedades no es la de la población: todas las cohortes tienen 200
+  pacientes.
+  \item Los pacientes graves aceptados son los que, por su variabilidad, consiguen cumplir los
+  criterios (sesgo de selección), sobre todo en las comorbilidades.
+  \item La variabilidad individual de $\pm 20$\,\% es un supuesto, pendiente de justificar con datos
+  reales. El análisis de sensibilidad (sección~\ref{sec:sensibilidad}) muestra que los rangos que más
+  pesan son los de la rigidez diastólica del ventrículo izquierdo, la resistencia sistémica, la
+  frecuencia, la contractilidad y el volumen.
+  \item El perfil solo cubre adultos de 30 a 79 años; tabaco, colesterol y sedentarismo se sortean
+  sin relación con la enfermedad, y la insuficiencia cardíaca derecha no tiene un registro propio
+  para su edad y sexo.
+  \item La presión venosa central sigue por debajo de la de los pacientes reales: algo en la
+  insuficiencia cardíaca izquierda (6--9 frente a 12--14\,mmHg) y más en el shock cardiogénico (5
+  frente a 14). La presión de enclavamiento de la ICFEp queda alta (28 frente a 20\,mmHg), aunque se
+  descartan los pacientes con más de 35.
+  \item En el shock cardiogénico, el índice cardíaco (1{,}4\,L/min/m$^2$) es más bajo que en el
+  registro SHOCK (2{,}1), que midió a los pacientes ya con inotrópicos o balón de contrapulsación.
+  \item En el shock distributivo, la diastólica baja de 30\,mmHg en uno de cada cuatro pacientes. En
+  los pacientes reales también es baja (igual o inferior a 40\,mmHg en el 64\,\%), pero el modelo la
+  baja algo más porque solo representa la vasodilatación.
+  \item La hipertensión pulmonar de la base es leve (presión pulmonar media de unos 26\,mmHg, frente a
+  55 al diagnóstico en los registros; \citealp{humbert2006}): al poner la resistencia pulmonar normal
+  de las guías, la cohorte quedó en la forma leve.
+\end{itemize}
+
+\subsection{Trabajo futuro}
+
+\begin{itemize}
+  \item Añadir aurículas, insuficiencias valvulares y el colapso de las venas (con la limitación del
+  flujo de una vena colapsada) al modelo.
+  \item Calibrar automáticamente los rangos de cada cohorte frente a los registros de pacientes
+  reales, con muchas más simulaciones en el clúster de cálculo de la universidad, ya usado para el
+  análisis de sensibilidad (sección~\ref{sec:sensibilidad}) y la base grande (sección~\ref{sec:base_grande}).
+  \item Justificar la variabilidad individual con datos reales y ampliar el perfil a menores de 30
+  y mayores de 80 años.
+  \item En la inteligencia artificial: validación cruzada repetida con intervalos de confianza,
+  predecir también el grado de la enfermedad y añadir una salida ``indeterminado''.
+  \item Completar el ecocardiograma simulado con el ventrículo derecho y la vena cava inferior.
+\end{itemize}

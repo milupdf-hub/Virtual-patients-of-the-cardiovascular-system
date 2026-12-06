@@ -1,0 +1,202 @@
+\section{El modelo cardiovascular}
+\label{sec:modelo}
+
+\subsection{Modelo de Smith et al. (2004)}
+
+El modelo de \citet{smith2004} es un modelo \emph{de parámetros concentrados}: representa la
+circulación como seis compartimentos elásticos unidos por resistencias y válvulas
+(figura~\ref{fig:circuito}). Cada compartimento tiene un volumen de sangre y una presión, y la
+sangre pasa de uno a otro según la diferencia de presión.
+
+\begin{figure}[H]
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c}
+\fbox{\begin{minipage}{0.86\linewidth}\centering\small
+vena cava $\xrightarrow{\text{tricúspide}}$ ventrículo derecho $\xrightarrow{\text{pulmonar}}$
+arteria pulmonar $\xrightarrow{R_{pul}}$ vena pulmonar\\[4pt]
+$\xrightarrow{\text{mitral}}$ ventrículo izquierdo $\xrightarrow{\text{aórtica}}$ aorta
+$\xrightarrow{R_{sys}}$ vena cava
+\end{minipage}}
+\end{tabular}
+\caption{Circuito del modelo de Smith: dos ventrículos que interactúan a través del septo y del
+pericardio, cuatro vasos y cuatro válvulas. $R_{sys}$ y $R_{pul}$ son las resistencias sistémica y
+pulmonar.}
+\label{fig:circuito}
+\end{figure}
+
+\paragraph{Ventrículos.} La presión de cada ventrículo combina una parte activa (la contracción)
+y una pasiva (el llenado), ponderadas por una función de activación $e(t)$ que vale 1 en la
+sístole y 0 en la diástole:
+\begin{equation}
+P_{v}(t) = e(t)\,E_{es}\,V + \bigl(1-e(t)\bigr)\,P_0\left(e^{\lambda V}-1\right) + P_{peri},
+\qquad e(t) = A\,e^{-B\,(t-C)^2}
+\end{equation}
+donde $E_{es}$ es la elastancia telesistólica (\emph{contractilidad}), $P_0$ y $\lambda$ describen
+la rigidez en el llenado, y $P_{peri}$ es la presión del pericardio. Los dos ventrículos comparten
+el septo, cuyo volumen se obtiene en cada instante resolviendo una ecuación de equilibrio de
+presiones, de modo que lo que le pasa a un ventrículo afecta al otro.
+
+\paragraph{Vasos.} La aorta, la vena cava y la arteria y la vena pulmonares tienen una relación
+lineal entre presión y volumen, $P = E\,V$, donde $E$ es su elastancia (rigidez).
+
+\paragraph{Flujos y válvulas.} Entre los vasos, el flujo es $Q = \Delta P / R$. Las válvulas tienen
+además inercia: mientras están abiertas, $L\,\mathrm{d}Q/\mathrm{d}t = \Delta P - R\,Q$; se cierran
+cuando el flujo se invierte.
+
+\paragraph{Unidades.} El archivo CellML etiqueta las presiones en kPa, pero los valores corresponden
+a mmHg; en todo el documento las presiones se dan en mmHg, los volúmenes en mL y las resistencias en
+mmHg$\cdot$s/mL.
+
+\subsection{Corrección de la implementación CellML}
+
+La versión del \emph{Physiome Model Repository} programaba el ciclo cardíaco con 13 casos
+condicionales, uno por latido, de modo que la simulación se detenía a los 9{,}75\,s. Se sustituyeron
+por un tiempo dentro del latido $\tau = t - T\lfloor t/T \rfloor$ y, más tarde, por una
+\emph{fase} que avanza con la frecuencia, $\mathrm{d}\varphi/\mathrm{d}t = 1/T(t)$, para que el
+periodo $T$ pueda cambiar latido a latido cuando actúa el barorreflejo.
+
+\subsection{Barorreflejo carotídeo (Ursino, 1998)}
+
+El modelo de Smith no tiene regulación: si un paciente pierde sangre, su frecuencia cardíaca no
+cambia. Se revisaron otros modelos disponibles en CellML; ninguno incluía un barorreflejo humano
+utilizable directamente (la versión CellML del modelo de \citet{heldt2002}, por ejemplo, tiene la
+frecuencia fija). Por eso se añadió al modelo de Smith el barorreflejo carotídeo de
+\citet{ursino1998}, con sus ecuaciones y parámetros:
+
+\begin{itemize}
+  \item \textbf{Vía aferente}: los barorreceptores del seno carotídeo convierten la presión arterial
+  en una frecuencia de impulsos.
+  \item \textbf{Vías eferentes}: simpática y vagal.
+  \item \textbf{Efectores}: contractilidad de los dos ventrículos, resistencia sistémica, volumen
+  no tensionado de las venas (venoconstricción) y periodo cardíaco.
+\end{itemize}
+
+Para unir los dos modelos fueron necesarias tres adaptaciones:
+\begin{enumerate}
+  \item Los efectores de Ursino se aplican como \emph{factores relativos} sobre los parámetros de
+  Smith (por ejemplo, la contractilidad se multiplica por el cociente entre su valor actual y su
+  valor de reposo).
+  \item El punto de consigna del reflejo es la presión arterial media de reposo de cada paciente
+  (\emph{resetting}), y el reflejo se calibra con la presión pulsátil del propio paciente, de modo
+  que en reposo no cambia nada.
+  \item OpenCOR no admite retardos puros, así que los retardos de Ursino se aproximan con filtros de
+  primer orden.
+\end{enumerate}
+
+\subsection{Modelo final (Smith + barorreflejo)}
+
+Con el barorreflejo aparecieron dos problemas del modelo original en la hemorragia: la tensión
+caía demasiado pronto y el modelo colapsaba con pérdidas moderadas. El modelo final (en el repositorio,
+\codigo{model/smith_v5.cellml}, quinta versión del modelo) añade tres cambios, todos con
+justificación bibliográfica:
+\begin{enumerate}
+  \item \textbf{Sístole que se acorta al subir la frecuencia}
+  ($T_{sys} = 0{,}5 - 0{,}075/T$, \citealp{ursino1998}): sin ella, el gasto cardíaco caía al subir la
+  frecuencia.
+  \item \textbf{Presiones de llenado realistas}: en el modelo original la presión venosa central y
+  la de la aurícula izquierda eran de unos 2\,mmHg (normal: 2--8 y 6--12\,mmHg). Se ajustaron las
+  elastancias venosas y la rigidez diastólica de los dos ventrículos, se tomó el volumen tensionado
+  de Ursino (1860\,mL en lugar de 1500) y una resistencia pulmonar normal de 1{,}3 unidades Wood
+  \citep{humbert2022}.
+  \item \textbf{Resistencia sistémica} ajustada para una tensión de 120/80\,mmHg.
+\end{enumerate}
+
+\begin{table}[H]
+\centering\small
+\caption{Paciente nominal del modelo final en reposo.}
+\label{tab:nominal}
+\begin{tabular}{lcc}
+\toprule
+Variable & Modelo final & Valor normal \\
+\midrule
+Tensión arterial (mmHg) & 120/81 & 90--139 / 60--89 \\
+Frecuencia cardíaca (lpm) & 80 & 60--100 \\
+Gasto cardíaco (L/min) & 5{,}5 & 4--8 \\
+Fracción de eyección (\%) & 60 & 55--70 \\
+Presión venosa central (mmHg) & 5{,}2 & 2--8 \\
+Presión de la aurícula izquierda (mmHg) & 9{,}7 & 6--12 \\
+Presión media de la arteria pulmonar (mmHg) & 16{,}9 & $<20$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Simulación}
+
+Todas las simulaciones usan el método de Runge--Kutta de cuarto orden con un paso de 1\,ms: el
+integrador por defecto de OpenCOR (CVODE) fallaba en las discontinuidades de las válvulas. Un
+paciente con una enfermedad crónica se simula durante 60\,s, y sus variables clínicas son la media
+de los cinco últimos latidos completos, una vez alcanzado el equilibrio.
+
+Además de la versión CellML para OpenCOR, el modelo se programó en Python (para los análisis) y en
+JavaScript (para el simulador web). Las tres versiones dan los mismos resultados
+(sección~\ref{sec:validacion}).
+
+\subsection{Sensibilidad global}
+\label{sec:sensibilidad}
+
+Para saber qué parámetros explican las diferencias entre pacientes, se hizo un análisis de
+sensibilidad global basado en la varianza (índices de Sobol; \citealp{sobol2001}). Las entradas son
+los 13 parámetros que varían entre pacientes en la base de datos, en los mismos rangos: once
+parámetros del modelo multiplicados por 0,8--1,2, la duración del latido (0,65--0,95\,s) y el
+volumen de sangre ($1860 \pm 186$\,mL), con un paciente de tamaño de referencia y el barorreflejo en
+reposo. Se usó el diseño de \citet{saltelli2010} con 4096 muestras base, es decir, 61\,440
+simulaciones de 60\,s con la versión en Python del modelo, que se calcularon en unos 20 minutos en
+el clúster de cálculo Hércules de la Universidad de Granada. El índice total $S_T$ (estimador de
+\citealp{jansen1999}) es la parte de la variación de una variable clínica que depende de un
+parámetro, solo o junto con otros (tabla~\ref{tab:sobol}). Los intervalos de confianza del 95\,\%,
+calculados por remuestreo, tienen una anchura mediana de 0,001.
+
+\begin{table}[H]
+\centering\footnotesize
+\definecolor{azulsob}{RGB}{0,80,140}
+\newcommand{\sob}[1]{\cellcolor{azulsob!\fpeval{round(75*#1/100)}}\ifnum#1>60 \textcolor{white}{0,#1}\else 0,#1\fi}
+\caption{Índices de Sobol totales ($S_T$) de cada parámetro (filas) sobre cada variable clínica
+(columnas), dentro de la variabilidad individual de la base de datos. En blanco: menos de 0,005.}
+\label{tab:sobol}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{9}{c}@{}}
+\toprule
+Parámetro & PAS & PAD & PAM & FE & VTD & GC & PVC & PAI & PAPm \\
+\midrule
+Rigidez diastólica VI ($\lambda$) & \sob{34} & \sob{17} & \sob{25} &  & \sob{77} & \sob{32} & \sob{43} & \sob{54} & \sob{28} \\
+Duración del latido & \sob{19} & \sob{33} & \sob{28} & \sob{25} &  & \sob{47} &  &  & \sob{08} \\
+Contractilidad VI & \sob{07} & \sob{04} & \sob{06} & \sob{46} & \sob{04} & \sob{08} & \sob{06} & \sob{06} & \sob{02} \\
+Resistencia sistémica & \sob{32} & \sob{41} & \sob{38} & \sob{28} & \sob{02} & \sob{05} & \sob{07} & \sob{03} & \sob{01} \\
+Volumen de sangre & \sob{02} & \sob{01} & \sob{01} &  & \sob{03} & \sob{01} & \sob{19} & \sob{15} & \sob{21} \\
+Contractilidad VD & \sob{02} & \sob{01} & \sob{01} &  & \sob{07} & \sob{03} & \sob{12} & \sob{11} & \sob{18} \\
+Resistencia pulmonar &  &  &  &  & \sob{01} &  & \sob{01} & \sob{01} & \sob{11} \\
+Elastancia de la vena cava & \sob{01} &  & \sob{01} &  & \sob{01} &  & \sob{08} & \sob{05} & \sob{07} \\
+Rigidez diastólica VI ($P_0$) & \sob{03} & \sob{01} & \sob{02} &  & \sob{06} & \sob{02} & \sob{03} & \sob{04} & \sob{02} \\
+Elastancia aórtica & \sob{02} & \sob{03} &  & \sob{01} &  &  &  & \sob{01} & \sob{01} \\
+Elastancia de la arteria pulmonar &  &  &  &  &  &  & \sob{01} &  & \sob{01} \\
+Resistencia de la válvula mitral &  &  &  &  &  &  &  &  &  \\
+Resistencia de la válvula aórtica &  &  &  &  &  &  &  &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los resultados son los que se esperan de la fisiología, lo que es una comprobación más del modelo:
+\begin{itemize}
+  \item La \textbf{rigidez diastólica del ventrículo izquierdo} ($\lambda$) es el parámetro que más
+  pesa: explica el 77\,\% de la variación del volumen telediastólico y la mitad de la de la presión
+  de la aurícula izquierda y, a través del llenado del ventrículo (mecanismo de Frank--Starling),
+  también influye en la tensión y en el gasto cardíaco.
+  \item La \textbf{resistencia sistémica} y la \textbf{frecuencia cardíaca} determinan sobre todo
+  la presión diastólica y la media; la frecuencia explica casi la mitad de la variación del gasto.
+  \item La \textbf{fracción de eyección} depende de la contractilidad del ventrículo izquierdo
+  (0,46), de la resistencia sistémica, que es la poscarga (0,28), y de la frecuencia (0,25).
+  \item Las \textbf{presiones de llenado y pulmonares} dependen además del volumen de sangre y de la
+  contractilidad del ventrículo derecho; la resistencia pulmonar pesa sobre todo en la presión
+  pulmonar media.
+  \item Las resistencias de las válvulas y las elastancias de la aorta y de la arteria pulmonar
+  apenas influyen dentro de la variabilidad normal: solo importan cuando la enfermedad las cambia.
+  \item La suma de los índices de primer orden es 0,99 en todas las variables: los efectos de los
+  parámetros son casi aditivos, con muy poca interacción entre ellos.
+\end{itemize}
+
+El análisis indica también qué rangos de variabilidad conviene justificar primero con datos reales
+(sección~\ref{sec:limitaciones}): los de la rigidez diastólica, la resistencia sistémica, la
+frecuencia, la contractilidad y el volumen. El código está en la carpeta \texttt{sensitivity/} del
+repositorio.
+

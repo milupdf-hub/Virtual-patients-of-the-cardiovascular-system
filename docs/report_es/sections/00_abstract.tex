@@ -1,0 +1,25 @@
+Este trabajo construye una base de datos de \emph{pacientes virtuales}: personas sanas y enfermas
+simuladas con un modelo matemático de la circulación de la sangre. Cada paciente tiene los
+parámetros del modelo que lo definen (las causas: contractilidad, rigidez, resistencias, volumen de
+sangre\ldots), un perfil (edad, sexo, altura, peso, tabaco y diabetes) y las mediciones clínicas
+que produciría (las consecuencias: tensión arterial, frecuencia cardíaca, volúmenes y fracción de
+eyección, gasto cardíaco y presiones venosas, pulmonares y valvulares).
+
+El punto de partida es el modelo hemodinámico mínimo de \citet{smith2004}. Se corrigió su
+implementación en OpenCOR, se le añadió el barorreflejo carotídeo de \citet{ursino1998}, se
+ajustaron las presiones de llenado a valores clínicos y se escaló al tamaño de cada paciente.
+Con él se generaron 3200 pacientes en 16 cohortes: sanos, 11 enfermedades (hipertensión,
+insuficiencia cardíaca con fracción de eyección reducida y conservada, insuficiencia cardíaca
+derecha, hipertensión pulmonar, estenosis aórtica y mitral, shock cardiogénico, distributivo y
+hemorrágico, y hemorragia compensada) y 4 combinaciones de dos enfermedades. Cada paciente se
+acepta solo si cumple los criterios clínicos de su enfermedad, y la edad y el sexo de cada cohorte
+siguen los de los registros clínicos españoles y europeos. Con las mismas reglas, en el clúster de
+cálculo de la Universidad de Granada, se generó además una base grande de 32\,000 pacientes
+(2000 por cohorte) para entrenar algoritmos que necesitan más datos.
+
+La base de datos se ha validado frente al artículo original, frente a una implementación
+independiente en Python y frente a valores publicados de pacientes reales. Como caso de uso, un
+algoritmo de \emph{random forest} reconoce las enfermedades de cada paciente con distinta información
+clínica: con la consulta acierta la combinación completa de enfermedades en el 26\,\% de los
+pacientes; con el ecocardiograma, en el 70\,\%; y con el cateterismo, en el 90\,\%.
+El proyecto incluye además un simulador web y una web de exploración de la base de datos.

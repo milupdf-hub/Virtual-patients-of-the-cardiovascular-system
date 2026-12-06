@@ -1,0 +1,65 @@
+\section{Limitations and future work}
+\label{sec:limitaciones}
+
+\subsection{Limitations}
+
+\paragraph{Of the model.}
+\begin{itemize}
+  \item \textbf{Carotid and short-term baroreflex only}: it represents the first minutes of
+  regulation. It does not include the aortic and cardiopulmonary receptors, hormones or the shift of
+  fluid from the tissues into the blood, so heart rate rises less than in clinical practice.
+  \item \textbf{Veins do not collapse when they empty}: in haemorrhagic shock, the mean central venous
+  pressure is slightly negative (between $-2$ and 0\,mmHg), whereas in reality it would be around
+  zero; the difference is within the measurement error. Making the veins collapsible was tried, but
+  without limiting the flow of a collapsed vein the model gets worse: doing it properly requires a
+  larger change to the model and a new calibration of the haemorrhage.
+  \item \textbf{The model collapses with blood losses of 40\,\% or more} (class IV).
+  \item \textbf{No atria and no valve regurgitation}: arrhythmias and regurgitation cannot be
+  represented, and mitral stenosis can only be moderate.
+  \item \textbf{No remodelling}: the model has no hypertrophy to compensate for pressure overload, so
+  the ejection fraction is somewhat low in hypertension and aortic stenosis.
+  \item \textbf{Cardiac index of women 13\,\% lower} because of how the model is scaled with size;
+  its effect on the criteria has been corrected (sex-specific threshold), not the cause.
+\end{itemize}
+
+\paragraph{Of the database.}
+\begin{itemize}
+  \item The proportion between diseases is not that of the population: all cohorts have 200
+  patients.
+  \item The severe patients accepted are those that, thanks to their variability, manage to meet
+  the criteria (selection bias), especially in the comorbidities.
+  \item The individual variability of $\pm 20$\,\% is an assumption that still has to be justified
+  with real data. The sensitivity analysis (Section~\ref{sec:sensibilidad}) shows that the most
+  influential ranges are those of left ventricular diastolic stiffness, systemic resistance, heart
+  rate, contractility and blood volume.
+  \item The profile only covers adults aged 30 to 79; smoking, cholesterol and physical inactivity
+  are drawn without any relationship to the disease, and right heart failure has no registry of its
+  own for age and sex.
+  \item Central venous pressure is still below that of real patients: somewhat in left heart failure
+  (6--9 versus 12--14\,mmHg) and more in cardiogenic shock (5 versus 14). The wedge pressure of HFpEF
+  remains high (28 versus 20\,mmHg), although patients above 35 are discarded.
+  \item In cardiogenic shock, the cardiac index (1.4\,L/min/m$^2$) is lower than in the SHOCK
+  registry (2.1), which measured patients already on inotropes or an intra-aortic balloon pump.
+  \item In distributive shock, diastolic pressure falls below 30\,mmHg in one in four patients. In
+  real patients it is also low (equal to or below 40\,mmHg in 64\,\%), but the model lowers it
+  somewhat more because it only represents vasodilation.
+  \item The pulmonary hypertension in the database is mild (mean pulmonary pressure of about
+  26\,mmHg, versus 55 at diagnosis in the registries; \citealp{humbert2006}): when the normal
+  pulmonary resistance of the guidelines was used, the cohort ended up in the mild form.
+\end{itemize}
+
+\subsection{Future work}
+
+\begin{itemize}
+  \item Add atria, valve regurgitation and venous collapse (with the flow limitation of a collapsed
+  vein) to the model.
+  \item Automatically calibrate the ranges of each cohort against the registries of real patients,
+  with many more simulations on the university's computing cluster, already used for the
+  sensitivity analysis (Section~\ref{sec:sensibilidad}) and the large database
+  (Section~\ref{sec:base_grande}).
+  \item Justify the individual variability with real data and extend the profile to people under 30
+  and over 80.
+  \item In the artificial intelligence use case: repeated cross-validation with confidence
+  intervals, also predicting the grade of the disease and adding an ``undetermined'' output.
+  \item Complete the simulated echocardiogram with the right ventricle and the inferior vena cava.
+\end{itemize}
