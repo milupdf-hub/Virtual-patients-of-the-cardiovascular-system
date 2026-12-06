@@ -68,8 +68,8 @@ Este último umbral es por sexo porque, en el modelo, el índice cardíaco de la
 \caption{Definición de cada cohorte. Los factores multiplican los parámetros de la persona sana;
 ``VD'' indica el ventrículo derecho afectado en 1 de cada 3 pacientes (factor 0{,}5--0{,}7 sobre su
 contractilidad). El volumen extra aumenta además con la gravedad (en la base, hasta unos 1700\,mL en
-la ICFEr, 2000 en la ICFEp y 1450 en el shock cardiogénico). Definiciones comprobadas con la base
-regenerada el 25/11/2026.}
+la ICFEr, 2100 en la ICFEp y 1450 en el shock cardiogénico). Definiciones comprobadas con la base
+regenerada el 26/11/2026.}
 \label{tab:criterios}
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}Y>{\raggedright\arraybackslash}p{2.1cm}Y}
 \toprule
@@ -160,8 +160,8 @@ sigue siendo la de referencia.
 
 OpenCOR simula los pacientes de uno en uno y no está instalado en el clúster, así que se usó la
 versión en Python del modelo con un motor que simula cientos de pacientes a la vez. Tiene las mismas
-constantes que el modelo CellML, el mismo método numérico (Runge-Kutta de 4.º orden con paso de
-0{,}001\,s) y los mismos protocolos de simulación, y las definiciones de las cohortes (rangos,
+constantes que el modelo CellML, el mismo método numérico (Runge--Kutta de cuarto orden con paso de
+1\,ms) y los mismos protocolos de simulación, y las definiciones de las cohortes (rangos,
 criterios, filtros, cuotas y perfil) se leen directamente de los generadores de la base v6. Antes
 de usarlo se comprobó de dos formas:
 \begin{itemize}

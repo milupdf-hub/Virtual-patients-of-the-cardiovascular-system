@@ -365,7 +365,7 @@ réplica en Python del modelo que da los mismos valores que OpenCOR.
 - **Hemorragias:** personas sanas a las que se quita del 10 al 36 % de la sangre; los valores son los
   de 2 minutos después, con el barorreflejo respondiendo (taquicardia, vasoconstricción).
 - **Perfil (v6):** la edad, el sexo y los factores de riesgo son características del paciente. Fuentes de
-  todos los valores: `docs/references.md` (sección 8).
+  todos los valores: [docs/references.md](https://github.com/milupdf-hub/Virtual-patients-of-the-cardiovascular-system/blob/main/docs/references.md) (sección 8).
 - **Versiones:** *realista* (grados de hipertensión y estenosis aórtica con las proporciones
   de la población, para evaluar algoritmos) y *equilibrada* (mismo número de pacientes por grado,
   para entrenar algoritmos). El resto de cohortes es idéntico en las dos, así que no se deben juntar
@@ -388,7 +388,7 @@ joven que en la realidad), y los criterios basados en el índice cardíaco cambi
 mujeres de algunas cohortes.
 
 ### Más información
-Descripción de cada columna: `docs/data_dictionary.md` del repositorio del proyecto (en inglés).
+Descripción de cada columna: [diccionario de datos](https://github.com/milupdf-hub/Virtual-patients-of-the-cardiovascular-system/blob/main/docs/data_dictionary.md) en el repositorio del proyecto (en inglés).
 
 ---
 Proyecto de prácticas de **El Miloud ARAB SLIMANI** (ILIS, Université de Lille) en el instituto DaSCI,
@@ -418,7 +418,7 @@ réplique en Python du modèle qui donne les mêmes valeurs qu'OpenCOR.
 - **Hémorragies :** des personnes saines à qui l'on retire de 10 à 36 % du sang ; les valeurs sont
   celles de 2 minutes après, avec la réponse du baroréflexe (tachycardie, vasoconstriction).
 - **Profil (v6) :** l'âge, le sexe et les facteurs de risque sont des caractéristiques du patient. Sources
-  de toutes les valeurs : `docs/references.md` (section 8).
+  de toutes les valeurs : [docs/references.md](https://github.com/milupdf-hub/Virtual-patients-of-the-cardiovascular-system/blob/main/docs/references.md) (section 8).
 - **Versions :** *réaliste* (grades de l'hypertension et du rétrécissement aortique selon les proportions
   de la population, pour évaluer des algorithmes) et *équilibrée* (même nombre de patients par grade,
   pour entraîner des algorithmes). Les autres cohortes sont identiques dans les deux : il ne faut ni les
@@ -441,7 +441,7 @@ rétrécissement aortique est un peu plus jeune que dans la réalité), et les c
 cardiaque modifient la proportion de femmes de certaines cohortes.
 
 ### Plus d'informations
-Description de chaque colonne : `docs/data_dictionary.md` dans le dépôt du projet (en anglais).
+Description de chaque colonne : [dictionnaire des données](https://github.com/milupdf-hub/Virtual-patients-of-the-cardiovascular-system/blob/main/docs/data_dictionary.md) dans le dépôt du projet (en anglais).
 
 ---
 Projet de stage d'**El Miloud ARAB SLIMANI** (ILIS, Université de Lille) à l'institut DaSCI,
@@ -471,7 +471,7 @@ the model that gives the same values as OpenCOR.
 - **Haemorrhages:** healthy people who lose 10 to 36% of their blood; values are those 2 minutes
   later, with the baroreflex responding (tachycardia, vasoconstriction).
 - **Profile (v6):** age, sex and risk factors are characteristics of the patient. Sources for all
-  values: `docs/references.md` (section 8).
+  values: [docs/references.md](https://github.com/milupdf-hub/Virtual-patients-of-the-cardiovascular-system/blob/main/docs/references.md) (section 8).
 - **Versions:** *realistic* (hypertension and aortic stenosis grades with population proportions,
   to evaluate algorithms) and *balanced* (same number of patients per grade, to train algorithms).
   All other cohorts are identical in both, so do not merge them or train on one and evaluate on the
@@ -493,7 +493,7 @@ aged 30 to 79 only (aortic stenosis patients are somewhat younger than in realit
 cardiac-index criteria change the proportion of women in some cohorts.
 
 ### More information
-Description of every column: `docs/data_dictionary.md` in the project repository.
+Description of every column: [data dictionary](https://github.com/milupdf-hub/Virtual-patients-of-the-cardiovascular-system/blob/main/docs/data_dictionary.md) in the project repository.
 
 ---
 Internship project by **El Miloud ARAB SLIMANI** (ILIS, Université de Lille) at the DaSCI institute,

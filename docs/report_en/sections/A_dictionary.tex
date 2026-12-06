@@ -1,11 +1,7 @@
 \section{Data dictionary}
 \label{ap:diccionario}
 
-Files:
-\begin{itemize}
-  \item \codigo{data/database_v6_realistic.csv}
-  \item \codigo{data/database_v6_balanced.csv}
-\end{itemize}
+Files \codigo{data/database_v6_realistic.csv} and \codigo{data/database_v6_balanced.csv}:
 3200 patients each, one row per patient, 75 columns. The two versions share the patients of all
 cohorts except hypertension and aortic stenosis, so one should not train on one and evaluate on the
 other without first separating the common patients. For the same reason they should not be merged
