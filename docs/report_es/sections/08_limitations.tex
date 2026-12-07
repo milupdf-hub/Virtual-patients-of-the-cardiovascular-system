@@ -16,6 +16,11 @@
   \item \textbf{El modelo colapsa con pérdidas de sangre del 40\,\% o más} (clase IV).
   \item \textbf{Sin aurículas ni insuficiencias valvulares}: no se pueden representar arritmias ni
   regurgitaciones, y la estenosis mitral solo puede ser moderada.
+  \item \textbf{Gradiente mitral alto en los sanos}: en el modelo, el gradiente mitral medio de los
+  sanos ya es de 4{,}4\,mmHg, cerca del umbral de 5\,mmHg del criterio de estenosis mitral. Por eso
+  118 pacientes de otras cohortes con la presión auricular alta (53 de los 200 de HTA + ICFEp)
+  cumplen también ese criterio, aunque su etiqueta es la de su enfermedad. El simulador dibuja la
+  válvula mitral estrecha según su resistencia, no según el gradiente.
   \item \textbf{Sin remodelado}: el modelo no tiene hipertrofia que compense la sobrecarga de
   presión, por lo que la fracción de eyección es algo baja en la hipertensión y la estenosis aórtica.
   \item \textbf{Índice cardíaco de las mujeres un 13\,\% más bajo} por cómo se escala el modelo con
@@ -32,7 +37,8 @@
   reales. El análisis de sensibilidad (sección~\ref{sec:sensibilidad}) muestra que los rangos que más
   pesan son los de la rigidez diastólica del ventrículo izquierdo, la resistencia sistémica, la
   frecuencia, la contractilidad y el volumen.
-  \item El perfil solo cubre adultos de 30 a 79 años; tabaco, colesterol y sedentarismo se sortean
+  \item El perfil solo cubre adultos de 30 a 79 años, por lo que algunas cohortes quedan más jóvenes
+  que en los registros (tabla~\ref{tab:edad_sexo}); tabaco, colesterol y sedentarismo se sortean
   sin relación con la enfermedad, y la insuficiencia cardíaca derecha no tiene un registro propio
   para su edad y sexo.
   \item La presión venosa central sigue por debajo de la de los pacientes reales: algo en la
@@ -40,7 +46,8 @@
   frente a 14). La presión de enclavamiento de la ICFEp queda alta (28 frente a 20\,mmHg), aunque se
   descartan los pacientes con más de 35.
   \item En el shock cardiogénico, el índice cardíaco (1{,}4\,L/min/m$^2$) es más bajo que en el
-  registro SHOCK (2{,}1), que midió a los pacientes ya con inotrópicos o balón de contrapulsación.
+  registro SHOCK (2{,}1; \citealp{fincke2004}), que midió a los pacientes ya con inotrópicos o balón
+  de contrapulsación.
   \item En el shock distributivo, la diastólica baja de 30\,mmHg en uno de cada cuatro pacientes. En
   los pacientes reales también es baja (igual o inferior a 40\,mmHg en el 64\,\%), pero el modelo la
   baja algo más porque solo representa la vasodilatación.

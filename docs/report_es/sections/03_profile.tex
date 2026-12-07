@@ -54,10 +54,11 @@ ecocardiográficos de referencia (72\,\%, \citealp{lang2015}). Como el gasto dep
 compara entre pacientes como \emph{índice cardíaco}: gasto dividido por la superficie corporal
 \citep{mosteller1987}.
 
-\paragraph{Medicamentos.} En el simulador web se pueden aplicar cuatro medicamentos
-(antihipertensivos vasodilatadores, betabloqueantes, diuréticos y dobutamina). Sus factores se
-calibraron para reproducir el efecto medio de los ensayos clínicos
-\citep{law2003, mcalister2009, beregovich1975}. La base de datos no incluye medicamentos.
+\paragraph{Medicamentos.} En el simulador web se pueden aplicar cinco medicamentos: IECA o ARA-II,
+calcioantagonista y diurético tiazídico (los tres como vasodilatadores, con el mismo efecto medio),
+betabloqueante y dobutamina. Sus factores se calibraron para reproducir el efecto medio de los
+ensayos clínicos \citep{law2003, mcalister2009, beregovich1975}. La base de datos no incluye
+medicamentos.
 
 \subsection{Sorteo del perfil con la población española}
 
@@ -75,28 +76,37 @@ de 30 a 79 años (el rango en que se calibró la edad):
   \item \textbf{Tabaco} \citep{esde2023} y \textbf{diabetes} por edad y sexo \citep{soriguer2012}.
   La diabetes es más probable con sobrepeso (odds ratio 1{,}9) y obesidad (4{,}6)
   \citep{rojo2020}, sin cambiar la prevalencia total.
+  \item \textbf{Colesterol alto} por edad y sexo \citep{guallar2012} y \textbf{sedentarismo}, que
+  se guardan en la base pero no cambian la fisiología.
 \end{enumerate}
 
 \begin{table}[H]
 \centering\small
-\caption{Edad y sexo de las cohortes con enfermedad, tomados de registros clínicos.}
+\caption{Edad y sexo de las cohortes con enfermedad: valores del registro clínico con los que se
+sortean y valores que resultan en la base v6 (versión realista).}
 \label{tab:edad_sexo}
-\begin{tabularx}{\linewidth}{lccY}
+\begin{tabularx}{\linewidth}{lccccY}
 \toprule
-Enfermedad & Edad media & Mujeres & Fuente \\
+& \multicolumn{2}{c}{Registro} & \multicolumn{2}{c}{Base v6} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Enfermedad & Edad & Mujeres & Edad & Mujeres & Fuente \\
 \midrule
-IC con fracción de eyección reducida & 64 & 22\,\% & \citet{chioncel2017} \\
-IC con fracción de eyección conservada & 69 & 48\,\% & \citet{chioncel2017} \\
-IC derecha & 65 & 28\,\% & \citet{chioncel2017} (IC crónica global) \\
-Hipertensión pulmonar & 44 & 69\,\% & \citet{quezada2017} \\
-Estenosis aórtica & 74 & 48\,\% & \citet{gonzalez2019} \\
-Estenosis mitral & 57 & 81\,\% & \citet{iung2003} \\
-Shock cardiogénico & 67 & 26\,\% & \citet{harjola2015} \\
-Shock distributivo & 63 & 34\,\% & \citet{azkarate2012} \\
-Hemorragia y shock hemorrágico & 47 & 21\,\% & \citet{chico2016} \\
+IC con FE reducida & 64 & 22\,\% & 63 & 25\,\% & \citet{chioncel2017} \\
+IC con FE conservada & 69 & 48\,\% & 61 & 54\,\% & \citet{chioncel2017} \\
+IC derecha & 65 & 28\,\% & 63 & 29\,\% & \citet{chioncel2017} (IC crónica global) \\
+Hipertensión pulmonar & 44 & 69\,\% & 49 & 67\,\% & \citet{quezada2017} \\
+Estenosis aórtica & 74 & 48\,\% & 69 & 46\,\% & \citet{gonzalez2019} \\
+Estenosis mitral & 57 & 81\,\% & 57 & 83\,\% & \citet{iung2003} \\
+Shock cardiogénico & 67 & 26\,\% & 64 & 27\,\% & \citet{harjola2015} \\
+Shock distributivo & 63 & 34\,\% & 57 & 30\,\% & \citet{azkarate2012} \\
+Hemorragias & 47 & 21\,\% & 50 & 23\,\% & \citet{chico2016} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Como el modelo solo está calibrado entre 30 y 79 años, las cohortes de pacientes mayores quedan algo
-más jóvenes que en los registros (por ejemplo, 70 años de media en la estenosis aórtica frente a 74).
+La edad se sortea con la media y la desviación típica del registro, limitada a 30--79 años (el rango
+en que se calibró el modelo). Ese límite desplaza las medias hacia el centro del rango: la estenosis
+aórtica queda en 69 años frente a 74 y la hipertensión pulmonar en 49 frente a 44. Además, los criterios de
+aceptación descartan más a los candidatos mayores en algunas cohortes: en la ICFEp (61 años frente
+a 69) y en el shock distributivo (57 frente a 63), los candidatos descartados tenían de media 65 y
+63 años.

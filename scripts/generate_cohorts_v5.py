@@ -44,7 +44,7 @@ VERSION = "v5"
 MODO = "realista"          # "realista" (realistic) or "equilibrado" (balanced)
 MODO_ARCHIVO = {"realista": "realistic", "equilibrado": "balanced"}[MODO]   # file names in English
 # In "equilibrado" mode, the cohorts WITHOUT a clinical grade are identical to those of the realistic mode:
-# if cohorts_v4_realistic.csv already exists, they are copied from it and only HTN and aortic stenosis are generated.
+# if cohorts_v5_realistic.csv already exists, they are copied from it and only HTN and aortic stenosis are generated.
 REUTILIZAR_REALISTA = True
 
 N_POR_COHORTE = 200        # for a quick test: 20

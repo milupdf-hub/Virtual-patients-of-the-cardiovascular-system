@@ -35,10 +35,13 @@ One label per disease (\codigo{et_hipovolemia} = compensated haemorrhage) \\
 \codigo{modelo} & text & Version of the model \\
 \midrule
 \multicolumn{3}{l}{\textit{Severity}} \\
-\codigo{grado} & text & Hypertension: \codigo{grado_1}--\codigo{grado_3}; aortic stenosis:
-\codigo{moderada} (moderate) or \codigo{grave} (severe); others: severity quarter
-(\codigo{cuarto_1}--\codigo{cuarto_4}) \\
-\codigo{gravedad} & 0--1 & Position of the main parameter within its range (0 = mild, 1 = severe) \\
+\codigo{grado} & text & Clinical grade. Hypertension: \codigo{grado_1} (SBP 140--159 or DBP
+90--99\,mmHg), \codigo{grado_2} (160--179 or 100--109) or \codigo{grado_3} ($\geq$ 180 or
+$\geq$ 110); aortic stenosis: \codigo{moderada} (moderate, mean gradient 20--39\,mmHg) or
+\codigo{grave} (severe, $\geq$ 40); other single-disease cohorts: severity quarter
+(\codigo{cuarto_1}--\codigo{cuarto_4}). Empty in healthy subjects and comorbidities \\
+\codigo{gravedad} & 0--1 & Position of the main parameter (or of the blood lost) within its range:
+0 = mild end, 1 = severe end. Empty in healthy subjects \\
 \midrule
 \multicolumn{3}{l}{\textit{Profile}} \\
 \codigo{edad}, \codigo{sexo} & years, H/M & Age and sex (H = man, M = woman) \\
@@ -46,8 +49,8 @@ One label per disease (\codigo{et_hipovolemia} = compensated haemorrhage) \\
 \codigo{IMC}, \codigo{categoria_IMC} & kg/m$^2$ & Body mass index and its category \\
 \codigo{superficie_m2} & m$^2$ & Body surface area (Mosteller) \\
 \codigo{factor_tamano} & --- & Size factor $s$ (Nadler blood volume / reference) \\
-\codigo{fumador}, \codigo{diabetes} & yes/no & Smoker and diabetes; they change the physiology (Section~\ref{sec:perfil}) \\
-\codigo{colesterol_alto}, \codigo{sedentario} & yes/no & High cholesterol and physical inactivity; stored, but they do not change the physiology \\
+\codigo{fumador}, \codigo{diabetes} & \codigo{True}/\codigo{False} & Smoker and diabetes; they change the physiology (Section~\ref{sec:perfil}) \\
+\codigo{colesterol_alto}, \codigo{sedentario} & \codigo{True}/\codigo{False} & High cholesterol and physical inactivity; stored, but they do not change the physiology \\
 \midrule
 \multicolumn{3}{l}{\textit{Model parameters (final values used in the simulation)}} \\
 \codigo{E_es_lvf}, \codigo{E_es_rvf} & mmHg/mL & Contractility of the left and right ventricle \\

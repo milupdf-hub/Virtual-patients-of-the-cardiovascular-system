@@ -52,10 +52,11 @@ of average size is 75\,\% of that of a man, as in the echocardiographic referenc
 \citealp{lang2015}). Since cardiac output depends on size, it is compared between patients as the
 \emph{cardiac index}: output divided by body surface area \citep{mosteller1987}.
 
-\paragraph{Medications.} In the web simulator, four medications can be applied (vasodilator
-antihypertensives, beta-blockers, diuretics and dobutamine). Their factors were calibrated to
-reproduce the mean effect observed in clinical trials \citep{law2003, mcalister2009, beregovich1975}.
-The database does not include medications.
+\paragraph{Medications.} In the web simulator, five medications can be applied: ACE inhibitor or
+ARB, calcium channel blocker and thiazide diuretic (all three as vasodilators, with the same mean
+effect), beta-blocker and dobutamine. Their factors were calibrated to reproduce the mean effect
+observed in clinical trials \citep{law2003, mcalister2009, beregovich1975}. The database does not
+include medications.
 
 \subsection{Drawing the profile from the Spanish population}
 
@@ -74,29 +75,37 @@ to 79 (the range in which age was calibrated):
   \item \textbf{Smoking} \citep{esde2023} and \textbf{diabetes} by age and sex \citep{soriguer2012}.
   Diabetes is more likely with overweight (odds ratio 1.9) and obesity (4.6) \citep{rojo2020},
   without changing the overall prevalence.
+  \item \textbf{High cholesterol} by age and sex \citep{guallar2012} and \textbf{sedentary
+  lifestyle}, which are stored in the database but do not change the physiology.
 \end{enumerate}
 
 \begin{table}[H]
 \centering\small
-\caption{Age and sex of the disease cohorts, taken from clinical registries.}
+\caption{Age and sex of the disease cohorts: values of the clinical registry used for the draw and
+values that result in the v6 database (realistic version).}
 \label{tab:edad_sexo}
-\begin{tabularx}{\linewidth}{lccY}
+\begin{tabularx}{\linewidth}{lccccY}
 \toprule
-Disease & Mean age & Women & Source \\
+& \multicolumn{2}{c}{Registry} & \multicolumn{2}{c}{v6 database} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Disease & Age & Women & Age & Women & Source \\
 \midrule
-HF with reduced ejection fraction & 64 & 22\,\% & \citet{chioncel2017} \\
-HF with preserved ejection fraction & 69 & 48\,\% & \citet{chioncel2017} \\
-Right HF & 65 & 28\,\% & \citet{chioncel2017} (overall chronic HF) \\
-Pulmonary hypertension & 44 & 69\,\% & \citet{quezada2017} \\
-Aortic stenosis & 74 & 48\,\% & \citet{gonzalez2019} \\
-Mitral stenosis & 57 & 81\,\% & \citet{iung2003} \\
-Cardiogenic shock & 67 & 26\,\% & \citet{harjola2015} \\
-Distributive shock & 63 & 34\,\% & \citet{azkarate2012} \\
-Haemorrhage and haemorrhagic shock & 47 & 21\,\% & \citet{chico2016} \\
+HF with reduced EF & 64 & 22\,\% & 63 & 25\,\% & \citet{chioncel2017} \\
+HF with preserved EF & 69 & 48\,\% & 61 & 54\,\% & \citet{chioncel2017} \\
+Right HF & 65 & 28\,\% & 63 & 29\,\% & \citet{chioncel2017} (overall chronic HF) \\
+Pulmonary hypertension & 44 & 69\,\% & 49 & 67\,\% & \citet{quezada2017} \\
+Aortic stenosis & 74 & 48\,\% & 69 & 46\,\% & \citet{gonzalez2019} \\
+Mitral stenosis & 57 & 81\,\% & 57 & 83\,\% & \citet{iung2003} \\
+Cardiogenic shock & 67 & 26\,\% & 64 & 27\,\% & \citet{harjola2015} \\
+Distributive shock & 63 & 34\,\% & 57 & 30\,\% & \citet{azkarate2012} \\
+Haemorrhages & 47 & 21\,\% & 50 & 23\,\% & \citet{chico2016} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Since the model is only calibrated between 30 and 79 years, the cohorts of older patients are
-somewhat younger than in the registries (for example, a mean of 70 years in aortic stenosis versus
-74).
+Age is drawn with the mean and standard deviation of the registry, limited to 30--79 years (the
+range in which the model was calibrated). This limit shifts the means towards the middle of the range:
+aortic stenosis ends up at 69 years versus 74 and pulmonary hypertension at 49 versus 44. In addition, the
+acceptance criteria discard older candidates more often in some cohorts: in HFpEF (61 years versus
+69) and in distributive shock (57 versus 63), the discarded candidates had a mean age of 65 and 63
+years.

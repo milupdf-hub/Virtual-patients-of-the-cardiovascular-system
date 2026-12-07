@@ -82,7 +82,7 @@ DIABETES_PREVALENCIA = {"H": [0.003, 0.067, 0.238, 0.424, 0.374],
 COLESTEROL_INICIO_GRUPOS = [18, 30, 45, 65]       # ENRICA (Guallar-Castillón 2012): TC >= 200 mg/dL or treatment
 COLESTEROL_PREVALENCIA = {"H": [0.153, 0.469, 0.672, 0.575],
                           "M": [0.227, 0.337, 0.702, 0.776]}
-SEDENTARISMO = 0.384                              # García et al. 2024 (year 2020; by sex and age: pending)
+SEDENTARISMO = 0.384                              # García et al. 2025 (year 2020; by sex and age: pending)
 
 # Diabetes related to BMI (docs/references.md section 8.12): odds ratio of diabetes
 # adjusted for age and sex, versus BMI < 25 (Rojo-Martínez et al. 2020, Di@bet.es cohort).

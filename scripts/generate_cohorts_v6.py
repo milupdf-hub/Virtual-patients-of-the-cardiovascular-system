@@ -63,7 +63,7 @@ VERSION = "v6"
 MODO = "realista"          # "realista" (realistic) or "equilibrado" (balanced)
 MODO_ARCHIVO = {"realista": "realistic", "equilibrado": "balanced"}[MODO]   # file names in English
 # In "equilibrado" mode, the cohorts WITHOUT a clinical grade are identical to those of the realistic mode:
-# if cohorts_v4_realistic.csv already exists, they are copied from it and only HTN and aortic stenosis are generated.
+# if cohorts_v6_realistic.csv already exists, they are copied from it and only HTN and aortic stenosis are generated.
 REUTILIZAR_REALISTA = True
 # If OpenCOR closes halfway (e.g., because it runs out of memory), when the script is relaunched
 # the cohorts already finished in the output file are kept and only the missing ones are generated.

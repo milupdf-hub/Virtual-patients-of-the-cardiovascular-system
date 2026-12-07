@@ -29,9 +29,9 @@ los umbrales de los pacientes sanos de la base v6.
 \centering
 \includegraphics[width=\linewidth]{figures/simulator.png}
 \caption{Simulador web en modo oscuro, con el selector de idioma arriba a la derecha: paciente
-aleatorio con insuficiencia cardíaca con fracción de eyección reducida (hombre de 47 años, sin tabaco
-ni diabetes). A la izquierda, la elección de la enfermedad; a la derecha, la figura del paciente con
-los síntomas que notaría, el esquema de su circulación y sus mediciones.}
+aleatorio con insuficiencia cardíaca con fracción de eyección reducida (mujer de 76 años con diabetes
+tipo 2). A la izquierda, la elección de la enfermedad; a la derecha, la figura del paciente con los
+síntomas que notaría y el esquema de su circulación con sus mediciones.}
 \label{fig:simulador}
 \end{figure}
 
@@ -42,7 +42,7 @@ distribuciones, relaciones entre variables, filtros por sexo y edad, ficha de ca
 descarga de los datos. Muestra la base grande de 32\,000 pacientes, en sus versiones realista y
 equilibrada, con una explicación breve de la diferencia (figura~\ref{fig:aplicacion}).
 
-\begin{figure}[H]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figures/app.png}
 \caption{Web de exploración en modo oscuro: pestaña \emph{Resumen} de la base de 32\,000 pacientes
@@ -66,7 +66,7 @@ columnas de la base de datos y sus valores, en español (apéndice~\ref{ap:dicci
 \toprule
 Carpeta & Contenido \\
 \midrule
-\codigo{model/} & Modelos CellML y SED-ML para OpenCOR (Smith corregido y modelo final, \codigo{smith_v5.cellml}) \\
+\codigo{model/} & Modelos CellML y SED-ML para OpenCOR: Smith corregido, Smith con barorreflejo y modelo final (\codigo{smith_v5.cellml}) \\
 \codigo{scripts/} & Generadores de la base de datos (consola Python de OpenCOR), perfil del paciente y unión de la base \\
 \codigo{baroreflex/} & Desarrollo y validación del barorreflejo y del modelo final en Python; pruebas de los arreglos \\
 \codigo{sensitivity/} & Análisis de sensibilidad global (índices de Sobol), calculado en el clúster Hércules \\

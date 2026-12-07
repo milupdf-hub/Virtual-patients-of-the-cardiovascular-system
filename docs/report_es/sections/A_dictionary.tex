@@ -33,9 +33,13 @@ Una etiqueta por enfermedad (\codigo{et_hipovolemia} = hemorragia compensada) \\
 \codigo{modelo} & texto & Versión del modelo \\
 \midrule
 \multicolumn{3}{l}{\textit{Gravedad}} \\
-\codigo{grado} & texto & Hipertensión: \codigo{grado_1}--\codigo{grado_3}; estenosis aórtica:
-\codigo{moderada} o \codigo{grave}; resto: cuarto de gravedad (\codigo{cuarto_1}--\codigo{cuarto_4}) \\
-\codigo{gravedad} & 0--1 & Posición del parámetro principal dentro de su rango (0 = leve, 1 = grave) \\
+\codigo{grado} & texto & Grado clínico. Hipertensión: \codigo{grado_1} (PAS 140--159 o PAD
+90--99\,mmHg), \codigo{grado_2} (160--179 o 100--109) o \codigo{grado_3} ($\geq$ 180 o $\geq$ 110);
+estenosis aórtica: \codigo{moderada} (gradiente medio 20--39\,mmHg) o \codigo{grave} ($\geq$ 40);
+resto de cohortes de una enfermedad: cuarto de gravedad (\codigo{cuarto_1}--\codigo{cuarto_4}).
+Vacío en los sanos y en las comorbilidades \\
+\codigo{gravedad} & 0--1 & Posición del parámetro principal (o de la sangre perdida) dentro de su
+rango: 0 = extremo leve, 1 = extremo grave. Vacía en los sanos \\
 \midrule
 \multicolumn{3}{l}{\textit{Perfil}} \\
 \codigo{edad}, \codigo{sexo} & años, H/M & Edad y sexo \\
@@ -43,8 +47,8 @@ Una etiqueta por enfermedad (\codigo{et_hipovolemia} = hemorragia compensada) \\
 \codigo{IMC}, \codigo{categoria_IMC} & kg/m$^2$ & Índice de masa corporal y su categoría \\
 \codigo{superficie_m2} & m$^2$ & Superficie corporal (Mosteller) \\
 \codigo{factor_tamano} & --- & Factor de tamaño $s$ (volumen de sangre de Nadler / referencia) \\
-\codigo{fumador}, \codigo{diabetes} & sí/no & Cambian la fisiología (sección~\ref{sec:perfil}) \\
-\codigo{colesterol_alto}, \codigo{sedentario} & sí/no & Se guardan, pero no cambian la fisiología \\
+\codigo{fumador}, \codigo{diabetes} & \codigo{True}/\codigo{False} & Cambian la fisiología (sección~\ref{sec:perfil}) \\
+\codigo{colesterol_alto}, \codigo{sedentario} & \codigo{True}/\codigo{False} & Se guardan, pero no cambian la fisiología \\
 \midrule
 \multicolumn{3}{l}{\textit{Parámetros del modelo (valores finales usados en la simulación)}} \\
 \codigo{E_es_lvf}, \codigo{E_es_rvf} & mmHg/mL & Contractilidad del ventrículo izquierdo y derecho \\

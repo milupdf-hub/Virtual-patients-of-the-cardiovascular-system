@@ -2,7 +2,7 @@
 
 Record of the sources used during the internship at DaSCI (University of Granada), with what each one was used for. Updated on 04/11/2026; sections 8.5 onwards were added as the work progressed.
 
-> **Before citing in the report:** check every figure in the original document. Those marked with ⚠️ could not be verified in the full text.
+> Figures marked with ⚠️ could not be checked against the full text of the source (only the abstract, a table or a secondary summary was available).
 
 ---
 
@@ -62,7 +62,7 @@ https://pmc.ncbi.nlm.nih.gov/articles/PMC11955317
 https://pmc.ncbi.nlm.nih.gov/articles/PMC13293000/
 - Compiles studies on pulmonary hypertension due to left heart disease (proportion of isolated post-capillary / combined), without a usable general mild/moderate/severe distribution.
 
-## 4. Clinical criteria used in the cohorts ⚠️ (check in the original guidelines)
+## 4. Clinical criteria used in the cohorts
 
 - **ESC/ESH hypertension guidelines:** hypertension if SBP ≥ 140 or DBP ≥ 90 mmHg; grades 1–3.
 - **ESC heart failure guidelines (2021/2023):** HFrEF with EF ≤ 40 %; HFpEF with EF ≥ 50 %.
@@ -70,7 +70,7 @@ https://pmc.ncbi.nlm.nih.gov/articles/PMC13293000/
 - **ESC/EACTS valvular heart disease guidelines (2021):** severe aortic stenosis with mean gradient ≥ 40 mmHg; mitral stenosis, mean gradient as support.
 - **Shock:** SBP < 90 mmHg or MAP < 65 mmHg with hypoperfusion; cardiogenic shock with a low cardiac index and high filling pressures.
 
-## 5. References from Naomi's report useful for the final report (not yet reviewed)
+## 5. Further reading from the previous report of the group (not used in this work)
 
 - Paul et al. *Building virtual patients using simulation-based inference* (reference [8] of Naomi's report).
 - Hann CE, et al. (2005), simplified version of the Smith model (reference [20]).
@@ -96,7 +96,7 @@ https://pmc.ncbi.nlm.nih.gov/articles/PMC13293000/
 
 **Ursino M (1998)**, Eq. 22: duration of systole as a function of the cardiac period, T_sys = T_sys0 − k_sys/T (T_sys0 = 0.5 s; k_sys = 0.075 s²), taken by Ursino from **Weissler AM et al.** (human data). Used so that systole shortens as HR rises. Ursino's Table 1: total volume 5300 mL and unstressed volumes ≈ 3450 mL → stressed volume ≈ 1850 mL, used in the v5 model (1860 mL).
 
-**Normal values of the filling pressures and of the pulmonary circulation** ⚠️ (check in the original guidelines):
+**Normal values of the filling pressures and of the pulmonary circulation** (ESC/ERS 2022 guidelines):
 - **ESC/ERS pulmonary hypertension guidelines (2022):** normal mean PAP ≈ 14 ± 3 mmHg (upper limit 20); normal wedge pressure ≤ 15 mmHg; normal pulmonary vascular resistance ≤ 2 Wood units (1 WU = 0.06 mmHg·s/mL). Used to set R_pul = 0.0776 mmHg·s/mL (1.3 WU) in the v5 model.
 - Reference ranges used in the data dictionary: CVP 2–8 mmHg; left atrial / wedge pressure 6–12 mmHg.
 
@@ -252,7 +252,7 @@ Decision: the reference population is the **Spanish** one (DaSCI project, Granad
 | Overweight or obesity (BMI ≥ 25) | 55.0 % (men 62.2 %, women 48.0 %); overweight 39.8 % | ESdE 2023 | Self-reported |
 | Diabetes (known + unknown, measured with blood tests) | 13.8 % adjusted (95 % CI 12.8–14.7), 6.0 % undiagnosed. By age (18–30, 31–45, 46–60, 61–75, > 75), sum of known and unknown, unadjusted: men 0.3 · 6.7 · 23.8 · 42.4 · 37.4 %; women 0.6 · 2.2 · 10.9 · 29.8 · 41.3 % | Soriguer et al. 2012, Di@bet.es study (n = 5072, 2008–2010), Table 1 | Measured |
 | Hypercholesterolaemia (total cholesterol ≥ 200 mg/dL or treatment) | 50.5 % (men 48.4 %, women 52.5 %). By age (18–29, 30–44, 45–64, ≥ 65): men 15.3 · 46.9 · 67.2 · 57.5 %; women 22.7 · 33.7 · 70.2 · 77.6 % | Guallar-Castillón et al. 2012, ENRICA study (n = 11,554, 2008–2010) | Measured |
-| Sedentary lifestyle | 38.4 % in 2020; more frequent in men and from age 45 | García G, Candal Pedreira C, Pérez Ríos M (2024), Rev Esp Cardiol (data from ENSE/EESE 2011–2020) ⚠️ figures by sex and age pending | Self-reported |
+| Sedentary lifestyle | 38.4 % in 2020; more frequent in men and from age 45 | García G, Candal Pedreira C, Pérez Ríos M, Rev Esp Cardiol 2025 (data from ENSE/EESE 2011–2020); the figures by sex and age are not used | Self-reported |
 | Height (adults) | Men born in 1982: ≈ 177 cm; women ≈ 162 cm (≈ 155/166 cm in those born in 1910: height depends on the generation) | Spijker, Pérez Díaz and Cámara Hueso 2008 (Spanish National Health Survey), CSIC press release 2011 | Self-reported |
 | Height of women by age | 25–29: 161.9 · 30–39: 161.2 · 40–49: 159.5 · 50–59: 156.8 · 60–70: 154.7 cm | Anthropometric study of the female population in Spain, Ministry of Health 2008 (n = 10,415) | Measured |
 | Hypertension (reference, not drawn) | 20.2 % self-reported (ESdE 2023); the measured prevalence is much higher | ESdE 2023 | Self-reported |
@@ -261,13 +261,13 @@ Decision: the reference population is the **Spanish** one (DaSCI project, Granad
 - Age structure of the adult population: INE table (Continuous Population Statistics, by age and sex), which can be downloaded as CSV.
 - Standard deviation of height and BMI by sex and age (or the full distribution).
 - Prevalence of a family history of premature cardiovascular disease in the general population.
-- Figures of sedentary lifestyle by sex and age (full text of García et al. 2024).
+- Figures of sedentary lifestyle by sex and age (full text of García et al. 2025).
 
 **Full references:**
 - Instituto Nacional de Estadística and Ministerio de Sanidad (2025). *Encuesta de Salud de España 2023 (ESdE 2023)*. Press release of 27/5/2025. https://ine.es/dyngs/Prensa/ESdE2023.htm
 - Soriguer F, Goday A, Bosch-Comas A, et al. (2012). *Prevalence of diabetes mellitus and impaired glucose regulation in Spain: the Di@bet.es Study.* Diabetologia 55(1):88–93. doi:10.1007/s00125-011-2336-9.
 - Guallar-Castillón P, Gil-Montero M, León-Muñoz LM, et al. (2012). *Magnitud y manejo de la hipercolesterolemia en la población adulta de España, 2008-2010: el estudio ENRICA.* Rev Esp Cardiol 65(6):551–558. doi:10.1016/j.recesp.2012.02.005.
-- García G, Candal Pedreira C, Pérez Ríos M (2024). *Sedentarismo en la población española: un estudio transversal en el periodo 2011-2020.* Rev Esp Cardiol ⚠️ (check volume and pages).
+- García G, Candal Pedreira C, Pérez Ríos M (2025). *Sedentarismo en la población española: un estudio transversal en el periodo 2011-2020.* Rev Esp Cardiol 78(1):71–73.
 - Spijker J, Pérez Díaz J, Cámara Hueso AD (2008). *Cambios generacionales de la estatura en la España del siglo XX a partir de la Encuesta Nacional de Salud.* Estadística Española 50(169):571–604.
 - Ministerio de Sanidad y Consumo (2008). *Estudio antropométrico de la población femenina en España.* https://www.sanidad.gob.es/novedades/docs/estudioAntropometrico.pdf
 

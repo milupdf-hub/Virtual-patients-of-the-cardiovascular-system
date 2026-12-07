@@ -15,14 +15,15 @@ validation) and whether the patients it generates resemble real patients (extern
 Comparison & Result \\
 \midrule
 Corrected Smith model versus the original article & 116/79\,mmHg (article: 120/80); when systemic
-resistance is doubled, 164/132 (article: 165/130) \\
+resistance is doubled, 164/132 at the sixth beat (article: 165/130) \\
 Corrected model versus the reference simulation of the group's previous work & Error (99th
 percentile) below 0.3\,\% of the peak in pressures and volumes \\
 Python version versus OpenCOR & Differences below 0.3\,\% of the peak; the generated CellML matches
 Python with an error of $10^{-11}$ \\
 Baroreflex versus \citet{ursino1998} (10\,\% haemorrhage in 5\,s) & Mean pressure $-11$\,\%
 (Ursino: $-10$\,\%), cardiac output $-13$\,\% ($-16$\,\%), resistance $+4$\,\% ($+9$\,\%), heart
-rate $+6$\,\% ($+9$\,\%); venoconstriction is the most important mechanism, as in the article \\
+rate $+6$\,\% ($+9$\,\%). Without venoconstriction cardiac output falls by 15\,\%: it is the
+mechanism that most sustains it, as in the article \\
 Final model versus the classification of haemorrhage \citep{atls2018} & Blood pressure maintained up
 to 25\,\% loss (classes I--II), hypotension with tachycardia at 30--35\,\% (class III) and collapse
 at 40\,\% (class IV) \\
@@ -35,7 +36,8 @@ blood pressure and 0.05\,bpm in heart rate \\
 \subsection{External validation}
 
 Each cohort was compared with published values from real patients with the same disease:
-registries, clinical trials and guidelines (62 comparisons with 15 sources). The criterion is one
+registries, clinical trials and guidelines (62 comparisons in 13 cohorts, with 15 sources; notebook
+\codigo{notebooks/10_external_validation_v6.ipynb}). The criterion is one
 of plausibility: the model median must fall within the published mean $\pm$ one standard deviation,
 or within the normal range. It is not a statistical test, because each study measures at a
 different time (on arrival, under treatment) and with different techniques.
@@ -126,8 +128,8 @@ Distributive shock & CI (L/min/m$^2$) & 3.1 & 3.6 & 3.2 $\pm$ 1 \\
   three quarters of the patients, depending on the cohort, above the 95th percentile of healthy
   subjects), but it remains below the 12--14\,mmHg of the registries. In cardiogenic shock it rises
   little (5 versus 14): raising it further would require affecting the right ventricle in almost all
-  patients, whereas in the registries it is affected in 37--38\,\% \citep{lala2018}. It remains a
-  limitation.
+  patients, whereas in the registries it is affected in 37--38\,\% \citep{lala2018} (in the
+  database, in 46\,\%). It remains a limitation.
   \item \textbf{Side effect}: wedge pressure rises in HFpEF (28 versus 20\,mmHg in
   \citealp{gorter2018}).
   \item Compared with 18 November, the venous pressure of HTN + HFpEF, the wedge pressure of
@@ -136,6 +138,15 @@ Distributive shock & CI (L/min/m$^2$) & 3.1 & 3.6 & 3.2 $\pm$ 1 \\
   \item Unchanged: the somewhat low EF with pressure overload, the low blood pressure and cardiac
   output of HFpEF alone (the HTN + HFpEF cohort is closer to real HFpEF, which is almost always
   hypertensive) and the mild pulmonary hypertension (Section~\ref{sec:limitaciones}).
+  \item Also outside the range: the gradient of moderate aortic stenosis (31 versus 20\,mmHg; in
+  the model, the moderate grade goes from 20 to 39\,mmHg), that of mitral stenosis (10 versus
+  16\,mmHg: the patients of \citealp{kiavar2018} were scheduled for valvuloplasty, so they were more
+  severe), the heart rate in the haemorrhages (83 and 93\,bpm versus 100--140 in the classic ATLS
+  table; see the validation of 18 November), the cardiac index of cardiogenic shock (1.4 versus
+  2.1\,L/min/m$^2$ in the SHOCK registry, measured with inotropes or a balloon pump already in place;
+  \citealp{fincke2004}) and, in biventricular HF, a higher EF and a lower wedge pressure than in the
+  advanced HF of the ESCAPE trial (29 versus 19\,\% and 15 versus 25\,mmHg). In total, 18 of the 62
+  comparisons fall outside the range.
 \end{itemize}
 
 \begin{figure}[H]

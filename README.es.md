@@ -14,7 +14,7 @@ Prácticas en el instituto **DaSCI** (Data Science and Computational Intelligenc
 | **Simulador web** | Genera un paciente virtual (o créalo tú) y mira su circulación latido a latido, en el navegador y sin instalar nada. En español, francés e inglés. | **[Abrir el simulador](https://milupdf-hub.github.io/simulador-pacientes-virtuales/)** |
 | **Web de la base de datos** | Explora los 32 000 pacientes sin programar: resumen por cohorte, distribuciones, relaciones entre variables, ficha de cada paciente y descarga. En español, francés e inglés. | **[Abrir la web de exploración](https://pacientes-virtuales-v6.streamlit.app)** |
 | **Base de datos (CSV)** | Base final de 3200 pacientes y base grande de 32 000, cada una en versión realista y equilibrada. | **[Carpeta `data/`](data/README.md)** |
-| **Documentación técnica** | Informe completo del proyecto (29 páginas): modelo, perfil del paciente, generación, validación, caso de uso de IA y limitaciones. | **[PDF en español](docs/report_es/report_es.pdf)** · **[PDF in English](docs/report_en/report_en.pdf)** |
+| **Documentación técnica** | Informe completo del proyecto (30 páginas): modelo, perfil del paciente, generación, validación, caso de uso de IA y limitaciones. | **[PDF en español](docs/report_es/report_es.pdf)** · **[PDF in English](docs/report_en/report_en.pdf)** |
 | **Diccionario de datos** | Las 75 columnas de la base, una a una, y cómo se genera cada cohorte. | **[docs/data_dictionary.md](docs/data_dictionary.md)** (en inglés) |
 
 > Los datos son **sintéticos**: salen de un modelo matemático y no corresponden a ninguna persona real.
@@ -116,7 +116,7 @@ Paciente nominal del modelo final en reposo: **120/81 mmHg, FC 80 lpm, GC 5,5 L/
 | Smith corregido frente al artículo original | 116/79 mmHg (artículo: 120/80); R_sys × 2 → 164/132 en el latido 6 (artículo: 165/130) |
 | Smith corregido frente a la referencia de OpenCOR del trabajo previo del grupo | Error p99 < 0,3 % del pico en presiones y volúmenes (`notebooks/03_validation.ipynb`) |
 | Versión Python del modelo frente a OpenCOR | < 0,3 % del pico; los CellML generados coinciden con Python con un error de 10⁻¹¹ (`baroreflex/`) |
-| Barorreflejo frente a Ursino (1998), hemorragia del 10 % en 5 s | PAM −11 % (Ursino −10 %), GC −13 % (−16 %), R +4 % (+9 %), FC +6 % (+9 %); el mecanismo más importante es la venoconstricción, como en el artículo |
+| Barorreflejo frente a Ursino (1998), hemorragia del 10 % en 5 s | PAM −11 % (Ursino −10 %), GC −13 % (−16 %), R +4 % (+9 %), FC +6 % (+9 %); sin venoconstricción el GC cae un 15 %: es el mecanismo que más lo sostiene, como en el artículo |
 | Modelo final frente a la clasificación de la hemorragia del ATLS | Tensión mantenida hasta ~25 % de pérdida (clases I–II), hipotensión con taquicardia al 30–35 % (clase III), colapso al 40 % (clase IV) |
 | Simulador web (JavaScript) frente a OpenCOR | 160 pacientes de la base v6 (10 por cohorte): diferencia máxima de 0,1 mmHg en la tensión y 0,05 lpm en la FC (`web/simulator/validate_v6.js`) |
 | Motor por lotes de la base grande frente a OpenCOR | Diferencia máxima de 0,1 mmHg en la PAS y 0,07 lpm en la FC; con la semilla de la v6 acepta exactamente los mismos pacientes en las cohortes sana y de shock cardiogénico |
@@ -137,7 +137,7 @@ Paciente nominal del modelo final en reposo: **120/81 mmHg, FC 80 lpm, GC 5,5 L/
 
 ## Limitaciones
 
-Barorreflejo solo carotídeo y a corto plazo (sin hormonas ni paso de líquido desde los tejidos), por lo que la frecuencia sube menos que en la clínica; colapso con pérdidas de sangre del 40 % o más; presión venosa central ligeramente negativa en el shock hemorrágico (las venas no se colapsan); sin aurículas ni insuficiencias valvulares; estenosis mitral solo moderada; variabilidad individual de ± 20 % pendiente de justificar con datos reales. La sección 8 de la documentación técnica las detalla.
+Barorreflejo solo carotídeo y a corto plazo (sin hormonas ni paso de líquido desde los tejidos), por lo que la frecuencia sube menos que en la clínica; colapso con pérdidas de sangre del 40 % o más; presión venosa central ligeramente negativa en el shock hemorrágico (las venas no se colapsan); sin aurículas ni insuficiencias valvulares; estenosis mitral solo moderada, y un gradiente mitral medio de unos 4 mmHg ya en los sanos (cerca del umbral de 5 mmHg del criterio de estenosis mitral); variabilidad individual de ± 20 % pendiente de justificar con datos reales. La sección 8 de la documentación técnica las detalla.
 
 ## Trabajo futuro
 

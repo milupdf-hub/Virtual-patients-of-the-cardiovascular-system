@@ -1699,7 +1699,7 @@ function comprobarTextos() {   // keys missing in some language
       ${signos.length ? `<div class="signos"><span class="titulo-fig">${tr("que_notaria")}</span><ul>${signos.map(x => `<li>${x}</li>`).join("")}</ul><small>${tr("signos_nota")}</small></div>` : ""}`;
   }
 
-  function svgCircuito(v, ic) {
+  function svgCircuito(v, ic, pac) {
     const gc = v.GC_Lmin, ancho = Math.min(13, Math.max(3, gc * 1.35)).toFixed(1);
     const dur = (1.6 * 5 / Math.max(gc, 0.5)).toFixed(2), lat = (60 / Math.max(v.FC_lpm, 20)).toFixed(3);
     const esc = Math.min(1.35, Math.max(0.8, Math.cbrt(v.EDV_mL / 120)));         // size of the LV according to its volume
@@ -1713,7 +1713,10 @@ function comprobarTextos() {   // keys missing in some language
         <text class="v" x="${ancla === "start" ? x : x}" y="${y + 21}" font-size="17" text-anchor="${ancla}">${valor}</text></g>`;
     const vaso = (d, color, marca) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${ancho}" stroke-linejoin="round" marker-end="url(#${marca})"/>
       <path class="flujo" style="--dur:${dur}s" d="${d}" fill="none" stroke="var(--surface)" stroke-opacity=".75" stroke-width="${Math.max(1.5, ancho / 3).toFixed(1)}"/>`;
-    const estAo = v.Grad_Ao_medio_mmHg >= 20, estMi = v.Grad_Mi_medio_mmHg >= 5, congestion = v.PAI_mmHg > U.PAI_p95;
+    // Mitral valve drawn narrowed according to its resistance (above the ±20 % individual variability), not to
+    // the gradient: in the model the mean mitral gradient of healthy subjects is already about 4 mmHg, and with a
+    // full atrium many patients without stenosis exceed 5 mmHg. The aortic valve, by its gradient (≥ 20 mmHg only with stenosis).
+    const estAo = v.Grad_Ao_medio_mmHg >= 20, estMi = pac.base.R_mt / NOMINAL.R_mt > 1.5, congestion = v.PAI_mmHg > U.PAI_p95;
     // valve: two leaflets that open in the direction of flow; with stenosis, thicker and almost closed
     const valvula = (x, y, vertical, estrecha) => {
       const c = estrecha ? "var(--warn)" : "var(--ink-2)", w = estrecha ? 4 : 2.2, h = 15, ab = estrecha ? 3 : 8, lg = estrecha ? 9 : 11;
@@ -1767,7 +1770,7 @@ function comprobarTextos() {   // keys missing in some language
     const sg = signosDe(v, pac.perdida);
     $("fig-persona").innerHTML = svgPersona(pac.perfil, f.imc, v.FC_lpm, sg);
     $("cap-persona").innerHTML = figcaptionPersona(pac.perfil, f, pac.medicamento, sg, v);
-    $("fig-circuito").innerHTML = svgCircuito(v, ic);
+    $("fig-circuito").innerHTML = svgCircuito(v, ic, pac);
   }
 
   let ultimo = null, ultimoR = null;   // last simulated patient (for «Edit» and for redrawing)

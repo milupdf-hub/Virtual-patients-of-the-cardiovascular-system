@@ -14,7 +14,7 @@ Internship at the **DaSCI** institute (Data Science and Computational Intelligen
 | **Web simulator** | Generate a virtual patient (or create your own) and watch their circulation beat by beat, in the browser, with nothing to install. In Spanish, French and English. | **[Open the simulator](https://milupdf-hub.github.io/simulador-pacientes-virtuales/?lang=en)** |
 | **Database website** | Explore the 32,000 patients without programming: summary by cohort, distributions, relationships between variables, a record for each patient and download. In Spanish, French and English. | **[Open the exploration website](https://pacientes-virtuales-v6.streamlit.app/?lang=en)** |
 | **Database (CSV)** | Final database of 3200 patients and large database of 32,000, each in a realistic and a balanced version. | **[`data/` folder](data/README.md)** |
-| **Technical report** | Full documentation of the project (29 pages): model, patient profile, generation, validation, AI use case and limitations. | **[PDF in English](docs/report_en/report_en.pdf)** · **[PDF en español](docs/report_es/report_es.pdf)** |
+| **Technical report** | Full documentation of the project (30 pages): model, patient profile, generation, validation, AI use case and limitations. | **[PDF in English](docs/report_en/report_en.pdf)** · **[PDF en español](docs/report_es/report_es.pdf)** |
 | **Data dictionary** | The 75 columns of the database, one by one, and how each cohort is generated. | **[docs/data_dictionary.md](docs/data_dictionary.md)** |
 
 > The data are **synthetic**: they come from a mathematical model and do not correspond to any real person.
@@ -117,7 +117,7 @@ Nominal patient of the final model at rest: **120/81 mmHg, HR 80 bpm, CO 5.5 L/m
 | Corrected Smith model versus the original article | 116/79 mmHg (article: 120/80); R_sys × 2 → 164/132 at beat 6 (article: 165/130) |
 | Corrected Smith model versus the OpenCOR reference of the group's previous work | p99 error < 0.3 % of the peak in pressures and volumes (`notebooks/03_validation.ipynb`) |
 | Python version of the model versus OpenCOR | < 0.3 % of the peak; the generated CellML files match Python with an error of 10⁻¹¹ (`baroreflex/`) |
-| Baroreflex versus Ursino (1998), 10 % haemorrhage in 5 s | MAP −11 % (Ursino −10 %), CO −13 % (−16 %), R +4 % (+9 %), HR +6 % (+9 %); the most important mechanism is venoconstriction, as in the article |
+| Baroreflex versus Ursino (1998), 10 % haemorrhage in 5 s | MAP −11 % (Ursino −10 %), CO −13 % (−16 %), R +4 % (+9 %), HR +6 % (+9 %); without venoconstriction CO falls by 15 %: it is the mechanism that most sustains it, as in the article |
 | Final model versus the ATLS classification of haemorrhage | Blood pressure maintained up to ~25 % loss (classes I–II), hypotension with tachycardia at 30–35 % (class III), collapse at 40 % (class IV) |
 | Web simulator (JavaScript) versus OpenCOR | 160 patients of the v6 database (10 per cohort): maximum difference of 0.1 mmHg in blood pressure and 0.05 bpm in HR (`web/simulator/validate_v6.js`) |
 | Batch engine of the large database versus OpenCOR | Maximum difference of 0.1 mmHg in SBP and 0.07 bpm in HR; with the v6 seed it accepts exactly the same patients in the healthy and cardiogenic shock cohorts |
@@ -138,7 +138,7 @@ Nominal patient of the final model at rest: **120/81 mmHg, HR 80 bpm, CO 5.5 L/m
 
 ## Limitations
 
-Carotid, short-term baroreflex only (no hormones or fluid shift from the tissues), so heart rate rises less than in clinical practice; collapse with blood losses of 40 % or more; slightly negative central venous pressure in haemorrhagic shock (the veins do not collapse); no atria or valve regurgitation; mitral stenosis only moderate; individual variability of ± 20 % still to be justified with real data. Section 8 of the technical report describes them in detail.
+Carotid, short-term baroreflex only (no hormones or fluid shift from the tissues), so heart rate rises less than in clinical practice; collapse with blood losses of 40 % or more; slightly negative central venous pressure in haemorrhagic shock (the veins do not collapse); no atria or valve regurgitation; mitral stenosis only moderate, and a mean mitral gradient of about 4 mmHg already in healthy subjects (close to the 5 mmHg threshold of the mitral stenosis criterion); individual variability of ± 20 % still to be justified with real data. Section 8 of the technical report describes them in detail.
 
 ## Future work
 

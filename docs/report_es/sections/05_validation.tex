@@ -15,14 +15,15 @@ los pacientes que genera se parecen a los pacientes reales (validación externa)
 Comparación & Resultado \\
 \midrule
 Modelo de Smith corregido frente al artículo original & 116/79\,mmHg (artículo: 120/80); al duplicar
-la resistencia sistémica, 164/132 (artículo: 165/130) \\
+la resistencia sistémica, 164/132 en el sexto latido (artículo: 165/130) \\
 Modelo corregido frente a la simulación de referencia del trabajo previo del grupo & Error
 (percentil 99) inferior al 0{,}3\,\% del pico en presiones y volúmenes \\
 Versión en Python frente a OpenCOR & Diferencias inferiores al 0{,}3\,\% del pico; el CellML generado
 coincide con Python con un error de $10^{-11}$ \\
 Barorreflejo frente a \citet{ursino1998} (hemorragia del 10\,\% en 5\,s) & Presión media $-11$\,\%
 (Ursino: $-10$\,\%), gasto $-13$\,\% ($-16$\,\%), resistencia $+4$\,\% ($+9$\,\%), frecuencia
-$+6$\,\% ($+9$\,\%); la venoconstricción es el mecanismo más importante, como en el artículo \\
+$+6$\,\% ($+9$\,\%). Sin venoconstricción el gasto cae un 15\,\%: es el mecanismo que más lo
+sostiene, como en el artículo \\
 Modelo final frente a la clasificación de la hemorragia \citep{atls2018} & Tensión mantenida hasta
 el 25\,\% de pérdida (clases I--II), hipotensión con taquicardia al 30--35\,\% (clase III) y
 colapso al 40\,\% (clase IV) \\
@@ -35,7 +36,8 @@ tensión y de 0{,}05\,lpm en la frecuencia \\
 \subsection{Validación externa}
 
 Cada cohorte se comparó con valores publicados de pacientes reales con la misma enfermedad:
-registros, ensayos clínicos y guías (62 comparaciones con 15 fuentes). El criterio es de
+registros, ensayos clínicos y guías (62 comparaciones en 13 cohortes, con 15 fuentes; cuaderno
+\codigo{notebooks/10_external_validation_v6.ipynb}). El criterio es de
 plausibilidad: la mediana del modelo debe caer dentro de la media $\pm$ una desviación típica
 publicada, o dentro del rango normal. No es un test estadístico, porque cada estudio mide en un
 momento distinto (a la llegada, con tratamiento) y con técnicas distintas.
@@ -127,7 +129,7 @@ Shock distributivo & IC (L/min/m$^2$) & 3{,}1 & 3{,}6 & 3{,}2 $\pm$ 1 \\
   sanos), pero sigue por debajo de los
   12--14\,mmHg de los registros. En el shock cardiogénico sube poco (5 frente a 14): subirla más
   exigiría afectar el ventrículo derecho en casi todos los pacientes, y en los registros lo está en
-  el 37--38\,\% \citep{lala2018}. Queda como limitación.
+  el 37--38\,\% \citep{lala2018} (en la base, en el 46\,\%). Queda como limitación.
   \item \textbf{Efecto secundario}: la presión de enclavamiento sube en la ICFEp (28 frente a
   20\,mmHg en \citealp{gorter2018}).
   \item Respecto al 18/11, entran la presión venosa de HTA + ICFEp, el enclavamiento del shock
@@ -136,6 +138,15 @@ Shock distributivo & IC (L/min/m$^2$) & 3{,}1 & 3{,}6 & 3{,}2 $\pm$ 1 \\
   \item Siguen igual la FE algo baja con sobrecarga de presión, la tensión y el gasto bajos de la
   ICFEp sola (la cohorte HTA + ICFEp se parece más a la ICFEp real, que casi siempre es hipertensa)
   y la hipertensión pulmonar leve (sección~\ref{sec:limitaciones}).
+  \item Quedan también fuera el gradiente de la estenosis aórtica moderada (31 frente a 20\,mmHg; en
+  el modelo, el grado moderado va de 20 a 39\,mmHg), el de la estenosis mitral (10 frente a 16\,mmHg:
+  los pacientes de \citealp{kiavar2018} iban a valvuloplastia, así que eran más graves), la
+  frecuencia en las hemorragias (83 y 93\,lpm frente a 100--140 en la tabla clásica del ATLS; ver la
+  validación del 18/11), el índice cardíaco del shock cardiogénico (1{,}4 frente a 2{,}1\,L/min/m$^2$
+  en el registro SHOCK, medido ya con inotrópicos o balón de contrapulsación; \citealp{fincke2004})
+  y, en la IC biventricular, una FE más alta y una presión de enclavamiento más baja que en la IC
+  avanzada del ensayo ESCAPE (29 frente a 19\,\% y 15 frente a 25\,mmHg). En total quedan fuera 18
+  de las 62 comparaciones.
 \end{itemize}
 
 \begin{figure}[H]

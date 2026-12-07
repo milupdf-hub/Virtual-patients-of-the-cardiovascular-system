@@ -19,8 +19,10 @@ pathway?
 \end{enumerate}
 
 \paragraph{Data.} The algorithm is evaluated on 25\,\% of each cohort (and of each grade) of the
-realistic version, and is trained on the balanced version without those patients; it was checked
-that no evaluation patient appears in the training set.
+realistic version, and is trained on the balanced version without those patients (782 evaluation
+patients and 2518 training patients); it was checked that no evaluation patient appears in the
+training set. The analysis is in \codigo{notebooks/09_ai_diagnosis_v6.ipynb} and the detailed
+results in \codigo{docs/ai_results.md}.
 
 \paragraph{Measurement noise.} Real measurements have errors, so noise with the standard deviation
 published for each technique is added to each variable (Table~\ref{tab:ruido}).
