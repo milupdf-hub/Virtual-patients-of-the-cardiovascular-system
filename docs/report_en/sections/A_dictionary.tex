@@ -1,14 +1,14 @@
 \section{Data dictionary}
 \label{ap:diccionario}
 
-Files \codigo{data/database_v6_realistic.csv} and \codigo{data/database_v6_balanced.csv}:
+Files \archivo{data/database_v6_realistic.csv} and \archivo{data/database_v6_balanced.csv}:
 3200 patients each, one row per patient, 75 columns. The two versions share the patients of all
 cohorts except hypertension and aortic stenosis, so one should not train on one and evaluate on the
 other without first separating the common patients. For the same reason they should not be merged
 into a single file: 2800 patients would appear twice, the identifiers of hypertension and aortic
 stenosis would be repeated with different people, and the grades of those two diseases would end up
 in proportions that are neither the real ones nor equal. The large database
-(\codigo{data/database_v6_large_*.csv}, 32\,000 patients in each version,
+(\enlacerepo{tree/main/data}{\codigo{data/database_v6_large_*.csv}}, 32\,000 patients in each version,
 Section~\ref{sec:base_grande}) has the same columns.
 
 Column names and text values are in Spanish, as in the files.

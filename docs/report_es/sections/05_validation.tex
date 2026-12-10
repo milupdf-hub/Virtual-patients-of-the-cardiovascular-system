@@ -6,6 +6,31 @@ los pacientes que genera se parecen a los pacientes reales (validación externa)
 
 \subsection{Validación interna}
 
+La validación interna comprueba que el modelo está bien programado y hace lo que dicen sus
+ecuaciones y sus fuentes, antes de compararlo con pacientes reales. Se repitió cada vez que el
+modelo cambiaba y tiene cuatro partes, resumidas en la tabla~\ref{tab:val_interna}:
+\begin{enumerate}
+  \item \textbf{Reproducir el artículo original.} Antes de añadir nada, el modelo de Smith corregido
+  debía dar los valores publicados para el paciente nominal y para el experimento de duplicar la
+  resistencia sistémica (\archivo{notebooks/01_patient_zero.ipynb} y
+  \archivo{notebooks/02_patient_comparison.ipynb}).
+  \item \textbf{Coincidir con el trabajo previo del grupo.} El modelo corregido se comparó instante
+  a instante con la simulación de referencia de OpenCOR del trabajo anterior, con el mismo criterio
+  de error, el percentil 99 (\archivo{notebooks/03_validation.ipynb}).
+  \item \textbf{Dar lo mismo en todas las versiones del modelo.} El modelo existe en CellML
+  (OpenCOR), en Python (barorreflejo, sensibilidad y base grande) y en JavaScript (simulador web).
+  El CellML del modelo final se genera a partir de la versión en Python y coincide con ella
+  (\archivo{baroreflex/test_cellml_v5.py}); el simulador web se comparó con OpenCOR en 160 pacientes
+  de la base (\archivo{web/simulator/validate_v6.js}), y el motor de la base grande, como se explica
+  en la sección~\ref{sec:base_grande} (\archivo{large_database/engine_validation.csv}).
+  \item \textbf{Reproducir la fisiología del barorreflejo.} El barorreflejo debía responder a una
+  hemorragia como en el artículo de \citet{ursino1998} (\archivo{baroreflex/exp3_results.txt}), y el
+  modelo final, mantener la tensión en las hemorragias leves y descompensarse en las graves, como en
+  la clasificación del ATLS (\archivo{baroreflex/exp8_V5.csv}).
+\end{enumerate}
+El análisis de sensibilidad global (sección~\ref{sec:sensibilidad}) completa estas pruebas, porque
+muestra qué parámetros explican las diferencias entre pacientes.
+
 \begin{table}[H]
 \centering\small
 \caption{Validación interna del modelo.}
@@ -37,7 +62,7 @@ tensión y de 0{,}05\,lpm en la frecuencia \\
 
 Cada cohorte se comparó con valores publicados de pacientes reales con la misma enfermedad:
 registros, ensayos clínicos y guías (62 comparaciones en 13 cohortes, con 15 fuentes; cuaderno
-\codigo{notebooks/10_external_validation_v6.ipynb}). El criterio es de
+\archivo{notebooks/10_external_validation_v6.ipynb}). El criterio es de
 plausibilidad: la mediana del modelo debe caer dentro de la media $\pm$ una desviación típica
 publicada, o dentro del rango normal. No es un test estadístico, porque cada estudio mide en un
 momento distinto (a la llegada, con tratamiento) y con técnicas distintas.

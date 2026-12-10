@@ -58,7 +58,8 @@ number of patients with each disease.}
 
 All the work is in a public GitHub repository, \url{https://github.com/milupdf-hub/Virtual-patients-of-the-cardiovascular-system}.
 Folder names, file names and code comments are in English; the database column names and their
-values are in Spanish (Appendix~\ref{ap:diccionario}):
+values are in Spanish (Appendix~\ref{ap:diccionario}). In this document, the files and folders of
+the repository in blue are links:
 
 \begin{table}[H]
 \centering\small
@@ -68,15 +69,15 @@ values are in Spanish (Appendix~\ref{ap:diccionario}):
 \toprule
 Folder & Content \\
 \midrule
-\codigo{model/} & CellML and SED-ML models for OpenCOR: corrected Smith model, Smith model with baroreflex and final model (\codigo{smith_v5.cellml}) \\
-\codigo{scripts/} & Database generators (OpenCOR Python console), patient profile and merging of the database \\
-\codigo{baroreflex/} & Development and validation of the baroreflex and of the final model in Python; tests of the fixes \\
-\codigo{sensitivity/} & Global sensitivity analysis (Sobol indices), computed on the Hércules cluster \\
-\codigo{large_database/} & Large database of 32\,000 patients: batch simulation engine in Python, Hércules cluster scripts and merging of the blocks \\
-\codigo{data/} & Cohorts and databases of each version \\
-\codigo{notebooks/} & Analyses in Jupyter: validation, sensitivity, cohorts, profile, artificial intelligence and external validation \\
-\codigo{web/} & Web simulator and exploration website (Streamlit) \\
-\codigo{docs/} & Data dictionary, annotated references, artificial intelligence results and this documentation (Spanish original in \codigo{docs/report_es/}, English version in \codigo{docs/report_en/}) \\
+\carpeta{model/} & CellML and SED-ML models for OpenCOR: corrected Smith model, Smith model with baroreflex and final model (\enlacerepo{blob/main/model/smith_v5.cellml}{\codigo{smith_v5.cellml}}) \\
+\carpeta{scripts/} & Database generators (OpenCOR Python console), patient profile and merging of the database \\
+\carpeta{baroreflex/} & Development and validation of the baroreflex and of the final model in Python; tests of the fixes \\
+\carpeta{sensitivity/} & Global sensitivity analysis (Sobol indices), computed on the Hércules cluster \\
+\carpeta{large_database/} & Large database of 32\,000 patients: batch simulation engine in Python, Hércules cluster scripts and merging of the blocks \\
+\carpeta{data/} & Cohorts and databases of each version \\
+\carpeta{notebooks/} & Analyses in Jupyter: validation, sensitivity, cohorts, profile, artificial intelligence and external validation \\
+\carpeta{web/} & Web simulator and exploration website (Streamlit) \\
+\carpeta{docs/} & Data dictionary, annotated references, artificial intelligence results and this documentation (Spanish original in \carpeta{docs/report_es/}, English version in \carpeta{docs/report_en/}) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -84,8 +85,7 @@ Folder & Content \\
 \subsection{Outreach}
 
 During the internship, the author of this work took part in episode 60 of \emph{SintonIA. La IA en
-las ondas}, the outreach podcast of the DaSCI institute, produced with Radiolab, the radio station of
-the University of Granada, and presented by Rocío Romero and Francisco Jesús Martínez
-\citep{sintonia2026}. In the episode, together with other members of the institute, including its
-director, Isaac Triguero, the guests discussed what would happen if Santa Claus were replaced by an
-artificial intelligence.
+las ondas}, the outreach podcast of the DaSCI institute, which presents topics and debates related to AI. It
+is produced with Radiolab, the radio station of the University of Granada, and presented by the
+supervisor and Francisco Jesús Martínez \citep{sintonia2026}. Other members of the institute also
+took part in the episode, including its director, Isaac Triguero.

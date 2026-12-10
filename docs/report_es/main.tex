@@ -48,6 +48,12 @@
 
 % ---------- utilidades del proyecto
 \newcommand{\codigo}[1]{\texttt{\detokenize{#1}}}               % nombres de archivos y variables
+% Archivos y carpetas del repositorio: enlaces que se pueden pulsar, en azul
+\definecolor{enlace}{RGB}{0,84,166}
+\newcommand{\repourl}{https://github.com/milupdf-hub/Virtual-patients-of-the-cardiovascular-system}
+\newcommand{\enlacerepo}[2]{\href{\repourl/#1}{\textcolor{enlace}{#2}}}   % #1: blob/main/... o tree/main/...
+\newcommand{\archivo}[1]{\enlacerepo{blob/main/#1}{\nolinkurl{#1}}}          % archivo del repositorio
+\newcommand{\carpeta}[1]{\enlacerepo{tree/main/#1}{\nolinkurl{#1}}}          % carpeta del repositorio
 \definecolor{pendiente}{RGB}{190,90,0}
 \newcommand{\pendiente}[1]{\textcolor{pendiente}{[Pendiente: #1]}}   % notas para completar; buscar "Pendiente" antes de entregar
 \newcommand{\mmHg}{\,mmHg}

@@ -6,6 +6,31 @@ validation) and whether the patients it generates resemble real patients (extern
 
 \subsection{Internal validation}
 
+The internal validation checks that the model is correctly programmed and does what its equations
+and sources say, before comparing it with real patients. It was repeated every time the model
+changed and has four parts, summarised in Table~\ref{tab:val_interna}:
+\begin{enumerate}
+  \item \textbf{Reproduce the original article.} Before adding anything, the corrected Smith model
+  had to give the published values for the nominal patient and for the experiment of doubling the
+  systemic resistance (\archivo{notebooks/01_patient_zero.ipynb} and
+  \archivo{notebooks/02_patient_comparison.ipynb}).
+  \item \textbf{Agree with the previous work of the group.} The corrected model was compared
+  instant by instant with the OpenCOR reference simulation of the previous work, with the same error
+  criterion, the 99th percentile (\archivo{notebooks/03_validation.ipynb}).
+  \item \textbf{Give the same results in every version of the model.} The model exists in CellML
+  (OpenCOR), in Python (baroreflex, sensitivity and large database) and in JavaScript (web
+  simulator). The CellML of the final model is generated from the Python version and matches it
+  (\archivo{baroreflex/test_cellml_v5.py}); the web simulator was compared with OpenCOR on 160
+  patients of the database (\archivo{web/simulator/validate_v6.js}), and the engine of the large
+  database as explained in Section~\ref{sec:base_grande} (\archivo{large_database/engine_validation.csv}).
+  \item \textbf{Reproduce the physiology of the baroreflex.} The baroreflex had to respond to a
+  haemorrhage as in the article by \citet{ursino1998} (\archivo{baroreflex/exp3_results.txt}), and
+  the final model had to maintain blood pressure in mild haemorrhages and decompensate in severe
+  ones, as in the ATLS classification (\archivo{baroreflex/exp8_V5.csv}).
+\end{enumerate}
+The global sensitivity analysis (Section~\ref{sec:sensibilidad}) completes these tests, because it
+shows which parameters explain the differences between patients.
+
 \begin{table}[H]
 \centering\small
 \caption{Internal validation of the model.}
@@ -37,7 +62,7 @@ blood pressure and 0.05\,bpm in heart rate \\
 
 Each cohort was compared with published values from real patients with the same disease:
 registries, clinical trials and guidelines (62 comparisons in 13 cohorts, with 15 sources; notebook
-\codigo{notebooks/10_external_validation_v6.ipynb}). The criterion is one
+\archivo{notebooks/10_external_validation_v6.ipynb}). The criterion is one
 of plausibility: the model median must fall within the published mean $\pm$ one standard deviation,
 or within the normal range. It is not a statistical test, because each study measures at a
 different time (on arrival, under treatment) and with different techniques.

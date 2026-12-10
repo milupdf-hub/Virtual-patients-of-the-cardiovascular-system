@@ -56,7 +56,8 @@ número de pacientes con cada enfermedad.}
 
 Todo el trabajo está en un repositorio público de GitHub, \url{https://github.com/milupdf-hub/Virtual-patients-of-the-cardiovascular-system}.
 Los nombres de carpetas y archivos y los comentarios del código están en inglés; los nombres de las
-columnas de la base de datos y sus valores, en español (apéndice~\ref{ap:diccionario}):
+columnas de la base de datos y sus valores, en español (apéndice~\ref{ap:diccionario}). En este
+documento, los archivos y carpetas del repositorio en azul son enlaces:
 
 \begin{table}[H]
 \centering\small
@@ -66,15 +67,15 @@ columnas de la base de datos y sus valores, en español (apéndice~\ref{ap:dicci
 \toprule
 Carpeta & Contenido \\
 \midrule
-\codigo{model/} & Modelos CellML y SED-ML para OpenCOR: Smith corregido, Smith con barorreflejo y modelo final (\codigo{smith_v5.cellml}) \\
-\codigo{scripts/} & Generadores de la base de datos (consola Python de OpenCOR), perfil del paciente y unión de la base \\
-\codigo{baroreflex/} & Desarrollo y validación del barorreflejo y del modelo final en Python; pruebas de los arreglos \\
-\codigo{sensitivity/} & Análisis de sensibilidad global (índices de Sobol), calculado en el clúster Hércules \\
-\codigo{large_database/} & Base grande de 32\,000 pacientes: motor de simulación por lotes en Python, scripts del clúster Hércules y unión de los bloques \\
-\codigo{data/} & Cohortes y bases de datos de cada versión \\
-\codigo{notebooks/} & Análisis en Jupyter: validación, sensibilidad, cohortes, perfil, inteligencia artificial y validación externa \\
-\codigo{web/} & Simulador web y web de exploración (Streamlit) \\
-\codigo{docs/} & Diccionario de datos, referencias comentadas, resultados de la inteligencia artificial y esta documentación (original en español en \codigo{docs/report_es/}, versión en inglés en \codigo{docs/report_en/}) \\
+\carpeta{model/} & Modelos CellML y SED-ML para OpenCOR: Smith corregido, Smith con barorreflejo y modelo final (\enlacerepo{blob/main/model/smith_v5.cellml}{\codigo{smith_v5.cellml}}) \\
+\carpeta{scripts/} & Generadores de la base de datos (consola Python de OpenCOR), perfil del paciente y unión de la base \\
+\carpeta{baroreflex/} & Desarrollo y validación del barorreflejo y del modelo final en Python; pruebas de los arreglos \\
+\carpeta{sensitivity/} & Análisis de sensibilidad global (índices de Sobol), calculado en el clúster Hércules \\
+\carpeta{large_database/} & Base grande de 32\,000 pacientes: motor de simulación por lotes en Python, scripts del clúster Hércules y unión de los bloques \\
+\carpeta{data/} & Cohortes y bases de datos de cada versión \\
+\carpeta{notebooks/} & Análisis en Jupyter: validación, sensibilidad, cohortes, perfil, inteligencia artificial y validación externa \\
+\carpeta{web/} & Simulador web y web de exploración (Streamlit) \\
+\carpeta{docs/} & Diccionario de datos, referencias comentadas, resultados de la inteligencia artificial y esta documentación (original en español en \carpeta{docs/report_es/}, versión en inglés en \carpeta{docs/report_en/}) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -82,7 +83,7 @@ Carpeta & Contenido \\
 \subsection{Difusión}
 
 Durante las prácticas, el autor de este trabajo participó en el episodio 60 de \emph{SintonIA. La IA
-en las ondas}, el pódcast de divulgación del instituto DaSCI, realizado con Radiolab, la radio de la
-Universidad de Granada, y presentado por Rocío Romero y Francisco Jesús Martínez \citep{sintonia2026}.
-En el episodio, junto con otros miembros del instituto, entre ellos su director, Isaac Triguero, se
-habló de qué pasaría si Papá Noel fuera sustituido por una inteligencia artificial.
+en las ondas}, el pódcast de divulgación del instituto DaSCI, en el que se presentan temas y debates
+relacionados con la IA. Se realiza con Radiolab, la radio de la Universidad de Granada, y lo
+presentan la tutora y Francisco Jesús Martínez \citep{sintonia2026}. En el episodio participaron
+también otros miembros del instituto, entre ellos su director, Isaac Triguero.

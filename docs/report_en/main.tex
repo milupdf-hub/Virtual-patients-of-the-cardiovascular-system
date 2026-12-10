@@ -44,6 +44,12 @@
 
 % ---------- project utilities
 \newcommand{\codigo}[1]{\texttt{\detokenize{#1}}}               % file and variable names
+% Files and folders of the repository: clickable links, in blue
+\definecolor{enlace}{RGB}{0,84,166}
+\newcommand{\repourl}{https://github.com/milupdf-hub/Virtual-patients-of-the-cardiovascular-system}
+\newcommand{\enlacerepo}[2]{\href{\repourl/#1}{\textcolor{enlace}{#2}}}   % #1: blob/main/... or tree/main/...
+\newcommand{\archivo}[1]{\enlacerepo{blob/main/#1}{\nolinkurl{#1}}}          % file of the repository
+\newcommand{\carpeta}[1]{\enlacerepo{tree/main/#1}{\nolinkurl{#1}}}          % folder of the repository
 \definecolor{pendiente}{RGB}{190,90,0}
 \newcommand{\pendiente}[1]{\textcolor{pendiente}{[To do: #1]}}   % notes to complete
 \newcommand{\mmHg}{\,mmHg}

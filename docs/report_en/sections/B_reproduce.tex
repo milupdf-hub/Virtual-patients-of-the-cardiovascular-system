@@ -6,18 +6,18 @@ project's Python environment. All sampling uses a fixed seed.
 
 \begin{enumerate}
   \item \textbf{Cohorts} (realistic version), in OpenCOR:\\
-  \texttt{\%run "scripts/generate\_cohorts\_v6.py"}
-  \item \textbf{Balanced version}: \codigo{generate_cohorts_v6_balanced.py} generates only
+  \enlacerepo{blob/main/scripts/generate_cohorts_v6.py}{\texttt{\%run "scripts/generate\_cohorts\_v6.py"}}
+  \item \textbf{Balanced version}: \enlacerepo{blob/main/scripts/generate_cohorts_v6_balanced.py}{\codigo{generate_cohorts_v6_balanced.py}} generates only
   hypertension and aortic stenosis and copies the rest from the realistic version. If only other
-  cohorts were regenerated, \codigo{python scripts/rebuild_balanced_v6.py} is enough.
-  \item \textbf{Comorbidities}, in OpenCOR: \texttt{\%run "scripts/generate\_comorbidities\_v6.py"}
-  \item \textbf{Merging}, in the Terminal: \codigo{python scripts/merge_database_v6.py}, which
+  cohorts were regenerated, \enlacerepo{blob/main/scripts/rebuild_balanced_v6.py}{\codigo{python scripts/rebuild_balanced_v6.py}} is enough.
+  \item \textbf{Comorbidities}, in OpenCOR: \enlacerepo{blob/main/scripts/generate_comorbidities_v6.py}{\texttt{\%run "scripts/generate\_comorbidities\_v6.py"}}
+  \item \textbf{Merging}, in the Terminal: \enlacerepo{blob/main/scripts/merge_database_v6.py}{\codigo{python scripts/merge_database_v6.py}}, which
   creates the two databases with their labels.
-  \item \textbf{Large database}, on the Hércules cluster, from the \codigo{large_database/} folder:\\
-  \texttt{sbatch -{}-array=0-9 hercules\_large.sh 1} (the healthy subjects), then\\
-  \texttt{sbatch -{}-array=0-169\%16 hercules\_large.sh 2} (the rest);\\
-  when finished, \codigo{python large_database/merge_large.py}.\\
-  Steps and checks in \codigo{large_database/README.md}.
+  \item \textbf{Large database}, on the Hércules cluster, from the \carpeta{large_database/} folder:\\
+  \enlacerepo{blob/main/large_database/hercules_large.sh}{\texttt{sbatch -{}-array=0-9 hercules\_large.sh 1}} (the healthy subjects), then\\
+  \enlacerepo{blob/main/large_database/hercules_large.sh}{\texttt{sbatch -{}-array=0-169\%16 hercules\_large.sh 2}} (the rest);\\
+  when finished, \enlacerepo{blob/main/large_database/merge_large.py}{\codigo{python large_database/merge_large.py}}.\\
+  Steps and checks in \archivo{large_database/README.md}.
 \end{enumerate}
 
 Practical recommendations:

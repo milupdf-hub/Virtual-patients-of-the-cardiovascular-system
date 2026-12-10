@@ -1,14 +1,14 @@
 \section{Diccionario de datos}
 \label{ap:diccionario}
 
-Archivos \codigo{data/database_v6_realistic.csv} y \codigo{data/database_v6_balanced.csv}:
+Archivos \archivo{data/database_v6_realistic.csv} y \archivo{data/database_v6_balanced.csv}:
 3200 pacientes cada uno, una fila por paciente, 75 columnas. Las dos versiones comparten los
 pacientes de todas las cohortes salvo la hipertensión y la estenosis aórtica, así que no se debe
 entrenar con una y evaluar con la otra sin separar antes los pacientes comunes. Por la misma razón
 no se deben juntar en un solo archivo: 2800 pacientes aparecerían dos veces, los identificadores de
 la hipertensión y la estenosis aórtica se repetirían con personas distintas y los grados de esas
 dos enfermedades quedarían en proporciones que no son ni las reales ni iguales. La base grande
-(\codigo{data/database_v6_large_*.csv}, 32\,000 pacientes en cada versión,
+(\enlacerepo{tree/main/data}{\codigo{data/database_v6_large_*.csv}}, 32\,000 pacientes en cada versión,
 sección~\ref{sec:base_grande}) tiene las mismas columnas.
 
 {\small

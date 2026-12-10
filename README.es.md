@@ -14,7 +14,7 @@ Prácticas en el instituto **DaSCI** (Data Science and Computational Intelligenc
 | **Simulador web** | Genera un paciente virtual (o créalo tú) y mira su circulación latido a latido, en el navegador y sin instalar nada. En español, francés e inglés. | **[Abrir el simulador](https://milupdf-hub.github.io/simulador-pacientes-virtuales/)** |
 | **Web de la base de datos** | Explora los 32 000 pacientes sin programar: resumen por cohorte, distribuciones, relaciones entre variables, ficha de cada paciente y descarga. En español, francés e inglés. | **[Abrir la web de exploración](https://pacientes-virtuales-v6.streamlit.app)** |
 | **Base de datos (CSV)** | Base final de 3200 pacientes y base grande de 32 000, cada una en versión realista y equilibrada. | **[Carpeta `data/`](data/README.md)** |
-| **Documentación técnica** | Informe completo del proyecto (30 páginas): modelo, perfil del paciente, generación, validación, caso de uso de IA y limitaciones. | **[PDF en español](docs/report_es/report_es.pdf)** · **[PDF in English](docs/report_en/report_en.pdf)** |
+| **Documentación técnica** | Informe completo del proyecto (31 páginas): modelo, perfil del paciente, generación, validación, caso de uso de IA y limitaciones. | **[PDF en español](docs/report_es/report_es.pdf)** · **[PDF in English](docs/report_en/report_en.pdf)** |
 | **Diccionario de datos** | Las 75 columnas de la base, una a una, y cómo se genera cada cohorte. | **[docs/data_dictionary.md](docs/data_dictionary.md)** (en inglés) |
 
 > Los datos son **sintéticos**: salen de un modelo matemático y no corresponden a ninguna persona real.

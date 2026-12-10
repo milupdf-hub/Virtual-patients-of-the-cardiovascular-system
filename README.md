@@ -14,7 +14,7 @@ Internship at the **DaSCI** institute (Data Science and Computational Intelligen
 | **Web simulator** | Generate a virtual patient (or create your own) and watch their circulation beat by beat, in the browser, with nothing to install. In Spanish, French and English. | **[Open the simulator](https://milupdf-hub.github.io/simulador-pacientes-virtuales/?lang=en)** |
 | **Database website** | Explore the 32,000 patients without programming: summary by cohort, distributions, relationships between variables, a record for each patient and download. In Spanish, French and English. | **[Open the exploration website](https://pacientes-virtuales-v6.streamlit.app/?lang=en)** |
 | **Database (CSV)** | Final database of 3200 patients and large database of 32,000, each in a realistic and a balanced version. | **[`data/` folder](data/README.md)** |
-| **Technical report** | Full documentation of the project (30 pages): model, patient profile, generation, validation, AI use case and limitations. | **[PDF in English](docs/report_en/report_en.pdf)** · **[PDF en español](docs/report_es/report_es.pdf)** |
+| **Technical report** | Full documentation of the project (31 pages): model, patient profile, generation, validation, AI use case and limitations. | **[PDF in English](docs/report_en/report_en.pdf)** · **[PDF en español](docs/report_es/report_es.pdf)** |
 | **Data dictionary** | The 75 columns of the database, one by one, and how each cohort is generated. | **[docs/data_dictionary.md](docs/data_dictionary.md)** |
 
 > The data are **synthetic**: they come from a mathematical model and do not correspond to any real person.
