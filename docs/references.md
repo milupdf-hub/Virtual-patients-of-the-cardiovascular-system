@@ -21,7 +21,7 @@ https://models.cellml.org/exposure/120bb01d69ce3d31f0c2050d0daf2acf
 
 ## 2. Previous work of the group
 
-**Naomi's report (2026)**, previous intern at DaSCI: *hemo_summary_revised.pdf* (numerical characterisation of the Smith model: translation to Modelica/FMI, stiffness, discontinuities, proposal of QSS/LIQSS2 methods).
+**Naomi Amaya Lovett's report (2026)**, previous intern at DaSCI: *Quantised state system methods for a minimal haemodynamic model: applicability and potential efficiency of LIQSS2* (internal research report, file *hemo_summary_revised.pdf*) (numerical characterisation of the Smith model: translation to Modelica/FMI, stiffness, discontinuities, proposal of QSS/LIQSS2 methods).
 - Work package `Smith2004_package.zip` (Modelica model, OpenCOR configuration and reference results, comparison and stiffness scripts).
 - Used to validate the corrected version of the model: p99 error < 0.3 % of the peak in pressures and volumes.
 - Validation criterion taken from her work: error < 1 % of the peak of each variable.
@@ -72,7 +72,7 @@ https://pmc.ncbi.nlm.nih.gov/articles/PMC13293000/
 
 ## 5. Further reading from the previous report of the group (not used in this work)
 
-- Paul et al. *Building virtual patients using simulation-based inference* (reference [8] of Naomi's report).
+- Paul et al. *Building virtual patients using simulation-based inference* (reference [8] of Naomi Amaya Lovett's report).
 - Hann CE, et al. (2005), simplified version of the Smith model (reference [20]).
 - Brown et al., *Trauma in silico… virtual clinical populations* (reference [37]).
 - Chase et al., trials and virtual patients in the ICU (references [38], [39]).

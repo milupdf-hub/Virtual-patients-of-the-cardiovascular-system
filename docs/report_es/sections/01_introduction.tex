@@ -30,11 +30,16 @@ construir una base de datos de pacientes virtuales del sistema cardiovascular qu
 
 \subsection{Punto de partida}
 
-El trabajo continúa la caracterización numérica del modelo hemodinámico mínimo de
-\citet{smith2004} realizada previamente en el grupo (informe interno). Ese modelo representa los dos
-ventrículos, la aorta, la vena cava, la arteria y la vena pulmonares y las cuatro válvulas, y está
-disponible en lenguaje CellML en el \emph{Physiome Model Repository} \citep{pmr_smith}; se
+El trabajo parte del modelo hemodinámico mínimo de \citet{smith2004}, que representa los dos
+ventrículos, la aorta, la vena cava, la arteria y la vena pulmonares y las cuatro válvulas. Está
+disponible en lenguaje CellML en el \emph{Physiome Model Repository} \citep{pmr_smith} y se
 simula con el programa OpenCOR \citep{opencor}.
+
+Continúa el trabajo de Naomi Amaya Lovett, que hizo sus prácticas en el instituto DaSCI antes de
+este proyecto y caracterizó numéricamente el modelo \citep{lovett2026}: lo tradujo a Modelica,
+estudió su rigidez y sus discontinuidades y propuso métodos de integración por cuantificación de
+estados (QSS y LIQSS2). De su trabajo proceden la simulación de referencia de OpenCOR y el criterio
+de error con los que se validó el modelo corregido (tabla~\ref{tab:val_interna}).
 
 \subsection{Aportaciones}
 

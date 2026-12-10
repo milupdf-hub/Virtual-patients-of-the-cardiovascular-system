@@ -29,11 +29,16 @@ build a database of virtual patients of the cardiovascular system that is:
 
 \subsection{Starting point}
 
-The work continues the numerical characterisation of the minimal haemodynamic model of
-\citet{smith2004} previously carried out in the group (internal report). That model represents the
-two ventricles, the aorta, the vena cava, the pulmonary artery and vein and the four valves, and it
-is available in the CellML language in the \emph{Physiome Model Repository} \citep{pmr_smith}; it
-is simulated with the OpenCOR software \citep{opencor}.
+The work starts from the minimal haemodynamic model of \citet{smith2004}, which represents the
+two ventricles, the aorta, the vena cava, the pulmonary artery and vein and the four valves. It is
+available in the CellML language in the \emph{Physiome Model Repository} \citep{pmr_smith} and is
+simulated with the OpenCOR software \citep{opencor}.
+
+It continues the work of Naomi Amaya Lovett, who did her internship at the DaSCI institute before
+this project and characterised the model numerically \citep{lovett2026}: she translated it to
+Modelica, studied its stiffness and discontinuities and proposed quantised state system integration
+methods (QSS and LIQSS2). Her work provided the OpenCOR reference simulation and the error
+criterion used to validate the corrected model (Table~\ref{tab:val_interna}).
 
 \subsection{Contributions}
 

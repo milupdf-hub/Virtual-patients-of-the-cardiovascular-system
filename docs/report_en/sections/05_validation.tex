@@ -15,8 +15,8 @@ changed and has four parts, summarised in Table~\ref{tab:val_interna}:
   systemic resistance (\archivo{notebooks/01_patient_zero.ipynb} and
   \archivo{notebooks/02_patient_comparison.ipynb}).
   \item \textbf{Agree with the previous work of the group.} The corrected model was compared
-  instant by instant with the OpenCOR reference simulation of the previous work, with the same error
-  criterion, the 99th percentile (\archivo{notebooks/03_validation.ipynb}).
+  instant by instant with the OpenCOR reference simulation of Naomi Amaya Lovett's work
+  \citep{lovett2026}, with the same error criterion, the 99th percentile (\archivo{notebooks/03_validation.ipynb}).
   \item \textbf{Give the same results in every version of the model.} The model exists in CellML
   (OpenCOR), in Python (baroreflex, sensitivity and large database) and in JavaScript (web
   simulator). The CellML of the final model is generated from the Python version and matches it
@@ -41,7 +41,7 @@ Comparison & Result \\
 \midrule
 Corrected Smith model versus the original article & 116/79\,mmHg (article: 120/80); when systemic
 resistance is doubled, 164/132 at the sixth beat (article: 165/130) \\
-Corrected model versus the reference simulation of the group's previous work & Error (99th
+Corrected model versus the reference simulation of \citet{lovett2026} & Error (99th
 percentile) below 0.3\,\% of the peak in pressures and volumes \\
 Python version versus OpenCOR & Differences below 0.3\,\% of the peak; the generated CellML matches
 Python with an error of $10^{-11}$ \\
