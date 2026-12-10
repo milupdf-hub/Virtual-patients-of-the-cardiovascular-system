@@ -566,7 +566,7 @@ The cohorts of 8.17 (HF with reduced and preserved EF, cardiogenic and distribut
 - **The CVP of left HF rises to 6–9 mmHg** (between 36 and 72 % of the patients above the p95 of the healthy subjects, depending on the cohort), but it is still below the 12–14 mmHg of the registries. In cardiogenic shock it barely changes (3.8 mmHg), as foreseen in 8.17: it remains a limitation.
 - **Side effects:** the wedge pressure rises in left HF (HFpEF 25 → 28, HTN + HFpEF 26 → 28 mmHg; real 20) and in cardiogenic shock EF falls (22 → 18 %), probably because the baroreflex constricts the vessels to raise blood pressure and such a weak heart empties less against more resistance. The 35 mmHg filter removes the extreme cases, but barely changes the medians.
 
-**Non-physiological values** (updates 8.18; patients out of 200, before the fixes → final database):
+**Non-physiological values** (updates 8.18; patients out of 200, before the fixes → v6 database):
 
 | Cohort | Value | Before → now |
 |---|---|---|
@@ -596,7 +596,7 @@ After 8.19 three problems remained in the shocks: the negative CVP of haemorrhag
 
 **External validation: 44 of 62 comparisons within range** (42 on 18/11 and 25/11). With respect to 18/11, the CVP of HTN + HFpEF, the wedge pressure of cardiogenic shock and the HR of distributive shock come in; the SBP of HFrEF goes out, by very little (101 mmHg; the limit is 101.6). Cardiogenic shock (medians, 18/11 → 26/11; real patients): SBP 65 → 82 (78 ± 14); MAP 52 → 66 (57 ± 11); HR 75 → 83 (90 ± 28); EF 22 → 24 (33 ± 14); wedge pressure 29 → 27 (24); CVP 3.2 → 5.1 (13.9); CI 1.2 → 1.4 (2.1). Distributive shock: HR 77 → 98 (105); MAP 56 → 58 (54 ± 8); CI 3.1 → 3.6 (3.2 ± 1).
 
-**Non-physiological values** (patients out of 200; before the fixes → final database):
+**Non-physiological values** (patients out of 200; before the fixes → v6 database):
 
 | Cohort | Value | Before → now |
 |---|---|---|

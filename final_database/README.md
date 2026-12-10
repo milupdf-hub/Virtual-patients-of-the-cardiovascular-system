@@ -1,17 +1,17 @@
-# Large database: 32,000 virtual patients (2000 per cohort) on the Hércules cluster
+# Final database: 32,000 virtual patients (2000 per cohort) on the Hércules cluster
 
 **What it is:** the same v6 database (16 cohorts, same model, same profile of the Spanish population,
 same filters and clinical criteria), but with **2000 patients per cohort instead of 200**. It is intended
-to train AI models that need more data. The reference database of the project is still the
-3200-patient one (`data/database_v6_realistic.csv`); the large one is an extension.
+to train AI models that need more data. The external validation and the AI use case of the project
+were done with the 3200-patient v6 database (`data/database_v6_realistic.csv`).
 
 Files it produces (`data/` folder):
 
 | File | Content |
 |---|---|
-| `database_v6_large_realistic.csv` | 32,000 patients; grades of hypertension and aortic stenosis with the real proportions |
-| `database_v6_large_balanced.csv` | 32,000 patients; the same ones, except hypertension and aortic stenosis with grades in equal parts |
-| `cohorts_v6_large_thresholds.csv` | Relative thresholds (p95 of LAP, median cardiac index by sex, …) of the 2000 healthy subjects |
+| `database_final_realistic.csv` | 32,000 patients; grades of hypertension and aortic stenosis with the real proportions |
+| `database_final_balanced.csv` | 32,000 patients; the same ones, except hypertension and aortic stenosis with grades in equal parts |
+| `cohorts_final_thresholds.csv` | Relative thresholds (p95 of LAP, median cardiac index by sex, …) of the 2000 healthy subjects |
 
 The columns are exactly those of the v6 database, in the same order (dictionary: [`docs/data_dictionary.md`](../docs/data_dictionary.md)
 and Appendix A of the technical report, `docs/report_en/sections/A_dictionary.tex`).
@@ -67,8 +67,8 @@ plausibility filters, quotas, profile and rules are literally those of the v6 da
 | `definitions.py` | Loads the cohort definitions of the v6 generators (without copying them) |
 | `generate_block.py` | Generates a block of 200 patients of a cohort → `results/<mode>/<cohort>_bXX.csv` |
 | `tasks.py` | List of tasks of stages 1 (10) and 2 (170), the slowest first |
-| `hercules_large.sh` | SLURM array (atlas partition, 1 CPU and 2 GB per task, at most 16 at a time) |
-| `merge_large.py` | Merges the blocks into `data/database_v6_large_*.csv` and writes `generation_summary.csv` |
+| `hercules_final.sh` | SLURM array (atlas partition, 1 CPU and 2 GB per task, at most 16 at a time) |
+| `merge_final.py` | Merges the blocks into `data/database_final_*.csv` and writes `generation_summary.csv` |
 | `validate_engine.py` | Check 1 (engine versus OpenCOR) |
 
 ## Steps on Hércules
@@ -76,15 +76,15 @@ plausibility filters, quotas, profile and rules are literally those of the v6 da
 ```bash
 # 0. Code (large_hercules.tgz copied beforehand with scp); the "pacientes" environment already exists
 cd ~/virtual-patients-of-the-cardiovascular-system && tar xzf ~/large_hercules.tgz
-cd ~/virtual-patients-of-the-cardiovascular-system/large_database && mkdir -p logs
+cd ~/virtual-patients-of-the-cardiovascular-system/final_database && mkdir -p logs
 conda activate pacientes
 
 # 1. Stage 1: healthy subjects (10 tasks, a few minutes)
-sbatch --array=0-9 hercules_large.sh 1
+sbatch --array=0-9 hercules_final.sh 1
 squeue -u "$USER"
 
 # 2. Stage 2 (once stage 1 has finished): 170 tasks, at most 16 at a time
-sbatch --array=0-169%16 hercules_large.sh 2
+sbatch --array=0-169%16 hercules_final.sh 2
 
 # 3. Check and pack the results
 sacct -u "$USER" -S today --format=JobID,State,Elapsed,MaxRSS | grep -v COMPLETED

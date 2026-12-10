@@ -1,4 +1,4 @@
-"""Batch simulation engine to generate the large database without OpenCOR.
+"""Batch simulation engine to generate the final database without OpenCOR.
 
 Simulates many patients at once (one array per parameter) with the Python replica of the v5 model
 (baroreflex/baro_ursino.py + smith_py.py) and reproduces the three protocols of the v6 generators:

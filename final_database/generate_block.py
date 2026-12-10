@@ -1,6 +1,6 @@
 """Generates ONE BLOCK of patients of a cohort (200 by default) with the batch engine, without OpenCOR.
 
-The large database (2000 patients per cohort) consists of 10 independent blocks per cohort, each with its
+The final database (2000 patients per cohort) consists of 10 independent blocks per cohort, each with its
 own seed and generated exactly like a cohort of the v6 database: the same Latin hypercube of 200 rows
 per round, the same quotas (clinical grades or severity quarters), the same profile, the same filters and
 criteria (definitions.py takes them from the v6 generators). Only the way of simulating changes: the
@@ -11,7 +11,7 @@ Usage:
     python generate_block.py <cohorte> <modo> <bloque>   (e.g.: sana realista 0)
 
 Outputs: results/<modo>/<cohorte>_b<bloque>.csv, ..._rejected.csv and ..._info.json
-The cohorts with relative thresholds use the thresholds of the healthy subjects of the large database (all
+The cohorts with relative thresholds use the thresholds of the healthy subjects of the final database (all
 the "sana" blocks), which are computed in stage 2 with umbrales_de_sanos() from the v6 generator.
 """
 import csv

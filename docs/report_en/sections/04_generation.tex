@@ -6,8 +6,8 @@
 Database v6 contains \textbf{3200 patients} in 16 cohorts of 200: one cohort of healthy people, 11
 cohorts with a single disease and 4 cohorts with two diseases at the same time (comorbidities). Each
 patient carries a 0/1 label per disease (11 labels), so the database can be used for multi-label
-classification problems. With the same rules, a large version with 2000 patients per cohort was
-also generated (Section~\ref{sec:base_grande}).
+classification problems. With the same rules, the final database, with 2000 patients per cohort, was
+also generated (Section~\ref{sec:base_final}).
 
 \begin{table}[H]
 \centering\small
@@ -145,18 +145,18 @@ v3 & 2400 + 800 & Cardiogenic and distributive shock, hypovolaemia and mitral st
 v4 & 2200 + 800 & Quotas per clinical grade: realistic and balanced versions \\
 v5 & 2400 + 800 & Model with baroreflex and realistic filling pressures; compensated haemorrhage and haemorrhagic shock \\
 v6 & 2400 + 800 & Patient profile (Spanish population), body size, cardiac index and fixes from the external validation \\
-v6 large & 24\,000 + 8000 & The same database with 2000 patients per cohort, generated on the Hércules cluster \\
+Final & 24\,000 + 8000 & The same database with 2000 patients per cohort, generated on the Hércules cluster \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Large database: 32\,000 patients}
-\label{sec:base_grande}
+\subsection{Final database: 32\,000 patients}
+\label{sec:base_final}
 
 To train algorithms that need more data, a version of the database with \textbf{2000 patients per
 cohort} was generated: 32\,000 patients in each version, realistic and balanced, with the same
-columns (files \enlacerepo{tree/main/data}{\codigo{data/database_v6_large_*.csv}}). The 3200-patient database remains the
-reference one.
+columns (files \enlacerepo{tree/main/data}{\codigo{data/database_final_*.csv}}). The external validation (Section~\ref{sec:validacion}) and the artificial intelligence use case
+(Section~\ref{sec:ia}) were done with the 3200-patient v6 database.
 
 OpenCOR simulates patients one at a time and is not installed on the cluster, so the Python version
 of the model was used, with an engine that simulates hundreds of patients at once. It has the same
@@ -182,14 +182,14 @@ The clinical grades have exactly the same proportions as in the 3200-patient dat
 proportion of accepted candidates in each cohort is the same (for example, 7.2\,\% in HTN + HFpEF
 versus 6.8\,\%) and the relative thresholds hardly change (95th percentile of left atrial pressure
 in healthy subjects: 13.6\,mmHg versus 14.1). With ten times more patients, the medians of each
-cohort change very little (Table~\ref{tab:base_grande}): the 3200-patient database was already
+cohort change very little (Table~\ref{tab:base_final}): the 3200-patient database was already
 representative.
 
 \begin{table}[H]
 \centering\small
-\caption{3200-patient database versus large database of 32\,000 patients (realistic version):
+\caption{3200-patient v6 database versus final database of 32\,000 patients (realistic version):
 maximum difference between the medians of the same cohort.}
-\label{tab:base_grande}
+\label{tab:base_final}
 \begin{tabular}{lcl}
 \toprule
 Variable & Maximum difference & Cohort \\

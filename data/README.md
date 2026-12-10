@@ -5,27 +5,27 @@ intermediate cohorts, earlier versions and test simulations, which are kept so t
 
 All the data are **synthetic**: they come from the mathematical model and do not correspond to any real person.
 
-## Final database (v6)
+## Final database and v6 database
 
 | File | Patients | Version | Use |
 |---|---|---|---|
 | [`database_v6_realistic.csv`](database_v6_realistic.csv) | 3200 | Realistic | Reference database: evaluating algorithms and descriptive studies |
 | [`database_v6_balanced.csv`](database_v6_balanced.csv) | 3200 | Balanced | Training algorithms |
-| [`database_v6_large_realistic.csv`](database_v6_large_realistic.csv) | 32,000 | Realistic | Same, with 2000 patients per cohort (29 MB) |
-| [`database_v6_large_balanced.csv`](database_v6_large_balanced.csv) | 32,000 | Balanced | Same, with 2000 patients per cohort (29 MB) |
+| [`database_final_realistic.csv`](database_final_realistic.csv) | 32,000 | Realistic | Same, with 2000 patients per cohort (29 MB) |
+| [`database_final_balanced.csv`](database_final_balanced.csv) | 32,000 | Balanced | Same, with 2000 patients per cohort (29 MB) |
 
 - One row per patient and **75 columns**: identification and 11 labels 0/1 (one per disease), grade and severity,
   profile (age, sex, height, weight, smoking, diabetes…), model parameters and 17 clinical variables.
   Column names and text values are in Spanish; every column is described in English in the
   **[data dictionary](../docs/data_dictionary.md)**.
 - **16 cohorts**: healthy subjects, 11 diseases and 4 comorbidities (200 patients per cohort in the 3200-patient
-  database; 2000 in the large database).
+  database; 2000 in the final database).
 - **Realistic or balanced**: only the grades of hypertension and aortic stenosis change (population proportions
   or the same number in each grade). The other cohorts are identical in both versions, so **do not merge them
   into a single file**, and do not train on one and evaluate on the other without first removing the shared
   patients.
 - They can be read directly with pandas: `pd.read_csv("data/database_v6_realistic.csv")`. The `grado` (grade)
-  column is empty in the healthy cohort and in the four comorbidities; for the large database, read with
+  column is empty in the healthy cohort and in the four comorbidities; for the final database, read with
   `low_memory=False` to avoid a dtype warning.
 - To explore them without programming: [exploration website](https://pacientes-virtuales-v6.streamlit.app/?lang=en).
 

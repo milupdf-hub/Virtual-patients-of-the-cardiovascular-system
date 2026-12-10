@@ -18,11 +18,11 @@ changed and has four parts, summarised in Table~\ref{tab:val_interna}:
   instant by instant with the OpenCOR reference simulation of Naomi Amaya Lovett's work
   \citep{lovett2026}, with the same error criterion, the 99th percentile (\archivo{notebooks/03_validation.ipynb}).
   \item \textbf{Give the same results in every version of the model.} The model exists in CellML
-  (OpenCOR), in Python (baroreflex, sensitivity and large database) and in JavaScript (web
+  (OpenCOR), in Python (baroreflex, sensitivity and final database) and in JavaScript (web
   simulator). The CellML of the final model is generated from the Python version and matches it
   (\archivo{baroreflex/test_cellml_v5.py}); the web simulator was compared with OpenCOR on 160
-  patients of the database (\archivo{web/simulator/validate_v6.js}), and the engine of the large
-  database as explained in Section~\ref{sec:base_grande} (\archivo{large_database/engine_validation.csv}).
+  patients of the database (\archivo{web/simulator/validate_v6.js}), and the engine of the final
+  database as explained in Section~\ref{sec:base_final} (\archivo{final_database/engine_validation.csv}).
   \item \textbf{Reproduce the physiology of the baroreflex.} The baroreflex had to respond to a
   haemorrhage as in the article by \citet{ursino1998} (\archivo{baroreflex/exp3_results.txt}), and
   the final model had to maintain blood pressure in mild haemorrhages and decompensate in severe
@@ -128,7 +128,7 @@ HTN + HFpEF and HTN + HFrEF. Now \textbf{44 of the 62 comparisons} are within ra
 \label{tab:val_regenerada}
 \begin{tabular}{llccc}
 \toprule
-Cohort & Variable & 18 Nov & Final database & Real patients \\
+Cohort & Variable & Before (18 Nov) & v6 database & Real patients \\
 \midrule
 HFrEF & CVP (mmHg) & 4.4 & 7.5 & 14 $\pm$ 10 \\
 HFpEF & CVP (mmHg) & 4.6 & 7.3 & 12 $\pm$ 4.4 \\
@@ -177,7 +177,7 @@ Distributive shock & CI (L/min/m$^2$) & 3.1 & 3.6 & 3.2 $\pm$ 1 \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/validation_v6.png}
-\caption{External validation of the final database v6 (26 November 2026). Grey bar: real patients
+\caption{External validation of the v6 database (26 November 2026). Grey bar: real patients
 (mean $\pm$ standard deviation or normal range); tick: published mean; blue dot: model median with
 its interquartile range.}
 \label{fig:validacion}
@@ -195,11 +195,11 @@ typical of each disease). They appear mainly in the shocks:
   (Section~\ref{sec:limitaciones}): in practice it is a venous pressure of zero, within the
   measurement error of $\pm$2\,mmHg used in the AI use case.
   \item \textbf{Cardiogenic shock}: before the fixes, a third of the patients had a systolic
-  pressure below 60\,mmHg and one in four a cardiac index below 1; in the final database, 3 and 6 out
+  pressure below 60\,mmHg and one in four a cardiac index below 1; in the v6 database, 3 and 6 out
   of 200. There remain 6 patients with an EF below 15\,\% and 10 with a wedge pressure above
   35\,mmHg (pulmonary oedema, possible in shock).
   \item \textbf{Distributive shock}: diastolic pressure below 30\,mmHg in 39\,\% of the patients
-  before the fixes and in 24\,\% in the final database, because with such a low resistance the aorta
+  before the fixes and in 24\,\% in the v6 database, because with such a low resistance the aorta
   empties very quickly between beats. In real patients it is also low: before noradrenaline, equal
   to or below 40\,mmHg in 64\,\% \citep{hamzaoui2010}; in the model, in 77\,\%.
   \item \textbf{Stable heart failure}: with the added fluid, between 8 and 14\,\% of the patients of

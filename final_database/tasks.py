@@ -1,4 +1,4 @@
-"""List of tasks of the large database (one task = one block of 200 patients of a cohort).
+"""List of tasks of the final database (one task = one block of 200 patients of a cohort).
 
 Stage 1: the 10 blocks of healthy subjects (their relative thresholds are needed for the rest).
 Stage 2: the rest: 11 single-disease cohorts (realistic mode), hypertension and aortic stenosis in

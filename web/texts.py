@@ -55,9 +55,9 @@ TEXTOS = {
                       "fr": "Aucun patient ne correspond aux filtres de la barre latérale.",
                       "en": "No patient matches the sidebar filters."},
     # title and tabs
-    "titulo": {"es": "Base de datos de pacientes virtuales (v6, versión final)",
-               "fr": "Base de données de patients virtuels (v6, version finale)",
-               "en": "Virtual patient database (v6, final version)"},
+    "titulo": {"es": "Base de datos final de pacientes virtuales",
+               "fr": "Base de données finale de patients virtuels",
+               "en": "Final virtual patient database"},
     "subtitulo": {"es": "Generados con el modelo cardiovascular de Smith et al. (2004). Datos sintéticos: no "
                         "corresponden a personas reales.",
                   "fr": "Générés avec le modèle cardiovasculaire de Smith et al. (2004). Données synthétiques : "
@@ -354,8 +354,8 @@ clínicos. El perfil modifica los parámetros: la edad y el tabaco endurecen la 
 resistencia, la diabetes vuelve más rígido el ventrículo, la frecuencia cardíaca cambia con el sexo y
 la edad, y el corazón y los vasos se escalan con el tamaño corporal. Cada paciente es una simulación
 del modelo; las variables clínicas se calculan sobre los 5 últimos latidos, cuando el paciente está
-en equilibrio. La web muestra la **base de 32 000 pacientes** (2000 por cohorte), generada con las
-mismas reglas que la base de 3200 pacientes del proyecto en el clúster Hércules de la UGR, con una
+en equilibrio. La web muestra la **base final de 32 000 pacientes** (2000 por cohorte), generada con las
+mismas reglas que la base v6 de 3200 pacientes en el clúster Hércules de la UGR, con una
 réplica en Python del modelo que da los mismos valores que OpenCOR.
 
 - **Parámetros del modelo:** las causas (contractilidad, rigidez, resistencias, volumen de sangre…).
@@ -407,8 +407,8 @@ cliniques. Le profil modifie les paramètres : l'âge et le tabac rigidifient l'
 résistance, le diabète rigidifie le ventricule, la fréquence cardiaque varie selon le sexe et l'âge,
 et le cœur et les vaisseaux sont mis à l'échelle de la corpulence. Chaque patient est une simulation
 du modèle ; les variables cliniques sont calculées sur les 5 derniers battements, une fois le patient
-à l'équilibre. Le site affiche la **base de 32 000 patients** (2000 par cohorte), générée avec les
-mêmes règles que la base de 3200 patients du projet sur le cluster Hércules de l'UGR, avec une
+à l'équilibre. Le site affiche la **base finale de 32 000 patients** (2000 par cohorte), générée avec les
+mêmes règles que la base v6 de 3200 patients sur le cluster Hércules de l'UGR, avec une
 réplique en Python du modèle qui donne les mêmes valeurs qu'OpenCOR.
 
 - **Paramètres du modèle :** les causes (contractilité, rigidité, résistances, volume sanguin…).
@@ -460,8 +460,8 @@ registries. The profile changes the parameters: age and smoking stiffen the aort
 resistance, diabetes stiffens the ventricle, heart rate changes with sex and age, and the heart and
 vessels are scaled to body size. Each patient is a simulation of the model; clinical variables are
 computed over the last 5 heartbeats, once the patient is at steady state. The site shows the
-**32,000-patient database** (2,000 per cohort), generated with the same rules as the project's
-3,200-patient database on the Hércules cluster of the University of Granada, using a Python replica of
+**final database of 32,000 patients** (2,000 per cohort), generated with the same rules as the
+3,200-patient v6 database on the Hércules cluster of the University of Granada, using a Python replica of
 the model that gives the same values as OpenCOR.
 
 - **Model parameters:** the causes (contractility, stiffness, resistances, blood volume…).

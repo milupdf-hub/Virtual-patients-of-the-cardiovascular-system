@@ -1,9 +1,9 @@
-# Data dictionary: virtual patient database v6 (final version)
+# Data dictionary: final database and v6 database of virtual patients
 
-**Files:** `data/database_v6_realistic.csv` and `data/database_v6_balanced.csv` (3200 patients each). **Large database:** `data/database_v6_large_realistic.csv` and `data/database_v6_large_balanced.csv` (32,000 patients each, same columns; section 6).
+**Files:** `data/database_v6_realistic.csv` and `data/database_v6_balanced.csv` (3200 patients each). **Final database:** `data/database_final_realistic.csv` and `data/database_final_balanced.csv` (32,000 patients each, same columns; section 6).
 **Size:** one row per patient, 75 columns.
 **Model:** the **final model** of the project: Smith et al. (2004), corrected, with the carotid baroreflex of Ursino (1998), a systole that shortens as heart rate rises and realistic filling pressures (`model/smith_v5.cellml`: the file is called v5 because it is the fifth version of the model). In v6 each patient also has a **profile** (age, sex, body size and risk factors) drawn from the Spanish population.
-**Generation:** `scripts/generate_cohorts_v6.py` (realistic and balanced modes), `scripts/generate_comorbidities_v6.py`, `scripts/rebuild_balanced_v6.py` and `scripts/merge_database_v6.py`; the profile, in `scripts/patient_profile.py`. Large database: `large_database/`.
+**Generation:** `scripts/generate_cohorts_v6.py` (realistic and balanced modes), `scripts/generate_comorbidities_v6.py`, `scripts/rebuild_balanced_v6.py` and `scripts/merge_database_v6.py`; the profile, in `scripts/patient_profile.py`. Final database: `final_database/`.
 **Author:** El Miloud ARAB SLIMANI (internship at DaSCI, University of Granada, 2026)
 
 > **Language:** column names and text values are in Spanish, as in the CSV files; this dictionary describes them in English. Common abbreviations used in the column names: PAS = systolic blood pressure (SBP), PAD = diastolic blood pressure (DBP), PAM = mean arterial pressure (MAP), FC = heart rate (HR), VS = stroke volume (SV), FE = ejection fraction (EF), GC = cardiac output (CO), IC = cardiac index (CI), PVC = central venous pressure (CVP), PAI = left atrial pressure (LAP), PAP = pulmonary arterial pressure; `lpm` = beats per minute (bpm), `pct` = %.
@@ -23,11 +23,11 @@
 | Aortic stenosis grades | 57 % moderate · 43 % severe (Tromsø study, approximate equivalence) | 50 % / 50 % |
 | Other cohorts | Identical in both versions (25 % of patients in each severity quarter) | |
 
-**Important:** the two versions share **2800 identical patients** (all cohorts except `hipertension` and `estenosis_aortica`; 28,000 in the large database). An algorithm must not be trained on one version and evaluated on the other without first separating those patients. In the `hipertension` and `estenosis_aortica` cohorts the patients are different even if they share an identifier.
+**Important:** the two versions share **2800 identical patients** (all cohorts except `hipertension` and `estenosis_aortica`; 28,000 in the final database). An algorithm must not be trained on one version and evaluated on the other without first separating those patients. In the `hipertension` and `estenosis_aortica` cohorts the patients are different even if they share an identifier.
 
-**Do not merge the two versions into a single file:** you would get 6400 rows of only 3600 different patients (2800 exact copies; in the large database, 64,000 rows of 36,000 patients), the identifiers of `hipertension` and `estenosis_aortica` would be repeated with different people, and the grades of those two diseases would end up in proportions that are neither the real ones nor equal (hypertension: 52 / 30 / 18 %). To have more patients, use the large database; to have more cases of hypertension or aortic stenosis, add only those two cohorts of the balanced version to the realistic one, with new identifiers.
+**Do not merge the two versions into a single file:** you would get 6400 rows of only 3600 different patients (2800 exact copies; in the final database, 64,000 rows of 36,000 patients), the identifiers of `hipertension` and `estenosis_aortica` would be repeated with different people, and the grades of those two diseases would end up in proportions that are neither the real ones nor equal (hypertension: 52 / 30 / 18 %). To have more patients, use the final database; to have more cases of hypertension or aortic stenosis, add only those two cohorts of the balanced version to the realistic one, with new identifiers.
 
-**"Realistic" refers only to the severity within hypertension and aortic stenosis.** The prevalence between diseases is not that of the population: each cohort has 200 patients (2000 in the large database).
+**"Realistic" refers only to the severity within hypertension and aortic stenosis.** The prevalence between diseases is not that of the population: each cohort has 200 patients (2000 in the final database).
 
 ## 2. Composition
 
@@ -50,7 +50,7 @@
 | `hta_icfer` | Hypertension + HFrEF | `et_hta`, `et_icfer` | at rest | 59 | 30 % |
 | `ic_biventricular` | Biventricular HF | `et_icfer`, `et_ic_derecha` | at rest | 63 | 26 % |
 
-200 patients per cohort (2000 in the large database). Mean age and percentage of women of the accepted patients (realistic version); age and sex are drawn from those of clinical registries of each disease (section 4.1). HF = heart failure; EF = ejection fraction.
+200 patients per cohort (2000 in the final database). Mean age and percentage of women of the accepted patients (realistic version); age and sex are drawn from those of clinical registries of each disease (section 4.1). HF = heart failure; EF = ejection fraction.
 
 Total per label: HTN 800 · HFrEF 600 · HFpEF 400 · right HF 400 · aortic stenosis 400 · the rest 200.
 
@@ -188,7 +188,7 @@ Each patient is first the same person **without the problem**, and the problem a
 
 The clinical variables are measured at the end of phase C: the patient **2 minutes after the start of the shock or of a haemorrhage that has already stopped**.
 
-**Relative thresholds** (the 200 healthy subjects of v6; in the large database, the 2000 healthy subjects): LAP p95 = 14.11 mmHg (13.61) · LAP p5 = 6.84 (6.98) · CVP p95 = 7.43 (7.30) · CVP p5 = 3.76 (3.49) · median cardiac index 2.84 L/min/m² in men (2.81) and 2.48 in women (2.47). They are in `data/cohorts_v6_realistic_thresholds.csv` and `data/cohorts_v6_large_thresholds.csv`.
+**Relative thresholds** (the 200 healthy subjects of v6; in the final database, the 2000 healthy subjects): LAP p95 = 14.11 mmHg (13.61) · LAP p5 = 6.84 (6.98) · CVP p95 = 7.43 (7.30) · CVP p5 = 3.76 (3.49) · median cardiac index 2.84 L/min/m² in men (2.81) and 2.48 in women (2.47). They are in `data/cohorts_v6_realistic_thresholds.csv` and `data/cohorts_final_thresholds.csv`.
 
 ### 4.3 Definition of each cohort
 
@@ -260,9 +260,9 @@ The external validation (`docs/references.md`, sections 8.15–8.20; section 5 o
 
 ---
 
-## 6. Large database (32,000 patients)
+## 6. Final database (32,000 patients)
 
-`data/database_v6_large_realistic.csv` and `data/database_v6_large_balanced.csv`: **2000 patients per cohort**, with the same columns in the same order and the same rules as the 3200-patient database. It was generated on the Hércules cluster of the University of Granada (30/11/2026) with a Python replica of the final model that gives the same values as OpenCOR, in 10 blocks of 200 patients per cohort with different seeds; the identifiers go from `_0001` to `_2000`. The relative thresholds were computed with its 2000 healthy subjects (section 4.2). The grade proportions, the acceptance and the medians of each cohort are those of the 3200-patient database (the medians change by at most 2.3 mmHg in SBP and 0.6 points in EF). The exploration website (`web/app.py`) shows this database, with the names *Realistic* and *Balanced*. Details and checks: `large_database/README.md`.
+`data/database_final_realistic.csv` and `data/database_final_balanced.csv`: **2000 patients per cohort**, with the same columns in the same order and the same rules as the 3200-patient database. It was generated on the Hércules cluster of the University of Granada (30/11/2026) with a Python replica of the final model that gives the same values as OpenCOR, in 10 blocks of 200 patients per cohort with different seeds; the identifiers go from `_0001` to `_2000`. The relative thresholds were computed with its 2000 healthy subjects (section 4.2). The grade proportions, the acceptance and the medians of each cohort are those of the 3200-patient database (the medians change by at most 2.3 mmHg in SBP and 0.6 points in EF). The exploration website (`web/app.py`) shows this database, with the names *Realistic* and *Balanced*. Details and checks: `final_database/README.md`.
 
 ---
 

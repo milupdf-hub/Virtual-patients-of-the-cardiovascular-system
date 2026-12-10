@@ -32,8 +32,8 @@ The browser opens at http://localhost:8501. To stop it: `Ctrl + C` in the Termin
 
 ## Data
 
-The website shows the large database of 32,000 patients (`data/database_v6_large_realistic.csv` and
-`data/database_v6_large_balanced.csv`, about 29 MB each), with the names **Realistic** and **Balanced**
+The website shows the final database of 32,000 patients (`data/database_final_realistic.csv` and
+`data/database_final_balanced.csv`, about 29 MB each), with the names **Realistic** and **Balanced**
 and a short explanation of the difference below the drop-down. The 3200-patient database and v5 are still in `data/`
 and can be opened with the button to upload another CSV in the sidebar.
 Nothing about the cohorts or the variables is written by hand: a new database (another version or another model, such as Heldt's) works without changing the code if it follows these conventions:

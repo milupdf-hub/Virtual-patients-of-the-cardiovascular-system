@@ -23,8 +23,8 @@ docs/report*/*.fdb_latexmk
 docs/report*/main.pdf
 
 # Intermediate results of the Hércules cluster (the merged database goes in data/)
-large_database/results/
-large_database/logs/
+final_database/results/
+final_database/logs/
 sensitivity/samples.npz
 sensitivity/results/
 sensitivity/logs/

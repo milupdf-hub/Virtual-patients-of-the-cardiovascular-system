@@ -13,7 +13,7 @@ Prácticas en el instituto **DaSCI** (Data Science and Computational Intelligenc
 |---|---|---|
 | **Simulador web** | Genera un paciente virtual (o créalo tú) y mira su circulación latido a latido, en el navegador y sin instalar nada. En español, francés e inglés. | **[Abrir el simulador](https://milupdf-hub.github.io/simulador-pacientes-virtuales/)** |
 | **Web de la base de datos** | Explora los 32 000 pacientes sin programar: resumen por cohorte, distribuciones, relaciones entre variables, ficha de cada paciente y descarga. En español, francés e inglés. | **[Abrir la web de exploración](https://pacientes-virtuales-v6.streamlit.app)** |
-| **Base de datos (CSV)** | Base final de 3200 pacientes y base grande de 32 000, cada una en versión realista y equilibrada. | **[Carpeta `data/`](data/README.md)** |
+| **Base de datos (CSV)** | Base final de 32 000 pacientes y base v6 de 3200, cada una en versión realista y equilibrada. | **[Carpeta `data/`](data/README.md)** |
 | **Documentación técnica** | Informe completo del proyecto (31 páginas): modelo, perfil del paciente, generación, validación, caso de uso de IA y limitaciones. | **[PDF en español](docs/report_es/report_es.pdf)** · **[PDF in English](docs/report_en/report_en.pdf)** |
 | **Diccionario de datos** | Las 75 columnas de la base, una a una, y cómo se genera cada cohorte. | **[docs/data_dictionary.md](docs/data_dictionary.md)** (en inglés) |
 
@@ -31,7 +31,7 @@ Este proyecto parte del modelo mínimo de la circulación de **Smith et al. (200
 
 | En cifras | |
 |---|---|
-| Pacientes | **3200** en la base de referencia y **32 000** en la base grande (clúster Hércules de la UGR) |
+| Pacientes | **32 000** en la base final (clúster Hércules de la UGR) y **3200** en la base v6 |
 | Cohortes | **16**: sanos, 11 enfermedades y 4 combinaciones de dos enfermedades |
 | Variables por paciente | **75 columnas**: perfil, parámetros del modelo (las causas) y **17 variables clínicas** (las consecuencias) |
 | Validación externa | **44 de 62** comparaciones con pacientes reales (15 registros, ensayos y guías) dentro de la media ± DE publicada |
@@ -42,16 +42,16 @@ Este proyecto parte del modelo mínimo de la circulación de **Smith et al. (200
 
 ## La base de datos
 
-**Base de datos v6 (versión final): 3200 pacientes virtuales**, en dos versiones que solo se diferencian en los grados de la hipertensión y de la estenosis aórtica:
+**Base de datos v6: 3200 pacientes virtuales**, en dos versiones que solo se diferencian en los grados de la hipertensión y de la estenosis aórtica:
 
 | Versión | Archivo | Para qué |
 |---|---|---|
 | Realista | [`data/database_v6_realistic.csv`](data/database_v6_realistic.csv) | Evaluar algoritmos y hacer estudios descriptivos: grados con las proporciones de la literatura |
 | Equilibrada | [`data/database_v6_balanced.csv`](data/database_v6_balanced.csv) | Entrenar algoritmos: el mismo número de pacientes en cada grado |
 
-**Base grande: 32 000 pacientes** (2000 por cohorte), generada en el clúster Hércules con las mismas reglas: [`data/database_v6_large_realistic.csv`](data/database_v6_large_realistic.csv) y [`data/database_v6_large_balanced.csv`](data/database_v6_large_balanced.csv) (unos 29 MB cada una). Detalles en [`large_database/README.md`](large_database/README.md).
+**Base final: 32 000 pacientes** (2000 por cohorte), generada en el clúster Hércules con las mismas reglas: [`data/database_final_realistic.csv`](data/database_final_realistic.csv) y [`data/database_final_balanced.csv`](data/database_final_balanced.csv) (unos 29 MB cada una). Detalles en [`final_database/README.md`](final_database/README.md).
 
-- **Cohortes de una enfermedad** (200 pacientes cada una en la base de referencia): hipertensión, insuficiencia cardíaca con fracción de eyección reducida y conservada, insuficiencia cardíaca derecha, hipertensión pulmonar, estenosis aórtica, estenosis mitral, shock cardiogénico, shock distributivo, hemorragia compensada y shock hemorrágico, además de una cohorte de **personas sanas**.
+- **Cohortes de una enfermedad** (200 pacientes cada una en la base v6): hipertensión, insuficiencia cardíaca con fracción de eyección reducida y conservada, insuficiencia cardíaca derecha, hipertensión pulmonar, estenosis aórtica, estenosis mitral, shock cardiogénico, shock distributivo, hemorragia compensada y shock hemorrágico, además de una cohorte de **personas sanas**.
 - **Comorbilidades**: HTA + ICFEp, HTA + estenosis aórtica, HTA + ICFEr e insuficiencia cardíaca biventricular.
 - **11 etiquetas**: una columna 0/1 por enfermedad, para clasificación multietiqueta.
 - **Perfil de cada paciente**: edad, sexo, altura, peso, tabaco y diabetes de la población española, con la edad y el sexo propios de su enfermedad; el perfil modifica los parámetros del modelo.
@@ -68,7 +68,7 @@ Este proyecto parte del modelo mínimo de la circulación de **Smith et al. (200
 ## Estructura del repositorio
 
 ```
-data/            bases de datos finales (v6 y base grande) y versiones anteriores         → data/README.md
+data/            base final, base v6 y versiones anteriores                               → data/README.md
 docs/            documentación técnica en español (report_es/) y en inglés (report_en/),
                  diccionario de datos, referencias comentadas y resultados de la IA
 web/             simulador web (simulator/) y web de exploración (Streamlit)              → web/README.md
@@ -77,7 +77,7 @@ scripts/         generadores de la base de datos (consola Python de OpenCOR) y u
 notebooks/       análisis en Jupyter: validación, sensibilidad, cohortes, perfil, IA y validación externa
 baroreflex/      desarrollo y validación del barorreflejo y del modelo final en Python    → baroreflex/README.md
 sensitivity/     análisis de sensibilidad global (índices de Sobol) en el clúster Hércules → sensitivity/README.md
-large_database/  base grande de 32 000 pacientes: motor por lotes y tareas del clúster     → large_database/README.md
+final_database/  base final de 32 000 pacientes: motor por lotes y tareas del clúster     → final_database/README.md
 ```
 
 Los nombres de carpetas y archivos, los comentarios del código y las guías de cada carpeta están en inglés. Los nombres de las columnas de la base de datos y sus valores están en español (descritos uno a uno en el [diccionario de datos](docs/data_dictionary.md) y en el anexo A de la documentación técnica).
@@ -103,7 +103,7 @@ Paciente nominal del modelo final en reposo: **120/81 mmHg, FC 80 lpm, GC 5,5 L/
 ### Simulación
 - Método: **Runge-Kutta de 4.º orden, paso 0,001 s** (CVODE con los ajustes por defecto falla en las discontinuidades de las válvulas).
 - Enfermedades crónicas: 60 s; enfermedades agudas (hemorragias y shock cardiogénico): 30 s de reposo + 40 s de calibración del reflejo + 120 s con la enfermedad. Variables clínicas sobre los **5 últimos latidos**.
-- El modelo existe en tres versiones que dan los mismos resultados: CellML (OpenCOR), Python (análisis y base grande) y JavaScript (simulador web).
+- El modelo existe en tres versiones que dan los mismos resultados: CellML (OpenCOR), Python (análisis y base final) y JavaScript (simulador web).
 
 > Nota: el CellML etiqueta las presiones en kPa, pero los valores corresponden a **mmHg**.
 
@@ -119,7 +119,7 @@ Paciente nominal del modelo final en reposo: **120/81 mmHg, FC 80 lpm, GC 5,5 L/
 | Barorreflejo frente a Ursino (1998), hemorragia del 10 % en 5 s | PAM −11 % (Ursino −10 %), GC −13 % (−16 %), R +4 % (+9 %), FC +6 % (+9 %); sin venoconstricción el GC cae un 15 %: es el mecanismo que más lo sostiene, como en el artículo |
 | Modelo final frente a la clasificación de la hemorragia del ATLS | Tensión mantenida hasta ~25 % de pérdida (clases I–II), hipotensión con taquicardia al 30–35 % (clase III), colapso al 40 % (clase IV) |
 | Simulador web (JavaScript) frente a OpenCOR | 160 pacientes de la base v6 (10 por cohorte): diferencia máxima de 0,1 mmHg en la tensión y 0,05 lpm en la FC (`web/simulator/validate_v6.js`) |
-| Motor por lotes de la base grande frente a OpenCOR | Diferencia máxima de 0,1 mmHg en la PAS y 0,07 lpm en la FC; con la semilla de la v6 acepta exactamente los mismos pacientes en las cohortes sana y de shock cardiogénico |
+| Motor por lotes de la base final frente a OpenCOR | Diferencia máxima de 0,1 mmHg en la PAS y 0,07 lpm en la FC; con la semilla de la v6 acepta exactamente los mismos pacientes en las cohortes sana y de shock cardiogénico |
 | Cohortes v6 frente a pacientes reales (registros, ensayos y guías) | **44 de 62** comparaciones dentro de la media ± DE publicada (`notebooks/10_external_validation_v6.ipynb`) |
 
 ![Validación externa: cohortes v6 frente a pacientes reales](docs/report_es/figures/validation_v6.png)
@@ -132,7 +132,7 @@ Paciente nominal del modelo final en reposo: **120/81 mmHg, FC 80 lpm, GC 5,5 L/
 - **Sin control explícito, una cohorte sintética no reproduce la epidemiología real:** el modelo genera de forma natural un 44–52 % de hipertensión de grado 3 (en la población, 3,5 %); por eso hay una versión realista y otra equilibrada.
 - **Los casos graves con dos enfermedades rara vez siguen compensados:** en HTA + ICFEp grave solo se acepta uno de cada 35 candidatos.
 - **Sensibilidad global (índices de Sobol, 61 440 simulaciones en el clúster Hércules):** la rigidez diastólica del ventrículo izquierdo es el parámetro que más pesa; la resistencia sistémica y la frecuencia determinan la tensión diastólica y media, y la contractilidad, la fracción de eyección.
-- **Base grande:** con 10 veces más pacientes, las medianas de cada cohorte cambian como mucho 2,3 mmHg en la PAS y 0,6 puntos en la FE: la base de 3200 pacientes ya era representativa.
+- **Base final:** con 10 veces más pacientes, las medianas de cada cohorte cambian como mucho 2,3 mmHg en la PAS y 0,6 puntos en la FE: la base de 3200 pacientes ya era representativa.
 - **Inteligencia artificial:** las enfermedades se agrupan en tres niveles diagnósticos coherentes con la clínica. La hipertensión y el shock distributivo se reconocen en la consulta; la insuficiencia cardíaca con FE reducida, las estenosis y los shocks cardiogénico e hipovolémico necesitan el ecocardiograma; la insuficiencia cardíaca con FE conservada, la derecha, la hemorragia compensada y la hipertensión pulmonar, el cateterismo. Detalles en [`docs/ai_results.md`](docs/ai_results.md).
 
 ## Limitaciones
@@ -158,7 +158,7 @@ Los generadores se ejecutan en la **consola Python de OpenCOR**; la unión, en l
 | 2 | OpenCOR | `generate_cohorts_v6_balanced.py`: genera solo la hipertensión y la estenosis aórtica y copia el resto de la versión realista | `data/cohorts_v6_balanced.csv` |
 | 3 | OpenCOR | `generate_comorbidities_v6.py` | `data/comorbidities_v6.csv` |
 | 4 | Terminal | `merge_database_v6.py` | `data/database_v6_realistic.csv` y `data/database_v6_balanced.csv` |
-| 5 (opcional) | Clúster Hércules | `large_database/` (pasos en [`large_database/README.md`](large_database/README.md)) | `data/database_v6_large_realistic.csv` y `data/database_v6_large_balanced.csv` |
+| 5 (opcional) | Clúster Hércules | `final_database/` (pasos en [`final_database/README.md`](final_database/README.md)) | `data/database_final_realistic.csv` y `data/database_final_balanced.csv` |
 
 En OpenCOR:
 
@@ -222,7 +222,7 @@ El paso 2 necesita el resultado del paso 1 (copia las cohortes que son iguales e
 | v4 | 2200 + 800 | Cuotas por grado clínico: versiones realista y equilibrada |
 | v5 | 2400 + 800 | Modelo con barorreflejo y presiones de llenado realistas; hemorragia compensada y shock hemorrágico |
 | **v6** | **2400 + 800** | **Perfil de cada paciente (población española), tamaño corporal, índice cardíaco y arreglos de la validación externa** |
-| v6 grande | 24 000 + 8000 | La misma base con 2000 pacientes por cohorte, generada en el clúster Hércules |
+| Final | 24 000 + 8000 | La misma base con 2000 pacientes por cohorte, generada en el clúster Hércules |
 
 ---
 
@@ -233,7 +233,7 @@ El paso 2 necesita el resultado del paso 1 (copia las cohortes que son iguales e
 - [`docs/references.md`](docs/references.md) (en inglés): bibliografía comentada y fuentes de los datos epidemiológicos y clínicos.
 - [`docs/ai_results.md`](docs/ai_results.md) (en inglés): resultados del caso de uso de inteligencia artificial.
 - [`web/README.md`](web/README.md) y [`web/simulator/README.md`](web/simulator/README.md): la web de exploración y el simulador.
-- [`baroreflex/README.md`](baroreflex/README.md), [`sensitivity/README.md`](sensitivity/README.md) y [`large_database/README.md`](large_database/README.md): barorreflejo, sensibilidad global y base grande.
+- [`baroreflex/README.md`](baroreflex/README.md), [`sensitivity/README.md`](sensitivity/README.md) y [`final_database/README.md`](final_database/README.md): barorreflejo, sensibilidad global y base final.
 
 ## Cómo citar
 

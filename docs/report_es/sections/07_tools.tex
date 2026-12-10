@@ -39,13 +39,13 @@ síntomas que notaría y el esquema de su circulación con sus mediciones.}
 
 Una aplicación de Streamlit permite explorar la base de datos sin programar: resumen por cohorte,
 distribuciones, relaciones entre variables, filtros por sexo y edad, ficha de cada paciente y
-descarga de los datos. Muestra la base grande de 32\,000 pacientes, en sus versiones realista y
+descarga de los datos. Muestra la base final de 32\,000 pacientes, en sus versiones realista y
 equilibrada, con una explicación breve de la diferencia (figura~\ref{fig:aplicacion}).
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{figures/app.png}
-\caption{Web de exploración en modo oscuro: pestaña \emph{Resumen} de la base de 32\,000 pacientes
+\caption{Web de exploración en modo oscuro: pestaña \emph{Resumen} de la base final de 32\,000 pacientes
 (versión realista), con el selector de idioma arriba a la derecha. A la izquierda, la elección de la
 versión (realista o equilibrada) y de las cohortes; a la derecha, los totales, las 16 cohortes y el
 número de pacientes con cada enfermedad.}
@@ -71,7 +71,7 @@ Carpeta & Contenido \\
 \carpeta{scripts/} & Generadores de la base de datos (consola Python de OpenCOR), perfil del paciente y unión de la base \\
 \carpeta{baroreflex/} & Desarrollo y validación del barorreflejo y del modelo final en Python; pruebas de los arreglos \\
 \carpeta{sensitivity/} & Análisis de sensibilidad global (índices de Sobol), calculado en el clúster Hércules \\
-\carpeta{large_database/} & Base grande de 32\,000 pacientes: motor de simulación por lotes en Python, scripts del clúster Hércules y unión de los bloques \\
+\carpeta{final_database/} & Base final de 32\,000 pacientes: motor de simulación por lotes en Python, scripts del clúster Hércules y unión de los bloques \\
 \carpeta{data/} & Cohortes y bases de datos de cada versión \\
 \carpeta{notebooks/} & Análisis en Jupyter: validación, sensibilidad, cohortes, perfil, inteligencia artificial y validación externa \\
 \carpeta{web/} & Simulador web y web de exploración (Streamlit) \\

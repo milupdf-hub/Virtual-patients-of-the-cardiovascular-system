@@ -36,9 +36,9 @@ import texts as tx  # noqa: E402  (texts.py is next to this file)
 # ======================================================================
 
 CARPETA_DATOS = Path(__file__).resolve().parent.parent / "data"
-# The website shows only the large database (32 000 patients in each version). The 3200-patient database and v5
+# The website shows only the final database (32 000 patients in each version). The 3200-patient database and v5
 # are still in data/ and can be uploaded with the button in the sidebar.
-PATRON_ARCHIVOS = "database_v6_large_*.csv"
+PATRON_ARCHIVOS = "database_final_*.csv"
 
 SUFIJOS_CLINICOS = ("_mmHg", "_mL", "_pct", "_lpm", "_Lmin", "_Lmin_m2")
 NO_SON_CLINICAS = {"Vol_total_mL", "volumen_extra_patologia_mL"}   # they have a unit, but they are parameters

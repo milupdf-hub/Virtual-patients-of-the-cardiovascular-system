@@ -13,7 +13,7 @@ Internship at the **DaSCI** institute (Data Science and Computational Intelligen
 |---|---|---|
 | **Web simulator** | Generate a virtual patient (or create your own) and watch their circulation beat by beat, in the browser, with nothing to install. In Spanish, French and English. | **[Open the simulator](https://milupdf-hub.github.io/simulador-pacientes-virtuales/?lang=en)** |
 | **Database website** | Explore the 32,000 patients without programming: summary by cohort, distributions, relationships between variables, a record for each patient and download. In Spanish, French and English. | **[Open the exploration website](https://pacientes-virtuales-v6.streamlit.app/?lang=en)** |
-| **Database (CSV)** | Final database of 3200 patients and large database of 32,000, each in a realistic and a balanced version. | **[`data/` folder](data/README.md)** |
+| **Database (CSV)** | Final database of 32,000 patients and v6 database of 3200, each in a realistic and a balanced version. | **[`data/` folder](data/README.md)** |
 | **Technical report** | Full documentation of the project (31 pages): model, patient profile, generation, validation, AI use case and limitations. | **[PDF in English](docs/report_en/report_en.pdf)** · **[PDF en español](docs/report_es/report_es.pdf)** |
 | **Data dictionary** | The 75 columns of the database, one by one, and how each cohort is generated. | **[docs/data_dictionary.md](docs/data_dictionary.md)** |
 
@@ -31,7 +31,7 @@ The project starts from the minimal circulation model of **Smith et al. (2004)**
 
 | In numbers | |
 |---|---|
-| Patients | **3200** in the reference database and **32,000** in the large database (Hércules cluster, University of Granada) |
+| Patients | **32,000** in the final database (Hércules cluster, University of Granada) and **3200** in the v6 database |
 | Cohorts | **16**: healthy subjects, 11 diseases and 4 combinations of two diseases |
 | Variables per patient | **75 columns**: profile, model parameters (the causes) and **17 clinical variables** (the consequences) |
 | External validation | **44 of 62** comparisons with real patients (15 registries, trials and guidelines) within the published mean ± SD |
@@ -42,16 +42,16 @@ The project starts from the minimal circulation model of **Smith et al. (2004)**
 
 ## The database
 
-**Database v6 (final version): 3200 virtual patients**, in two versions that differ only in the grades of hypertension and aortic stenosis:
+**Database v6: 3200 virtual patients**, in two versions that differ only in the grades of hypertension and aortic stenosis:
 
 | Version | File | Use |
 |---|---|---|
 | Realistic | [`data/database_v6_realistic.csv`](data/database_v6_realistic.csv) | Evaluating algorithms and descriptive studies: grades in the proportions reported in the literature |
 | Balanced | [`data/database_v6_balanced.csv`](data/database_v6_balanced.csv) | Training algorithms: the same number of patients in each grade |
 
-**Large database: 32,000 patients** (2000 per cohort), generated on the Hércules cluster with the same rules: [`data/database_v6_large_realistic.csv`](data/database_v6_large_realistic.csv) and [`data/database_v6_large_balanced.csv`](data/database_v6_large_balanced.csv) (about 29 MB each). Details in [`large_database/README.md`](large_database/README.md).
+**Final database: 32,000 patients** (2000 per cohort), generated on the Hércules cluster with the same rules: [`data/database_final_realistic.csv`](data/database_final_realistic.csv) and [`data/database_final_balanced.csv`](data/database_final_balanced.csv) (about 29 MB each). Details in [`final_database/README.md`](final_database/README.md).
 
-- **Single-disease cohorts** (200 patients each in the reference database): hypertension, heart failure with reduced and with preserved ejection fraction, right heart failure, pulmonary hypertension, aortic stenosis, mitral stenosis, cardiogenic shock, distributive shock, compensated haemorrhage and haemorrhagic shock, plus a cohort of **healthy people**.
+- **Single-disease cohorts** (200 patients each in the v6 database): hypertension, heart failure with reduced and with preserved ejection fraction, right heart failure, pulmonary hypertension, aortic stenosis, mitral stenosis, cardiogenic shock, distributive shock, compensated haemorrhage and haemorrhagic shock, plus a cohort of **healthy people**.
 - **Comorbidities**: hypertension + HFpEF, hypertension + aortic stenosis, hypertension + HFrEF and biventricular heart failure.
 - **11 labels**: one 0/1 column per disease, for multi-label classification.
 - **Profile of each patient**: age, sex, height, weight, smoking and diabetes drawn from the Spanish population, with the age and sex typical of their disease; the profile modifies the model parameters.
@@ -69,7 +69,7 @@ The project starts from the minimal circulation model of **Smith et al. (2004)**
 ## Repository structure
 
 ```
-data/            final databases (v6 and large database) and earlier versions             → data/README.md
+data/            final database, v6 database and earlier versions                         → data/README.md
 docs/            technical report in Spanish (report_es/) and English (report_en/),
                  data dictionary, annotated references and AI results
 web/             web simulator (simulator/) and exploration website (Streamlit)           → web/README.md
@@ -78,7 +78,7 @@ scripts/         database generators (OpenCOR Python console) and merging of the
 notebooks/       Jupyter analyses: validation, sensitivity, cohorts, profile, AI and external validation
 baroreflex/      development and validation of the baroreflex and of the final model in Python → baroreflex/README.md
 sensitivity/     global sensitivity analysis (Sobol indices) on the Hércules cluster       → sensitivity/README.md
-large_database/  large database of 32,000 patients: batch engine and cluster tasks         → large_database/README.md
+final_database/  final database of 32,000 patients: batch engine and cluster tasks         → final_database/README.md
 ```
 
 Folder and file names, code comments and the guides of each folder are in English. The names of the database columns and their values, and the names of variables and functions in the code, are in Spanish.
@@ -104,7 +104,7 @@ Nominal patient of the final model at rest: **120/81 mmHg, HR 80 bpm, CO 5.5 L/m
 ### Simulation
 - Method: **4th-order Runge-Kutta, step 0.001 s** (CVODE with its default settings fails at the valve discontinuities).
 - Chronic diseases: 60 s; acute diseases (haemorrhages and cardiogenic shock): 30 s of rest + 40 s of calibration of the reflex + 120 s with the disease. Clinical variables over the **last 5 beats**.
-- The model exists in three implementations that give the same results: CellML (OpenCOR), Python (analyses and large database) and JavaScript (web simulator).
+- The model exists in three implementations that give the same results: CellML (OpenCOR), Python (analyses and final database) and JavaScript (web simulator).
 
 > Note: the CellML labels the pressures in kPa, but the values correspond to **mmHg**.
 
@@ -120,7 +120,7 @@ Nominal patient of the final model at rest: **120/81 mmHg, HR 80 bpm, CO 5.5 L/m
 | Baroreflex versus Ursino (1998), 10 % haemorrhage in 5 s | MAP −11 % (Ursino −10 %), CO −13 % (−16 %), R +4 % (+9 %), HR +6 % (+9 %); without venoconstriction CO falls by 15 %: it is the mechanism that most sustains it, as in the article |
 | Final model versus the ATLS classification of haemorrhage | Blood pressure maintained up to ~25 % loss (classes I–II), hypotension with tachycardia at 30–35 % (class III), collapse at 40 % (class IV) |
 | Web simulator (JavaScript) versus OpenCOR | 160 patients of the v6 database (10 per cohort): maximum difference of 0.1 mmHg in blood pressure and 0.05 bpm in HR (`web/simulator/validate_v6.js`) |
-| Batch engine of the large database versus OpenCOR | Maximum difference of 0.1 mmHg in SBP and 0.07 bpm in HR; with the v6 seed it accepts exactly the same patients in the healthy and cardiogenic shock cohorts |
+| Batch engine of the final database versus OpenCOR | Maximum difference of 0.1 mmHg in SBP and 0.07 bpm in HR; with the v6 seed it accepts exactly the same patients in the healthy and cardiogenic shock cohorts |
 | v6 cohorts versus real patients (registries, trials and guidelines) | **44 of 62** comparisons within the published mean ± SD (`notebooks/10_external_validation_v6.ipynb`) |
 
 ![External validation: v6 cohorts versus real patients](docs/report_en/figures/validation_v6.png)
@@ -133,7 +133,7 @@ Nominal patient of the final model at rest: **120/81 mmHg, HR 80 bpm, CO 5.5 L/m
 - **Without explicit control, a synthetic cohort does not reproduce real epidemiology:** the model naturally generates 44–52 % of grade 3 hypertension (3.5 % in the population); that is why there is a realistic and a balanced version.
 - **Severe cases with two diseases rarely remain compensated:** in severe hypertension + HFpEF only one in 35 candidates is accepted.
 - **Global sensitivity (Sobol indices, 61,440 simulations on the Hércules cluster):** the diastolic stiffness of the left ventricle is the most influential parameter; systemic resistance and heart rate determine the diastolic and mean pressures, and contractility determines the ejection fraction.
-- **Large database:** with 10 times more patients, the medians of each cohort change by at most 2.3 mmHg in SBP and 0.6 points in EF: the 3200-patient database was already representative.
+- **Final database:** with 10 times more patients, the medians of each cohort change by at most 2.3 mmHg in SBP and 0.6 points in EF: the 3200-patient database was already representative.
 - **Artificial intelligence:** the diseases fall into three diagnostic levels consistent with clinical practice. Hypertension and distributive shock are recognised at the consultation; heart failure with reduced EF, the stenoses and cardiogenic and hypovolaemic shock need the echocardiogram; heart failure with preserved EF, right heart failure, compensated haemorrhage and pulmonary hypertension need catheterisation. Details in [`docs/ai_results.md`](docs/ai_results.md).
 
 ## Limitations
@@ -159,7 +159,7 @@ The generators run in the **OpenCOR Python console**; the merging, in the Termin
 | 2 | OpenCOR | `generate_cohorts_v6_balanced.py`: generates only hypertension and aortic stenosis and copies the rest from the realistic version | `data/cohorts_v6_balanced.csv` |
 | 3 | OpenCOR | `generate_comorbidities_v6.py` | `data/comorbidities_v6.csv` |
 | 4 | Terminal | `merge_database_v6.py` | `data/database_v6_realistic.csv` and `data/database_v6_balanced.csv` |
-| 5 (optional) | Hércules cluster | `large_database/` (steps in [`large_database/README.md`](large_database/README.md)) | `data/database_v6_large_realistic.csv` and `data/database_v6_large_balanced.csv` |
+| 5 (optional) | Hércules cluster | `final_database/` (steps in [`final_database/README.md`](final_database/README.md)) | `data/database_final_realistic.csv` and `data/database_final_balanced.csv` |
 
 In OpenCOR:
 
@@ -223,7 +223,7 @@ Step 2 needs the result of step 1 (it copies the cohorts that are the same in bo
 | v4 | 2200 + 800 | Quotas by clinical grade: realistic and balanced versions |
 | v5 | 2400 + 800 | Model with baroreflex and realistic filling pressures; compensated haemorrhage and haemorrhagic shock |
 | **v6** | **2400 + 800** | **Profile of each patient (Spanish population), body size, cardiac index and fixes from the external validation** |
-| v6 large | 24,000 + 8000 | The same database with 2000 patients per cohort, generated on the Hércules cluster |
+| Final | 24,000 + 8000 | The same database with 2000 patients per cohort, generated on the Hércules cluster |
 
 ---
 
@@ -234,7 +234,7 @@ Step 2 needs the result of step 1 (it copies the cohorts that are the same in bo
 - [`docs/references.md`](docs/references.md): annotated bibliography and sources of the epidemiological and clinical data.
 - [`docs/ai_results.md`](docs/ai_results.md): results of the artificial intelligence use case.
 - [`web/README.md`](web/README.md) and [`web/simulator/README.md`](web/simulator/README.md): the exploration website and the simulator.
-- [`baroreflex/README.md`](baroreflex/README.md), [`sensitivity/README.md`](sensitivity/README.md) and [`large_database/README.md`](large_database/README.md): baroreflex, global sensitivity and large database.
+- [`baroreflex/README.md`](baroreflex/README.md), [`sensitivity/README.md`](sensitivity/README.md) and [`final_database/README.md`](final_database/README.md): baroreflex, global sensitivity and final database.
 
 ## How to cite
 

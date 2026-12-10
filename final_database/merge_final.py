@@ -1,11 +1,11 @@
-"""Merges the blocks generated on Hércules into the large database (like merge_database_v6.py for v6).
+"""Merges the blocks generated on Hércules into the final database (like merge_database_v6.py for v6).
 
-    python merge_large.py
+    python merge_final.py
 
 Reads results/<modo>/<cohorte>_bXX.csv and writes to data/:
-  - database_v6_large_realistic.csv and database_v6_large_balanced.csv (32 000 patients each)
-  - cohorts_v6_large_thresholds.csv (relative thresholds of the 2000 healthy subjects)
-and to large_database/: generation_summary.csv (simulations, accepted patients and rejection reasons per cohort).
+  - database_final_realistic.csv and database_final_balanced.csv (32 000 patients each)
+  - cohorts_final_thresholds.csv (relative thresholds of the 2000 healthy subjects)
+and to final_database/: generation_summary.csv (simulations, accepted patients and rejection reasons per cohort).
 The cohorts without a clinical grade are the same in both versions; only hypertension and aortic
 stenosis change (real or equal proportions of grades), as in the v6 database.
 """
@@ -67,7 +67,7 @@ def main():
     sanos = realista[realista.cohorte == "sana"].astype({"sexo": str}).to_dict("records")
     umbrales = defs_cohortes()["umbrales_de_sanos"](sanos)
     pd.DataFrame({"umbral": list(umbrales), "valor": list(umbrales.values())}).to_csv(
-        os.path.join(DATOS, "cohorts_v6_large_thresholds.csv"), index=False)
+        os.path.join(DATOS, "cohorts_final_thresholds.csv"), index=False)
 
     # ---- database (same structure as merge_database_v6.py)
     for simples, nombre in [(realista, "realista"), (equilibrado, "equilibrado")]:
@@ -89,7 +89,7 @@ def main():
             raise ValueError("Hay identificadores repetidos")
         cuenta = base.cohorte.value_counts()
         incompletas = cuenta[cuenta < N_BLOQUE * N_BLOQUES]
-        salida = os.path.join(DATOS, f"database_v6_large_{ARCHIVO[nombre]}.csv")
+        salida = os.path.join(DATOS, f"database_final_{ARCHIVO[nombre]}.csv")
         base.to_csv(salida, index=False)
         print(f"{os.path.basename(salida)}: {len(base)} pacientes, {base.cohorte.nunique()} cohortes"
               + (f"; INCOMPLETAS: {incompletas.to_dict()}" if len(incompletas) else ""))

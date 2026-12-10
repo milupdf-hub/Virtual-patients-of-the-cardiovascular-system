@@ -7,7 +7,7 @@ La base de datos v6 tiene \textbf{3200 pacientes} en 16 cohortes de 200: una coh
 sanas, 11 cohortes de una sola enfermedad y 4 cohortes con dos enfermedades a la vez
 (comorbilidades). Cada paciente lleva una etiqueta 0/1 por enfermedad (11 etiquetas), de modo que
 la base sirve para problemas de clasificación con varias etiquetas a la vez. Con las mismas reglas
-se generó también una versión grande, de 2000 pacientes por cohorte (sección~\ref{sec:base_grande}).
+se generó también la base final, de 2000 pacientes por cohorte (sección~\ref{sec:base_final}).
 
 \begin{table}[H]
 \centering\small
@@ -146,18 +146,18 @@ v3 & 2400 + 800 & Shock cardiogénico y distributivo, hipovolemia y estenosis mi
 v4 & 2200 + 800 & Cuotas por grado clínico: versiones realista y equilibrada \\
 v5 & 2400 + 800 & Modelo con barorreflejo y presiones de llenado realistas; hemorragia compensada y shock hemorrágico \\
 v6 & 2400 + 800 & Perfil del paciente (población española), tamaño corporal, índice cardíaco y arreglos de la validación externa \\
-v6 grande & 24\,000 + 8000 & La misma base con 2000 pacientes por cohorte, generada en el clúster Hércules \\
+Final & 24\,000 + 8000 & La misma base con 2000 pacientes por cohorte, generada en el clúster Hércules \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Base grande: 32\,000 pacientes}
-\label{sec:base_grande}
+\subsection{Base final: 32\,000 pacientes}
+\label{sec:base_final}
 
 Para entrenar algoritmos que necesitan más datos se generó una versión de la base con
 \textbf{2000 pacientes por cohorte}: 32\,000 pacientes en cada versión, realista y equilibrada, con las
-mismas columnas (archivos \enlacerepo{tree/main/data}{\codigo{data/database_v6_large_*.csv}}). La base de 3200 pacientes
-sigue siendo la de referencia.
+mismas columnas (archivos \enlacerepo{tree/main/data}{\codigo{data/database_final_*.csv}}). La validación externa (sección~\ref{sec:validacion}) y el caso de uso de inteligencia artificial
+(sección~\ref{sec:ia}) se hicieron con la base v6 de 3200 pacientes.
 
 OpenCOR simula los pacientes de uno en uno y no está instalado en el clúster, así que se usó la
 versión en Python del modelo con un motor que simula cientos de pacientes a la vez. Tiene las mismas
@@ -183,14 +183,14 @@ Los grados clínicos tienen exactamente las mismas proporciones que en la base d
 proporción de candidatos aceptados en cada cohorte es la misma (por ejemplo, 7{,}2\,\% en HTA + ICFEp
 frente a 6{,}8\,\%) y los umbrales relativos apenas cambian (percentil 95 de la presión de la
 aurícula izquierda de los sanos: 13{,}6\,mmHg frente a 14{,}1). Con diez veces más pacientes, las
-medianas de cada cohorte cambian muy poco (tabla~\ref{tab:base_grande}): la base de 3200 pacientes
+medianas de cada cohorte cambian muy poco (tabla~\ref{tab:base_final}): la base de 3200 pacientes
 ya era representativa.
 
 \begin{table}[H]
 \centering\small
-\caption{Base de 3200 frente a base grande de 32\,000 pacientes (versión realista): diferencia
+\caption{Base v6 de 3200 frente a base final de 32\,000 pacientes (versión realista): diferencia
 máxima entre las medianas de una misma cohorte.}
-\label{tab:base_grande}
+\label{tab:base_final}
 \begin{tabular}{lcl}
 \toprule
 Variable & Diferencia máxima & Cohorte \\

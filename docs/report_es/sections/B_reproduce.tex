@@ -13,10 +13,10 @@ entorno de Python del proyecto. Todos los muestreos usan una semilla fija.
   \item \textbf{Comorbilidades}, en OpenCOR: \enlacerepo{blob/main/scripts/generate_comorbidities_v6.py}{\texttt{\%run "scripts/generate\_comorbidities\_v6.py"}}
   \item \textbf{Unión}, en la Terminal: \enlacerepo{blob/main/scripts/merge_database_v6.py}{\codigo{python scripts/merge_database_v6.py}}, que crea las
   dos bases con sus etiquetas.
-  \item \textbf{Base grande}, en el clúster Hércules: \enlacerepo{blob/main/large_database/hercules_large.sh}{\texttt{sbatch -{}-array=0-9 hercules\_large.sh 1}}
-  (los sanos) y después \enlacerepo{blob/main/large_database/hercules_large.sh}{\texttt{sbatch -{}-array=0-169\%16 hercules\_large.sh 2}} (el resto), desde la
-  carpeta \carpeta{large_database/}; al terminar, \enlacerepo{blob/main/large_database/merge_large.py}{\codigo{python large_database/merge_large.py}}. Pasos y
-  comprobaciones en \archivo{large_database/README.md}.
+  \item \textbf{Base final}, en el clúster Hércules: \enlacerepo{blob/main/final_database/hercules_final.sh}{\texttt{sbatch -{}-array=0-9 hercules\_final.sh 1}}
+  (los sanos) y después \enlacerepo{blob/main/final_database/hercules_final.sh}{\texttt{sbatch -{}-array=0-169\%16 hercules\_final.sh 2}} (el resto), desde la
+  carpeta \carpeta{final_database/}; al terminar, \enlacerepo{blob/main/final_database/merge_final.py}{\codigo{python final_database/merge_final.py}}. Pasos y
+  comprobaciones en \archivo{final_database/README.md}.
 \end{enumerate}
 
 Recomendaciones prácticas:

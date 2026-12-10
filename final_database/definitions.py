@@ -1,6 +1,6 @@
 """Cohort definitions taken AS THEY ARE from the v6 OpenCOR generators.
 
-So that the large database uses exactly the same cohorts, ranges, clinical criteria, plausibility
+So that the final database uses exactly the same cohorts, ranges, clinical criteria, plausibility
 filters, quotas, profile and rules as the v6 database, they are not copied: the CONFIGURATION and
 FUNCTIONS part of scripts/generate_cohorts_v6.py and scripts/generate_comorbidities_v6.py is executed
 (everything before the PROGRAM section), with an empty "opencor" module so that the import does not fail.
